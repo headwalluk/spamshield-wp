@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Fixed
+
+- WordPress comments, Asgaros Forum posts and Kadence Advanced Form messages were checked and kept in Activity with a backslash before every quote mark (`I\'m`), because those plugins hand their text over still slashed. They are now sent and stored as written. Entries already in Activity keep their backslashes until they are pruned
+
 ## [3.0.0] - 2026-11-29
 
 The first public release. SpamShield replaces the older **Spam Shield** plugin (2.x), and works with the current SpamShield API (`/v3`), so its version numbers start at 3. The same code was published as 1.0.0 earlier the same day, which read as older than Spam Shield 2.19 on the Plugins screen; 3.0.0 replaces it.

@@ -214,8 +214,8 @@ class Asgaros_Forum_Module extends Module {
 					$author_id,
 					sprintf( 'asgaros-topic-%d', $forum_id ),
 					array(
-						'title' => self::as_text( $add_topic['subject'] ?? null ),
-						'body'  => self::as_text( $add_topic['content'] ?? null ),
+						'title' => self::as_unslashed_text( $add_topic['subject'] ?? null ),
+						'body'  => self::as_unslashed_text( $add_topic['content'] ?? null ),
 					),
 					array(
 						'forum'       => self::get_forum_name( $forum_id ),
@@ -252,7 +252,7 @@ class Asgaros_Forum_Module extends Module {
 				$this->build_submission(
 					$author_id,
 					sprintf( 'asgaros-reply-%d', $topic_id ),
-					array( 'body' => self::as_text( $add_post['content'] ?? null ) ),
+					array( 'body' => self::as_unslashed_text( $add_post['content'] ?? null ) ),
 					array(
 						'forum'       => self::get_forum_name( (int) ( $add_post['forum'] ?? 0 ) ),
 						'threadId'    => $topic_id > 0 ? $topic_id : null,
@@ -286,11 +286,11 @@ class Asgaros_Forum_Module extends Module {
 
 		if ( $this->is_checked_user( $editor_id ) ) {
 			$edited_ids = self::get_edited_ids();
-			$content    = array( 'body' => self::as_text( $edit_post['content'] ?? null ) );
+			$content    = array( 'body' => self::as_unslashed_text( $edit_post['content'] ?? null ) );
 
 			// Asgaros fills the subject with the topic's title for every post; only a first post owns it.
 			if ( $edited_ids['is_first_post'] ) {
-				$content['title'] = self::as_text( $edit_post['subject'] ?? null );
+				$content['title'] = self::as_unslashed_text( $edit_post['subject'] ?? null );
 			}
 
 			$verdict = $this->check(
@@ -563,5 +563,18 @@ class Asgaros_Forum_Module extends Module {
 	 */
 	private static function as_text( mixed $raw_value ): string {
 		return is_scalar( $raw_value ) ? trim( (string) $raw_value ) : '';
+	}
+
+	/**
+	 * Read one of Asgaros's posted values as a trimmed, unslashed string.
+	 *
+	 * Asgaros takes the subject and message from $_POST without wp_unslash(), so they arrive
+	 * with WordPress's added slashes.
+	 *
+	 * @param mixed $raw_value The value.
+	 * @return string The string, or empty for a non-scalar.
+	 */
+	private static function as_unslashed_text( mixed $raw_value ): string {
+		return is_scalar( $raw_value ) ? trim( wp_unslash( (string) $raw_value ) ) : '';
 	}
 }

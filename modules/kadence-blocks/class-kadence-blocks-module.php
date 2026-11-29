@@ -202,7 +202,8 @@ class Kadence_Blocks_Module extends Module {
 					'type'  => (string) ( $processed_field['type'] ?? '' ),
 					'label' => (string) ( $processed_field['label'] ?? '' ),
 					'name'  => (string) ( $processed_field['name'] ?? '' ),
-					'value' => self::flatten_value( $processed_field['value'] ?? null ),
+					// Kadence reads Advanced Form values from $_POST without wp_unslash().
+					'value' => self::flatten_value( wp_unslash( $processed_field['value'] ?? null ) ),
 				);
 			}
 		}

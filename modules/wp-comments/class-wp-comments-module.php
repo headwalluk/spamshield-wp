@@ -177,11 +177,18 @@ class Wp_Comments_Module extends Module {
 	 * Check a visitor's comment, sending spam to the Spam queue and holding an uncertain one.
 	 *
 	 * @param mixed $approved     1, 0, 'spam', 'trash' or a WP_Error, from WordPress and earlier callbacks.
-	 * @param mixed $comment_data The comment's data, as wp_new_comment() prepared it.
+	 * @param mixed $comment_data The comment's data, as wp_new_comment() prepared it: still slashed.
 	 * @return mixed The approval status.
 	 */
 	public function filter_comment_approved( mixed $approved, mixed $comment_data ): mixed {
-		if ( ! is_int( $approved ) || ! is_array( $comment_data ) || ! self::is_checked_comment( $comment_data ) ) {
+		if ( ! is_int( $approved ) || ! is_array( $comment_data ) ) {
+			return $approved;
+		}
+
+		// wp_new_comment() takes slashed data (wp_handle_comment_submission() wp_slash()es it) and passes it on so.
+		$comment_data = wp_unslash( $comment_data );
+
+		if ( ! self::is_checked_comment( $comment_data ) ) {
 			return $approved;
 		}
 
