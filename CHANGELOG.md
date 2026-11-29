@@ -1,0 +1,28 @@
+# Changelog
+
+All notable changes to SpamShield will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+## [1.0.0] - 2026-11-29
+
+The first public release. SpamShield replaces the older **Spam Shield** plugin, and works with the current SpamShield API (`/v3`).
+
+### Added
+
+- **Modules** for Contact Form 7, GenerateBlocks Forms, Fluent Forms, Ninja Forms, Kadence Blocks (the Advanced Form and Form blocks), Asgaros Forum, WordPress comments (WooCommerce product reviews included), account registration (the WordPress form, multisite sign-up and the WooCommerce My Account form) and the WooCommerce checkout. Each has its own switch and settings on the Modules tab, and stays idle until its plugin is installed
+- **WooCommerce checkout protection**, off until switched on: a limit on failed orders from one address, and blocks on data centres for the classic checkout and PayPal Payments, the block checkout, and saving payment methods. Fails open, and never refuses a shop manager
+- **The visitor's real address**, through Cloudflare (recognised without setup) or a trusted proxy set on the Advanced tab. Forwarding headers are never believed on their own, and a notice says when every request seems to come from a private address
+- **Site-wide rules:** a country allow or block list, a script restriction, a data-centre rule, and flood limits, counted and checked in one locked step so a burst of simultaneous requests can't all get through
+- **Activity:** every check, with what was sent and why it was refused, under SpamShield → Activity; Blocked, Uncertain, Allowed and Flood views, search, and "Reply by email" for a message blocked by mistake. Kept 30 days by default
+- **A direct-email offer** on refused messages, so a real person caught by mistake can still get in touch
+- **A Dashboard widget**, a privacy-policy suggestion, and the API key in `wp-config.php` (`SPAMSHIELD_API_KEY`) or on the General tab, with a connection test
+- **Moving from the older plugin:** SpamShield stays paused while it is active, then copies the settings it shares, once, leaving the older plugin's own untouched so switching back works
+- **Updates from GitHub releases**, with `spamshield_updater_enabled` to switch them off
+- **Developer documentation** in `docs/developers/`: the public hooks, filters and functions (fixed from 1.0.0) and the module API (provisional until 1.1)
+
+### Development releases
+
+0.1.0 to 0.11.0 (2026-10-29 to 2026-11-29) were development builds, not distributed beyond a few test sites. Their changes are summarised in 1.0.0 above.

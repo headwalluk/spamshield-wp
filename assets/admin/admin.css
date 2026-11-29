@@ -1,0 +1,386 @@
+/**
+ * SpamShield admin: status pills, the Activity screen, the Dashboard widget, the settings status tables and the API key notes.
+ *
+ * @package SpamShield_WP
+ * @since 0.6.0
+ */
+
+:root {
+	--spamshield-blocked: #d63638;
+	--spamshield-blocked-soft: #fcf0f1;
+	--spamshield-blocked-ink: #8a2424;
+	--spamshield-uncertain: #dba617;
+	--spamshield-uncertain-soft: #fcf9e8;
+	--spamshield-uncertain-ink: #614a19;
+	--spamshield-allowed: #00a32a;
+	--spamshield-allowed-soft: #edfaef;
+	--spamshield-allowed-ink: #005c12;
+	--spamshield-neutral-soft: #f0f0f1;
+	--spamshield-neutral-ink: #50575e;
+}
+
+/* Status pills, as on WooCommerce's order list. */
+.spamshield-pill {
+	display: inline-block;
+	padding: 2px 10px;
+	border-radius: 999px;
+	font-size: 12px;
+	font-weight: 600;
+	line-height: 1.6;
+	white-space: nowrap;
+	vertical-align: middle;
+	background: var(--spamshield-neutral-soft);
+	color: var(--spamshield-neutral-ink);
+}
+
+.spamshield-pill.is-blocked {
+	background: var(--spamshield-blocked-soft);
+	color: var(--spamshield-blocked-ink);
+}
+
+.spamshield-pill.is-uncertain {
+	background: var(--spamshield-uncertain-soft);
+	color: var(--spamshield-uncertain-ink);
+}
+
+.spamshield-pill.is-allowed {
+	background: var(--spamshield-allowed-soft);
+	color: var(--spamshield-allowed-ink);
+}
+
+/* Activity screen. */
+.spamshield-activity .column-created {
+	width: 11em;
+}
+
+.spamshield-activity .column-status {
+	width: 14em;
+}
+
+.spamshield-activity .column-sender {
+	width: 16em;
+}
+
+.spamshield-activity .column-source {
+	width: 11em;
+}
+
+.spamshield-activity-entry h1 .spamshield-pill {
+	margin-inline-start: 0.5em;
+}
+
+.spamshield-detail {
+	max-width: 60em;
+}
+
+.spamshield-detail th {
+	width: 12em;
+}
+
+.spamshield-detail td {
+	overflow-wrap: anywhere;
+}
+
+.spamshield-message {
+	max-width: 60em;
+	padding: 1em 1.25em;
+	background: #fff;
+	border: 1px solid #c3c4c7;
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+}
+
+.spamshield-reasons {
+	list-style: disc;
+	margin-inline-start: 2em;
+}
+
+.spamshield-entry-actions {
+	margin-top: 1.5em;
+}
+
+/* Dashboard widget. */
+#spamshield_dashboard .inside {
+	margin: 0;
+	padding: 0 12px 12px;
+}
+
+.spamshield-widget-notice {
+	margin: 12px 0 0;
+	padding: 8px 12px;
+	border-inline-start: 4px solid var(--spamshield-uncertain);
+	background: var(--spamshield-uncertain-soft);
+}
+
+.spamshield-widget-notice.is-error {
+	border-color: var(--spamshield-blocked);
+	background: var(--spamshield-blocked-soft);
+}
+
+.spamshield-widget-period {
+	margin: 12px 0 6px;
+	color: var(--spamshield-neutral-ink);
+}
+
+.spamshield-tiles {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 8px;
+	margin: 0;
+}
+
+.spamshield-tile {
+	margin: 0;
+}
+
+.spamshield-tile a {
+	display: block;
+	box-sizing: border-box;
+	height: 100%;
+	padding: 10px 12px;
+	border-top: 4px solid var(--spamshield-neutral-ink);
+	background: var(--spamshield-neutral-soft);
+	color: #1d2327;
+	text-decoration: none;
+}
+
+.spamshield-tile a:hover,
+.spamshield-tile a:focus {
+	box-shadow: inset 0 0 0 1px currentColor;
+}
+
+.spamshield-tile strong {
+	display: block;
+	font-size: 26px;
+	line-height: 1.2;
+}
+
+.spamshield-tile span {
+	color: var(--spamshield-neutral-ink);
+}
+
+.spamshield-tile.is-blocked a {
+	border-color: var(--spamshield-blocked);
+	background: var(--spamshield-blocked-soft);
+}
+
+.spamshield-tile.is-blocked strong {
+	color: var(--spamshield-blocked-ink);
+}
+
+.spamshield-tile.is-uncertain a {
+	border-color: var(--spamshield-uncertain);
+	background: var(--spamshield-uncertain-soft);
+}
+
+.spamshield-tile.is-uncertain strong {
+	color: var(--spamshield-uncertain-ink);
+}
+
+.spamshield-tile.is-allowed a {
+	border-color: var(--spamshield-allowed);
+	background: var(--spamshield-allowed-soft);
+}
+
+.spamshield-tile.is-allowed strong {
+	color: var(--spamshield-allowed-ink);
+}
+
+.spamshield-widget-flood {
+	margin: 12px 0 0;
+}
+
+.spamshield-chart {
+	position: relative;
+	margin-top: 16px;
+}
+
+.spamshield-chart svg {
+	display: block;
+	width: 100%;
+	height: auto;
+	overflow: visible;
+}
+
+.spamshield-legend {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px 14px;
+	margin: 0 0 6px;
+	color: var(--spamshield-neutral-ink);
+}
+
+.spamshield-legend li {
+	margin: 0;
+}
+
+.spamshield-legend li::before {
+	content: "";
+	display: inline-block;
+	width: 10px;
+	height: 10px;
+	margin-inline-end: 5px;
+	border-radius: 2px;
+	vertical-align: -1px;
+}
+
+.spamshield-legend .is-blocked::before {
+	background: var(--spamshield-blocked);
+}
+
+.spamshield-legend .is-uncertain::before {
+	background: var(--spamshield-uncertain);
+}
+
+.spamshield-legend .is-allowed::before {
+	background: var(--spamshield-allowed);
+}
+
+.spamshield-legend .spamshield-legend-title {
+	margin-inline-start: auto;
+}
+
+.spamshield-legend .spamshield-legend-title::before {
+	display: none;
+}
+
+.spamshield-bar path.is-blocked {
+	fill: var(--spamshield-blocked);
+}
+
+.spamshield-bar path.is-uncertain {
+	fill: var(--spamshield-uncertain);
+}
+
+.spamshield-bar path.is-allowed {
+	fill: var(--spamshield-allowed);
+}
+
+.spamshield-hit {
+	fill: transparent;
+}
+
+.spamshield-bar:hover .spamshield-hit {
+	fill: var(--spamshield-neutral-soft);
+}
+
+.spamshield-baseline {
+	stroke: #c3c4c7;
+	stroke-width: 1;
+}
+
+.spamshield-axis {
+	fill: var(--spamshield-neutral-ink);
+	font-size: 11px;
+}
+
+.spamshield-chart-empty {
+	position: absolute;
+	inset: 40% 0 auto;
+	margin: 0;
+	text-align: center;
+	color: var(--spamshield-neutral-ink);
+}
+
+.spamshield-widget-heading {
+	margin: 16px 0 6px !important;
+	font-weight: 600 !important;
+}
+
+.spamshield-recent {
+	margin: 0;
+}
+
+.spamshield-recent li {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 2px 8px;
+	margin: 0;
+	padding: 6px 0;
+	border-top: 1px solid #f0f0f1;
+}
+
+.spamshield-recent li a {
+	flex: 1 1 10em;
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.spamshield-recent-meta {
+	color: var(--spamshield-neutral-ink);
+}
+
+.spamshield-widget-links {
+	display: flex;
+	justify-content: space-between;
+	margin: 12px 0 0;
+	padding-top: 10px;
+	border-top: 1px solid #f0f0f1;
+}
+
+@media (max-width: 480px) {
+	.spamshield-tiles {
+		grid-template-columns: 1fr;
+	}
+}
+
+/* API key notes on the settings page. */
+.spamshield-key-note {
+	max-width: 40em;
+	margin-top: 0.75em;
+	padding: 0.25em 1em;
+	border-inline-start: 4px solid #72aee6;
+	background: #f0f6fc;
+}
+
+.spamshield-key-note.is-warning {
+	border-inline-start-color: var(--spamshield-uncertain);
+	background: var(--spamshield-uncertain-soft);
+}
+
+.spamshield-key-note .dashicons-info {
+	color: #2271b1;
+}
+
+.spamshield-key-note .dashicons-warning {
+	color: var(--spamshield-uncertain);
+}
+
+.spamshield-key-snippet {
+	overflow-x: auto;
+	margin: 0.5em 0;
+	padding: 0.5em 0.75em;
+	background: #fff;
+	border: 1px solid #dcdcde;
+}
+
+.spamshield-key-snippet code {
+	padding: 0;
+	background: none;
+	user-select: all;
+}
+
+/* Settings: the Status and Visitor addresses tables, and the connection test. */
+.spamshield-status-table {
+	max-width: 60em;
+}
+
+.spamshield-status-table th {
+	width: 16em;
+}
+
+.spamshield-status-problem {
+	color: var(--spamshield-blocked);
+}
+
+.spamshield-test-connection {
+	margin-top: 1em;
+}
+
+.spamshield-connection-details {
+	list-style: disc;
+	margin-inline-start: 2em;
+}

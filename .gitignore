@@ -1,0 +1,41 @@
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE files
+.idea/
+.vscode/
+*.sublime-project
+*.sublime-workspace
+
+# Claude Code per-machine settings
+.claude/settings.local.json
+
+# Node modules (if needed later)
+node_modules/
+
+# Composer (phpcs is installed globally, not per project)
+vendor/
+composer.lock
+
+# Build output
+build/
+*.map
+
+# WordPress
+wp-config.php
+
+# Private development notes, in their own private repository. Never published: they hold
+# client site names, fleet measurements and unredacted diagnostics. Blocked from remote
+# access by dev-notes/.htaccess.
+dev-notes/
+
+# External code-analysis results, written by OpenAI Codex. Never published: a report
+# may describe an unfixed vulnerability. Blocked by code-analysis/.htaccess.
+code-analysis/
+
+# Emacs: Projectile project marker, backup, lock and auto-save files
+.projectile
+*~
+.#*
+\#*#

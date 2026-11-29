@@ -1,0 +1,51 @@
+# Files and directories excluded from release builds.
+# Pass to the build with `rsync --exclude-from`.
+
+# Version control
+.git
+.gitignore
+.gitattributes
+.github
+
+# Development notes (internal — not for end users)
+dev-notes
+code-analysis
+docs
+
+# Build / dependency manifests
+build
+node_modules
+vendor
+composer.json
+composer.lock
+package.json
+package-lock.json
+
+# Tooling configs
+.distignore
+phpcs.xml
+phpcs.xml.dist
+.phpcs.xml
+.phpcs.xml.dist
+.editorconfig
+.eslintrc
+.eslintrc.json
+.prettierrc
+.prettierrc.json
+
+# IDE / OS metadata
+.vscode
+.idea
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# Project meta files (kept on GitHub, stripped from release zip).
+README.md
+CHANGELOG.md
+SECURITY.md
+CLAUDE.md
+AGENTS.md
+.claude
