@@ -93,7 +93,7 @@ const API_CAPABILITIES_RETRY_SECS = 5 * MINUTE_IN_SECONDS;
 /**
  * The GitHub repository the updater reads releases from.
  *
- * @since 1.0.0
+ * @since 3.0.0
  */
 const UPDATER_GITHUB_REPO = 'headwalluk/spamshield-wp';
 
@@ -178,6 +178,7 @@ const LOG_TAG = 'SpamShield_WP';
  */
 const LEGACY_PLUGIN_VERSION_CONSTANT = 'PP_SPS_VERSION';
 const LEGACY_PLUGIN_CLASS            = 'Spam_Shield\Plugin';
+const LEGACY_PLUGIN_BASENAME         = 'spam-shield/spam-shield.php';
 
 /**
  * Visitor IP resolution. Cloudflare's published ranges, checked 2026-11-15 against

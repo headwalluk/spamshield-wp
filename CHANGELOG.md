@@ -6,9 +6,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
-## [1.0.0] - 2026-11-29
+## [3.0.0] - 2026-11-29
 
-The first public release. SpamShield replaces the older **Spam Shield** plugin, and works with the current SpamShield API (`/v3`).
+The first public release. SpamShield replaces the older **Spam Shield** plugin (2.x), and works with the current SpamShield API (`/v3`), so its version numbers start at 3. The same code was published as 1.0.0 earlier the same day, which read as older than Spam Shield 2.19 on the Plugins screen; 3.0.0 replaces it.
 
 ### Added
 
@@ -21,8 +21,9 @@ The first public release. SpamShield replaces the older **Spam Shield** plugin, 
 - **A Dashboard widget**, a privacy-policy suggestion, and the API key in `wp-config.php` (`SPAMSHIELD_API_KEY`) or on the General tab, with a connection test
 - **Moving from the older plugin:** SpamShield stays paused while it is active, then copies the settings it shares, once, leaving the older plugin's own untouched so switching back works
 - **Updates from GitHub releases**, with `spamshield_updater_enabled` to switch them off
-- **Developer documentation** in `docs/developers/`: the public hooks, filters and functions (fixed from 1.0.0) and the module API (provisional until 1.1)
+- **On the Plugins screen**, a note under the older Spam Shield's row says SpamShield replaces it (and that SpamShield is paused while it is active), and SpamShield's own row says "Replaces Spam Shield 2.x"
+- **Developer documentation** in `docs/developers/`: the public hooks, filters and functions (fixed from 3.0.0) and the module API (provisional until 3.1)
 
 ### Development releases
 
-0.1.0 to 0.11.0 (2026-10-29 to 2026-11-29) were development builds, not distributed beyond a few test sites. Their changes are summarised in 1.0.0 above.
+0.1.0 to 0.11.0 (2026-10-29 to 2026-11-29) were development builds, not distributed beyond a few test sites. Their changes are summarised in 3.0.0 above.

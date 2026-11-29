@@ -218,7 +218,61 @@ class Plugin {
 			( new Activity_Page() )->run();
 			( new Settings() )->run();
 			( new Dashboard_Widget() )->run();
+
+			// Plugins screen: the older plugin's row and this one's point at each other.
+			add_action( 'after_plugin_row_' . LEGACY_PLUGIN_BASENAME, array( $this, 'render_legacy_plugin_row_note' ) );
+			add_filter( 'plugin_row_meta', array( $this, 'add_plugin_row_meta' ), 10, 2 );
 		}
+	}
+
+	/**
+	 * Add a note under the older Spam Shield plugin's row on the Plugins screen, saying this plugin replaces it.
+	 *
+	 * @since 3.0.0
+	 */
+	public function render_legacy_plugin_row_note(): void {
+		global $wp_list_table;
+
+		if ( ! current_user_can( 'activate_plugins' ) ) {
+			return;
+		}
+
+		$is_legacy_active = is_plugin_active( LEGACY_PLUGIN_BASENAME );
+		$column_count     = $wp_list_table instanceof \WP_List_Table ? $wp_list_table->get_column_count() : 3;
+		$note_text        = $is_legacy_active
+			/* translators: 1: the older plugin's name, Spam Shield, 2: the plugin name, SpamShield */
+			? sprintf( __( 'This is the older %1$s 2.x. %2$s is paused while it is active, so nothing is checked twice. Deactivate it to switch over: %2$s copies across the settings they share.', 'spamshield-wp' ), LEGACY_PLUGIN_NAME, PLUGIN_NAME )
+			/* translators: 1: the older plugin's name, Spam Shield, 2: the plugin name, SpamShield */
+			: sprintf( __( 'This is the older %1$s 2.x, and %2$s has taken over from it. Keep it until you are sure you won\'t switch back, then delete it.', 'spamshield-wp' ), LEGACY_PLUGIN_NAME, PLUGIN_NAME );
+
+		printf(
+			'<tr class="plugin-update-tr %1$s"><td colspan="%2$d" class="plugin-update colspanchange"><div class="notice inline notice-%3$s notice-alt"><p><strong>%4$s</strong> %5$s</p></div></td></tr>',
+			esc_attr( $is_legacy_active ? 'active' : 'inactive' ),
+			(int) $column_count,
+			esc_attr( $is_legacy_active ? 'warning' : 'info' ),
+			/* translators: %s is the plugin name, SpamShield */
+			esc_html( sprintf( __( 'Replaced by %s.', 'spamshield-wp' ), PLUGIN_NAME ) ),
+			esc_html( $note_text )
+		);
+	}
+
+	/**
+	 * Add "Replaces Spam Shield 2.x" to this plugin's row on the Plugins screen.
+	 *
+	 * @since 3.0.0
+	 * @param mixed $plugin_meta The row's links and details.
+	 * @param mixed $plugin_file The plugin's basename.
+	 * @return mixed The row's links and details.
+	 */
+	public function add_plugin_row_meta( mixed $plugin_meta, mixed $plugin_file ): mixed {
+		$updated_meta = $plugin_meta;
+
+		if ( SPAMSHIELD_WP_BASENAME === $plugin_file && is_array( $plugin_meta ) ) {
+			/* translators: %s is the older plugin's name, Spam Shield */
+			$updated_meta[] = esc_html( sprintf( __( 'Replaces %s 2.x', 'spamshield-wp' ), LEGACY_PLUGIN_NAME ) );
+		}
+
+		return $updated_meta;
 	}
 
 	/**

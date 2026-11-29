@@ -1,9 +1,9 @@
 # Writing a module
 
-> **Provisional until 1.1.** The hooks and public functions in
-> [hooks-and-filters.md](hooks-and-filters.md) are fixed from 1.0.0. The module API described
+> **Provisional until 3.1.** The hooks and public functions in
+> [hooks-and-filters.md](hooks-and-filters.md) are fixed from 3.0.0. The module API described
 > here (the `Module` base class, `Submission`, `Verdict` and the registration action) may still
-> change before 1.1. A breaking change raises `MODULE_API_VERSION`, and core then ignores a
+> change before 3.1. A breaking change raises `MODULE_API_VERSION`, and core then ignores a
 > module written against a version it no longer supports, with a warning in the PHP error log,
 > rather than running it half-working.
 
