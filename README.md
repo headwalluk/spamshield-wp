@@ -24,6 +24,7 @@ a CAPTCHA, and replaces the older **Spam Shield** plugin.
 - [Configuration](docs/configuration.md): every setting, its default, and messages marked "Please check"
 - [Modules](docs/modules.md): what is checked in each plugin, and each one's settings
 - [Troubleshooting](docs/troubleshooting.md): genuine messages refused, spam getting through, and connection problems
+- [Hosting providers](docs/hosting-providers.md): constants, WP-CLI, updates and multisite, for running many sites
 
 ### Developers
 

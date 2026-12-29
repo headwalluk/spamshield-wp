@@ -44,6 +44,7 @@ require_once SPAMSHIELD_WP_PATH . 'includes/class-flood.php';
 require_once SPAMSHIELD_WP_PATH . 'includes/class-activity-log.php';
 require_once SPAMSHIELD_WP_PATH . 'includes/class-checker.php';
 require_once SPAMSHIELD_WP_PATH . 'includes/class-module.php';
+require_once SPAMSHIELD_WP_PATH . 'includes/class-contact-message-module.php';
 require_once SPAMSHIELD_WP_PATH . 'includes/class-module-registry.php';
 require_once SPAMSHIELD_WP_PATH . 'includes/class-settings-page.php';
 require_once SPAMSHIELD_WP_PATH . 'includes/class-activity-page.php';

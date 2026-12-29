@@ -6,6 +6,7 @@
 - [Configuration](configuration.md): every setting, its default, and messages marked "Please check"
 - [Modules](modules.md): what is checked in each plugin, and each one's settings
 - [Troubleshooting](troubleshooting.md): genuine messages refused, spam getting through, and connection problems
+- [Hosting providers](hosting-providers.md): constants, WP-CLI, updates and multisite, for running many sites
 
 ## Developers
 

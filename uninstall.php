@@ -59,6 +59,14 @@ function uninstall_site(): bool {
 		$wpdb->query( $wpdb->prepare( 'DELETE FROM %i WHERE meta_key = %s', $orders_meta_table, META_ORDER_IP ) );
 	}
 
+	$entry_meta_table = $wpdb->prefix . 'gf_entry_meta';
+
+	// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Checking for Gravity Forms' table; no API while the plugin is uninstalled.
+	if ( $entry_meta_table === $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $wpdb->esc_like( $entry_meta_table ) ) ) ) {
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Gravity Forms' entry meta, deleted by our key; Gravity Forms may not be loaded.
+		$wpdb->query( $wpdb->prepare( 'DELETE FROM %i WHERE meta_key = %s', $entry_meta_table, META_GRAVITY_FORMS_VERDICT ) );
+	}
+
 	wp_clear_scheduled_hook( ACTIVITY_PRUNE_HOOK );
 	Github_Updater::delete_cache( basename( __DIR__ ) );
 

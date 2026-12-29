@@ -293,7 +293,7 @@ const NEUTRAL_PREFIX_MAX_CHARS = 64;
 const MODULE_API_VERSION     = 1;
 const MODULE_API_VERSION_MIN = 1;
 const MODULE_ID_PATTERN      = '/^[a-z0-9]+(?:-[a-z0-9]+)*$/';
-const CORE_MODULE_IDS        = array( 'contact-form-7', 'generateblocks-forms', 'wp-comments', 'asgaros-forum', 'fluent-forms', 'ninja-forms', 'kadence-blocks', 'registration', 'woocommerce' );
+const CORE_MODULE_IDS        = array( 'contact-form-7', 'generateblocks-forms', 'wp-comments', 'asgaros-forum', 'fluent-forms', 'ninja-forms', 'kadence-blocks', 'wpforms', 'gravity-forms', 'forminator', 'elementor-pro', 'beaver-builder', 'spectra', 'registration', 'woocommerce' );
 
 const MODULE_STATUS_ACTIVE           = 'active';
 const MODULE_STATUS_PASSIVE          = 'passive';
@@ -322,6 +322,14 @@ const COMMENT_META_KEYS              = array( META_COMMENT_CLASSIFICATION_ID, ME
  * @since 0.8.0
  */
 const META_NINJA_FORMS_CHECK = 'spamshield_check';
+
+/**
+ * Gravity Forms entry meta written by the gravity-forms module: the verdict of a message delivered
+ * as neutral, which its notifications read in a later request. Uninstall deletes it by this key.
+ *
+ * @since 3.1.0
+ */
+const META_GRAVITY_FORMS_VERDICT = 'spamshield_verdict';
 
 /**
  * WooCommerce order meta written by the woocommerce module: the visitor's address as core

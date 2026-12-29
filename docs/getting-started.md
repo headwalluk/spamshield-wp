@@ -20,6 +20,12 @@ its settings. A module stays idle until its plugin is installed.
 - Fluent Forms
 - Ninja Forms
 - Kadence Blocks (the Advanced Form and Form blocks)
+- WPForms (Lite and Pro)
+- Gravity Forms
+- Forminator
+- Elementor Pro forms
+- Beaver Builder's Contact Form, and the one in Ultimate Addons for Beaver Builder
+- Spectra's Form block
 - Asgaros Forum (topics, replies and edits)
 - WordPress comments, including WooCommerce product reviews
 - Account registration: the WordPress form, multisite sign-up and the WooCommerce My Account form
@@ -52,8 +58,19 @@ or enter it under **SpamShield → Settings → General**. When the constant is 
 wins, so a mistyped constant is reported rather than quietly replaced by the stored key.
 `wp-config.php` is the better place: a stored key travels with every copy of the database.
 
-Then press **Test connection** on the General tab. It shows the account, the day's quota, and
-whether the account recognises this site.
+Then press **Test connection** on the General tab. When it works, it shows:
+
+> **Connected.**
+> - Account: *your account's name*
+> - Quota: 12 of 1,000 used today, 988 left.
+> - This site is recognised as example.com.
+
+The quota line reads "Quota: unmetered." on an account with no daily limit. The last line may say the
+site "is not attributed to a site in the account. Checks still work." That only affects how the
+account groups its checks, so there is nothing to fix.
+
+If it fails, it says "The connection test failed." and why. See
+[Troubleshooting](troubleshooting.md#spamshield-cannot-reach-the-api).
 
 ## Behind a proxy or Cloudflare
 
@@ -71,6 +88,14 @@ works.
 
 The older plugin's API key is not copied: the current API doesn't accept old-style keys. Create a
 new `ss_` key in your SpamShield account.
+
+1. Install and activate SpamShield. A notice says "SpamShield is paused."
+2. Add the new key, on the General tab or in `wp-config.php`, and press **Test connection**
+3. Deactivate the older plugin. The next time you open the admin area, a notice says how many
+   settings were copied. Settings you had already saved in SpamShield are left alone
+4. Check the **Protection** and **Modules** tabs, then send yourself a message through your form. It
+   appears under **SpamShield → Activity**
+5. Delete the older plugin once you're sure you won't switch back
 
 ## Other settings in wp-config.php
 

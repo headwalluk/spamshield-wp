@@ -12,6 +12,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Added
 
+- **Modules for six more form plugins:** WPForms, Gravity Forms, Forminator, Elementor Pro, Beaver Builder (with Ultimate Addons for Beaver Builder) and Spectra. With these, every form plugin the older Spam Shield worked with is covered, except Multi Contact Bubble. Each is on by default, and starts checking as soon as you update if its plugin is active. Elementor 4's new form element is checked too, which the older plugin didn't do
 - **View details** on the Plugins screen shows a description, a banner and the changelog, and the Updates screen shows an icon
 - An update that needs a newer WordPress or PHP than the site has is no longer installed automatically
 - Documentation for site owners: every setting, what each module checks, and troubleshooting. A security policy says how to report a vulnerability

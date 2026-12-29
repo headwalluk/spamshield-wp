@@ -32,25 +32,45 @@ See [Messages SpamShield isn't sure about](configuration.md#messages-spamshield-
 
 ## "SpamShield is paused"
 
-The older Spam Shield plugin is still active. Deactivate it and SpamShield takes over.
+> **SpamShield is paused.** The older Spam Shield plugin is still active, so SpamShield is not checking
+> anything. This stops every submission being checked twice.
+
+Deactivate the older plugin and SpamShield takes over.
 
 ## "SpamShield cannot reach the API"
 
-The notice gives the reason, and submissions are still delivered.
+> **SpamShield cannot reach the API, so submissions are not being checked.** *The reason.* Submissions
+> are still delivered.
 
-- **The key was not recognised, or is in the wrong format:** copy it again, in full. It starts with
-  `ss_`
-- **An old-style key:** keys from the older plugin don't work here. Create a new one in your
-  SpamShield account
-- **The quota is used up:** checks resume when it resets
-- **The server could not be reached:** your web server may be blocking outgoing requests to
-  `https://api.spamshield.cloud`. Ask your hosting provider
+The reason is one of these. **Test connection** gives the same ones.
+
+| Reason shown | What to do |
+|---|---|
+| No API key is configured | Add your key on the General tab |
+| The API key is not in the right format, or was not recognised. Check it was copied in full | Copy it again. It is `ss_` and 40 letters and digits |
+| The API key is an old-style key | Keys from the older plugin don't work here. Create a new one in your SpamShield account |
+| The API key has been revoked | Create a new one in your SpamShield account |
+| The API key cannot be used from this server's network | The key is limited to certain addresses. Add your web server's address to it, or ask whoever gave you the key |
+| The SpamShield account is not active, on hold or blocked | Check your SpamShield account, or ask your hosting provider if they gave you the key |
+| Today's SpamShield quota is used up | Checks resume when it resets. If it happens often, you need a bigger quota |
+| The SpamShield API server could not be reached | Your web server may be blocking outgoing requests to `https://api.spamshield.cloud`. Ask your hosting provider |
+| The SpamShield API server URL is not valid | Empty **API server** on the General tab, or correct `SPAMSHIELD_API_BASE_URL` in `wp-config.php`. It must be an `https` address with no path |
 
 ## "SpamShield cannot see visitors' real IP addresses"
+
+The notice goes on to say what it found, usually that requests reach the site from a private address.
 
 Your site is behind a proxy or load balancer that SpamShield doesn't know about, so every visitor
 seems to share one address. Set **Proxy header** and **Proxy addresses** under
 **SpamShield → Settings → Advanced**. Your hosting provider can tell you both.
+
+## "The SpamShield … module failed to start"
+
+> **The SpamShield contact-form-7 module failed to start, so it is not checking anything.**
+
+The rest of SpamShield carries on. It usually follows an update of the plugin that module works with.
+Update SpamShield, and if the notice stays,
+[report it](https://github.com/headwalluk/spamshield-wp/issues) with the message shown.
 
 ## Updates aren't offered
 

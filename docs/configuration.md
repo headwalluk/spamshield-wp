@@ -5,6 +5,13 @@ Advanced. The defaults suit most sites. The one thing SpamShield can't work with
 
 Settings for a single plugin, on the **Modules** tab, are covered in [Modules](modules.md).
 
+**Worth looking at:** the country and alphabet rules, if you only expect enquiries from certain
+places, and the direct-email offer in your form plugin's module.
+
+**Best left alone unless you have a reason:** API server, both proxy settings, **Block messages sent
+from data centres**, and **Also refuse messages SpamShield is unsure about**. The last two stop some
+genuine messages.
+
 ## General
 
 | Setting | Default | What it does |
@@ -23,9 +30,9 @@ data-centre rules are off until you choose them.
 
 | Setting | Default | What it does |
 |---|---|---|
-| Country rule | No country rule | Blocks messages from the countries you list, or accepts messages only from those countries |
+| Country rule | No country rule | **Block messages from these countries**, or **Only accept messages from these countries**. For a business that only serves certain countries. If a visitor's country can't be found, the rule doesn't apply |
 | Countries | Empty | Two-letter codes separated by commas, such as `GB, IE, FR`. With none listed, the rule is off |
-| Alphabet rule | Accept any alphabet | Refuses messages written in non-Latin alphabets, or in Cyrillic. A message counts once a fifth of its letters are in another alphabet, so a foreign name is fine |
+| Alphabet rule | Accept any alphabet | **Refuse messages written mostly in other alphabets** (anything but Latin), or **Refuse messages written mostly in Cyrillic**. A message counts once a fifth of its letters are in another alphabet, so a foreign name is fine |
 | Block messages sent from data centres | Off | Refuses messages from hosting providers, VPNs and proxies. Some real people use these, including anyone on Apple's iCloud Private Relay, so expect to lose some genuine messages |
 | Subject prefix | `[Please check]` | Goes at the start of the email subject when SpamShield isn't sure about a message. See below |
 

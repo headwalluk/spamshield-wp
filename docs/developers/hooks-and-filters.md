@@ -67,7 +67,7 @@ reference number that would only confuse the check.
 |---|---|
 | Contact Form 7 | The `spamshield:nocheck` option on the form tag: `[text your-reference spamshield:nocheck]` |
 | GenerateBlocks Forms | A `data-spamshield-nocheck` HTML attribute on the Form Field or its control (`"false"` switches it off) |
-| Fluent Forms, Ninja Forms, Kadence Blocks | The CSS class `spamshield-nocheck` on the field |
+| Fluent Forms, Ninja Forms, Kadence Blocks, WPForms, Gravity Forms, Forminator, Elementor Pro's Form widget | The CSS class `spamshield-nocheck` on the field |
 
 ## Contact Form 7 mail tags
 
