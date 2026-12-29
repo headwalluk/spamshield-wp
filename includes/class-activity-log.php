@@ -107,6 +107,9 @@ class Activity_Log {
 	public function record( Submission $submission, Verdict $verdict, array $client_block ): int {
 		global $wpdb;
 
+		// On multisite, a site may record a check before its first admin visit creates the table.
+		$this->maybe_install();
+
 		$author  = $submission->get_author();
 		$content = $submission->get_content();
 		$subject = $this->as_text( $content['subject'] ?? null );

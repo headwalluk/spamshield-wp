@@ -77,8 +77,6 @@ The site then makes no requests to GitHub, and an update already offered is with
 - SpamShield can be activated for the network, or site by site
 - There is no network settings screen. Each site has its own settings and its own Activity log
 - The constants apply to every site, so one key in `wp-config.php` covers the network
-- When activated for the network, a site may not keep Activity until someone first opens its admin
-  area. Its submissions are still checked before then, but may not be listed
 - Deleting the plugin removes data only from the sites that ticked **Delete all SpamShield data when
   the plugin is deleted**
 

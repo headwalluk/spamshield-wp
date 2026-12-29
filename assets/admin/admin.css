@@ -6,15 +6,20 @@
  */
 
 :root {
-	--spamshield-blocked: #d63638;
-	--spamshield-blocked-soft: #fcf0f1;
-	--spamshield-blocked-ink: #8a2424;
-	--spamshield-uncertain: #dba617;
-	--spamshield-uncertain-soft: #fcf9e8;
-	--spamshield-uncertain-ink: #614a19;
-	--spamshield-allowed: #00a32a;
-	--spamshield-allowed-soft: #edfaef;
-	--spamshield-allowed-ink: #005c12;
+	/* The brand's verdict colours. Red is for faults only, never for spam. */
+	--spamshield-blocked: #ff8fa9;
+	--spamshield-blocked-soft: #ffe4ea;
+	--spamshield-blocked-ink: #17171c;
+	--spamshield-uncertain: #f2b705;
+	--spamshield-uncertain-soft: #fdf0c8;
+	--spamshield-uncertain-ink: #17171c;
+	--spamshield-allowed: #2440e0;
+	--spamshield-allowed-soft: #e3e8ff;
+	--spamshield-allowed-ink: #2440e0;
+	--spamshield-warning: #dba617;
+	--spamshield-warning-soft: #fcf9e8;
+	--spamshield-error: #d63638;
+	--spamshield-error-soft: #fcf0f1;
 	--spamshield-neutral-soft: #f0f0f1;
 	--spamshield-neutral-ink: #50575e;
 }
@@ -108,13 +113,13 @@
 .spamshield-widget-notice {
 	margin: 12px 0 0;
 	padding: 8px 12px;
-	border-inline-start: 4px solid var(--spamshield-uncertain);
-	background: var(--spamshield-uncertain-soft);
+	border-inline-start: 4px solid var(--spamshield-warning);
+	background: var(--spamshield-warning-soft);
 }
 
 .spamshield-widget-notice.is-error {
-	border-color: var(--spamshield-blocked);
-	background: var(--spamshield-blocked-soft);
+	border-color: var(--spamshield-error);
+	background: var(--spamshield-error-soft);
 }
 
 .spamshield-widget-period {
@@ -220,7 +225,6 @@
 	width: 10px;
 	height: 10px;
 	margin-inline-end: 5px;
-	border-radius: 2px;
 	vertical-align: -1px;
 }
 
@@ -230,9 +234,11 @@
 
 .spamshield-legend .is-uncertain::before {
 	background: var(--spamshield-uncertain);
+	transform: rotate(45deg) scale(0.8);
 }
 
 .spamshield-legend .is-allowed::before {
+	border-radius: 50%;
 	background: var(--spamshield-allowed);
 }
 
@@ -337,8 +343,8 @@
 }
 
 .spamshield-key-note.is-warning {
-	border-inline-start-color: var(--spamshield-uncertain);
-	background: var(--spamshield-uncertain-soft);
+	border-inline-start-color: var(--spamshield-warning);
+	background: var(--spamshield-warning-soft);
 }
 
 .spamshield-key-note .dashicons-info {
@@ -346,7 +352,7 @@
 }
 
 .spamshield-key-note .dashicons-warning {
-	color: var(--spamshield-uncertain);
+	color: var(--spamshield-warning);
 }
 
 .spamshield-key-snippet {
@@ -373,7 +379,7 @@
 }
 
 .spamshield-status-problem {
-	color: var(--spamshield-blocked);
+	color: var(--spamshield-error);
 }
 
 .spamshield-test-connection {
