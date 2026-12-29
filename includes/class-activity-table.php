@@ -56,7 +56,7 @@ class Activity_Table extends \WP_List_Table {
 		);
 		// phpcs:enable WordPress.Security.NonceVerification.Recommended
 
-		$this->filters['since'] = self::get_period_start( $this->filters['period'] );
+		$this->filters['since'] = $this->get_period_start( $this->filters['period'] );
 	}
 
 	/**
@@ -125,7 +125,7 @@ class Activity_Table extends \WP_List_Table {
 				'<a href="%s"%s>%s <span class="count">(%s)</span></a>',
 				esc_url( $view_url ),
 				$view === $this->filters['view'] ? ' class="current" aria-current="page"' : '',
-				esc_html( Activity_Page::get_view_label( $view ) ),
+				esc_html( get_activity_view_label( $view ) ),
 				esc_html( number_format_i18n( $view_counts[ $view ] ?? 0 ) )
 			);
 		}
@@ -156,11 +156,11 @@ class Activity_Table extends \WP_List_Table {
 			$kind_names   = array();
 
 			foreach ( $activity_log->get_distinct_values( 'module_id' ) as $module_id ) {
-				$source_names[ $module_id ] = Activity_Page::get_module_label( $module_id );
+				$source_names[ $module_id ] = get_activity_module_label( $module_id );
 			}
 
 			foreach ( $activity_log->get_distinct_values( 'object_type' ) as $object_type ) {
-				$kind_names[ $object_type ] = Activity_Page::get_kind_label( $object_type );
+				$kind_names[ $object_type ] = get_activity_kind_label( $object_type );
 			}
 
 			$period_names = array(
@@ -170,9 +170,9 @@ class Activity_Table extends \WP_List_Table {
 			);
 
 			echo '<div class="alignleft actions">';
-			self::render_filter( 'source', __( 'All sources', 'spamshield-wp' ), $source_names, (string) $this->filters['module_id'] );
-			self::render_filter( 'kind', __( 'All kinds', 'spamshield-wp' ), $kind_names, (string) $this->filters['object_type'] );
-			self::render_filter( 'period', __( 'Any time', 'spamshield-wp' ), $period_names, (string) $this->filters['period'] );
+			$this->render_filter( 'source', __( 'All sources', 'spamshield-wp' ), $source_names, (string) $this->filters['module_id'] );
+			$this->render_filter( 'kind', __( 'All kinds', 'spamshield-wp' ), $kind_names, (string) $this->filters['object_type'] );
+			$this->render_filter( 'period', __( 'Any time', 'spamshield-wp' ), $period_names, (string) $this->filters['period'] );
 			submit_button( _x( 'Filter', 'verb; button label', 'spamshield-wp' ), '', 'filter_action', false );
 			echo '</div>';
 		}
@@ -202,9 +202,9 @@ class Activity_Table extends \WP_List_Table {
 	 * @return string The cell.
 	 */
 	protected function column_created( array $item ): string {
-		$entry_time = Activity_Page::format_entry_time( (string) $item['created_gmt'] );
+		$entry_time = format_activity_time( (string) $item['created_gmt'] );
 
-		return sprintf( '<a href="%s">%s</a><br><span class="description">%s</span>', esc_url( Activity_Page::get_entry_url( (int) $item['id'] ) ), esc_html( $entry_time['ago'] ), esc_html( $entry_time['date'] ) );
+		return sprintf( '<a href="%s">%s</a><br><span class="description">%s</span>', esc_url( get_activity_entry_url( (int) $item['id'] ) ), esc_html( $entry_time['ago'] ), esc_html( $entry_time['date'] ) );
 	}
 
 	/**
@@ -214,7 +214,7 @@ class Activity_Table extends \WP_List_Table {
 	 * @return string The cell.
 	 */
 	protected function column_status( array $item ): string {
-		$status_pill     = Activity_Page::get_status_pill( $item );
+		$status_pill     = get_activity_status_pill( $item );
 		$reason_messages = is_array( $item['details']['reasonMessages'] ?? null ) ? $item['details']['reasonMessages'] : array();
 
 		return sprintf(
@@ -260,8 +260,8 @@ class Activity_Table extends \WP_List_Table {
 	 * @return string The cell.
 	 */
 	protected function column_message( array $item ): string {
-		$entry_url = Activity_Page::get_entry_url( (int) $item['id'] );
-		$excerpt   = Activity_Page::get_excerpt( (string) $item['body'] );
+		$entry_url = get_activity_entry_url( (int) $item['id'] );
+		$excerpt   = get_activity_excerpt( (string) $item['body'] );
 
 		return sprintf(
 			'%s%s%s',
@@ -270,7 +270,7 @@ class Activity_Table extends \WP_List_Table {
 			$this->row_actions(
 				array(
 					'view'   => sprintf( '<a href="%s">%s</a>', esc_url( $entry_url ), esc_html_x( 'View', 'verb; row action', 'spamshield-wp' ) ),
-					'delete' => sprintf( '<a class="submitdelete" href="%s">%s</a>', esc_url( Activity_Page::get_delete_url( (int) $item['id'] ) ), esc_html_x( 'Delete', 'verb; row action', 'spamshield-wp' ) ),
+					'delete' => sprintf( '<a class="submitdelete" href="%s">%s</a>', esc_url( get_activity_delete_url( (int) $item['id'] ) ), esc_html_x( 'Delete', 'verb; row action', 'spamshield-wp' ) ),
 				)
 			)
 		);
@@ -285,8 +285,8 @@ class Activity_Table extends \WP_List_Table {
 	protected function column_source( array $item ): string {
 		return sprintf(
 			'%s<br><span class="description">%s</span>',
-			esc_html( Activity_Page::get_module_label( (string) $item['module_id'] ) ),
-			esc_html( Activity_Page::get_kind_label( (string) $item['object_type'] ) )
+			esc_html( get_activity_module_label( (string) $item['module_id'] ) ),
+			esc_html( get_activity_kind_label( (string) $item['object_type'] ) )
 		);
 	}
 
@@ -298,7 +298,7 @@ class Activity_Table extends \WP_List_Table {
 	 * @param array<string,string> $choice_labels  Labels keyed by value.
 	 * @param string               $selected_value The current value.
 	 */
-	private static function render_filter( string $field_name, string $all_label, array $choice_labels, string $selected_value ): void {
+	private function render_filter( string $field_name, string $all_label, array $choice_labels, string $selected_value ): void {
 		printf( '<label class="screen-reader-text" for="spamshield-filter-%1$s">%2$s</label><select name="%1$s" id="spamshield-filter-%1$s">', esc_attr( $field_name ), esc_html( $all_label ) );
 		printf( '<option value="">%s</option>', esc_html( $all_label ) );
 
@@ -315,7 +315,7 @@ class Activity_Table extends \WP_List_Table {
 	 * @param string $period today, 7d, 30d, or empty for any time.
 	 * @return int A timestamp, or 0 for any time.
 	 */
-	private static function get_period_start( string $period ): int {
+	private function get_period_start( string $period ): int {
 		$period_start = 0;
 
 		if ( 'today' === $period ) {

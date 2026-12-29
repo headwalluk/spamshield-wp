@@ -157,7 +157,7 @@ class Module_Registry {
 	 * @param Module $module The module.
 	 * @return array<string,mixed> The entry.
 	 */
-	public static function get_enabled_schema( Module $module ): array {
+	public function get_enabled_schema( Module $module ): array {
 		return array(
 			'type'    => Option_Schema::TYPE_BOOL,
 			'default' => $module->is_enabled_by_default(),
@@ -170,7 +170,7 @@ class Module_Registry {
 	 *
 	 * @return array<string,array{message:string,failed_at:int}> Failures keyed by module id.
 	 */
-	public static function get_failures(): array {
+	public function get_failures(): array {
 		$stored_failures = get_option( OPTION_MODULE_FAILURES, array() );
 
 		return is_array( $stored_failures ) ? $stored_failures : array();
@@ -263,7 +263,7 @@ class Module_Registry {
 	 */
 	private function start( Module $module ): void {
 		$module_id = $module->get_id();
-		$failures  = self::get_failures();
+		$failures  = $this->get_failures();
 
 		try {
 			$module->register_hooks();

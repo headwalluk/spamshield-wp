@@ -164,7 +164,7 @@ class Api_Client {
 	private function request( string $method, string $path, ?array $request_body, bool $needs_key, int $timeout_seconds = API_TIMEOUT_SECONDS ): Api_Result {
 		$api_result = $this->send( $method, $path, $request_body, $needs_key, $timeout_seconds );
 
-		Api_Health::record( $api_result, $needs_key );
+		Plugin::instance()->get_api_health()->record( $api_result, $needs_key );
 
 		if ( API_PROBLEM_QUOTA_EXHAUSTED === $api_result->get_problem_type() ) {
 			$backoff_seconds = min( API_MAX_BACKOFF_SECS, max( 1, $api_result->get_retry_after_seconds() ?? API_DEFAULT_BACKOFF_SECS ) );
@@ -190,15 +190,15 @@ class Api_Client {
 		$backoff_until = get_transient( TRANSIENT_API_BACKOFF );
 
 		if ( '' === $this->base_url ) {
-			return Api_Result::bad_base_url();
+			return new Api_Result( Api_Result::KIND_BAD_BASE_URL, message: 'The API base URL is not valid, so nothing was sent.' );
 		}
 
 		if ( $needs_key && null === $this->api_key ) {
-			return Api_Result::not_configured();
+			return new Api_Result( Api_Result::KIND_NOT_CONFIGURED, message: 'No usable API key: neither SPAMSHIELD_API_KEY nor the stored setting holds an ss_ key.' );
 		}
 
 		if ( $needs_key && is_numeric( $backoff_until ) && (int) $backoff_until > time() ) {
-			return Api_Result::not_sent( sprintf( 'Quota exhausted; backing off for %d more seconds.', (int) $backoff_until - time() ) );
+			return new Api_Result( Api_Result::KIND_NOT_SENT, message: sprintf( 'Quota exhausted; backing off for %d more seconds.', (int) $backoff_until - time() ) );
 		}
 
 		$headers = array(
@@ -218,7 +218,7 @@ class Api_Client {
 		}
 
 		if ( false === $encoded_body ) {
-			$api_result = Api_Result::not_sent( 'The request body could not be encoded as JSON: ' . json_last_error_msg() );
+			$api_result = new Api_Result( Api_Result::KIND_NOT_SENT, message: 'The request body could not be encoded as JSON: ' . json_last_error_msg() );
 		} else {
 			$response = wp_remote_request(
 				$this->base_url . API_PATH_PREFIX . $path,
@@ -247,23 +247,24 @@ class Api_Client {
 	 */
 	private function parse_response( array|\WP_Error $response ): Api_Result {
 		if ( is_wp_error( $response ) ) {
-			return Api_Result::transport_error( $response->get_error_message() );
+			return new Api_Result( Api_Result::KIND_TRANSPORT_ERROR, message: $response->get_error_message() );
 		}
 
 		$http_status          = (int) wp_remote_retrieve_response_code( $response );
 		$decoded_body         = json_decode( (string) wp_remote_retrieve_body( $response ), true );
-		$rate_limit_remaining = self::read_integer_header( $response, 'ratelimit-remaining' );
+		$rate_limit_remaining = $this->read_integer_header( $response, 'ratelimit-remaining' );
 		$api_result           = null;
 
 		if ( $http_status >= 300 && $http_status < 400 ) {
-			$api_result = Api_Result::malformed( $http_status, 'The server answered with a redirect, which is not followed. Check the API server URL.' );
+			$api_result = new Api_Result( Api_Result::KIND_MALFORMED, $http_status, message: 'The server answered with a redirect, which is not followed. Check the API server URL.' );
 		} elseif ( ! is_array( $decoded_body ) || ! isset( $decoded_body['timing'] ) ) {
 			// No top-level timing: a proxy error page or captive portal, not the API.
-			$api_result = Api_Result::malformed( $http_status, 'The response was not JSON carrying timing.' );
+			$api_result = new Api_Result( Api_Result::KIND_MALFORMED, $http_status, message: 'The response was not JSON carrying timing.' );
 		} elseif ( $http_status >= 200 && $http_status < 300 ) {
-			$api_result = Api_Result::success( $http_status, $decoded_body, $rate_limit_remaining );
+			$api_result = new Api_Result( Api_Result::KIND_SUCCESS, $http_status, $decoded_body, rate_limit_remaining: $rate_limit_remaining );
 		} else {
-			$api_result = Api_Result::problem( $http_status, $decoded_body, self::read_integer_header( $response, 'retry-after' ), $rate_limit_remaining );
+			$problem_title = is_string( $decoded_body['title'] ?? null ) ? $decoded_body['title'] : '';
+			$api_result    = new Api_Result( Api_Result::KIND_PROBLEM, $http_status, $decoded_body, $problem_title, $this->read_integer_header( $response, 'retry-after' ), $rate_limit_remaining );
 		}
 
 		return $api_result;
@@ -276,7 +277,7 @@ class Api_Client {
 	 * @param string              $header_name Lower-case header name.
 	 * @return int|null The value, or null when absent or not an integer.
 	 */
-	private static function read_integer_header( array $response, string $header_name ): ?int {
+	private function read_integer_header( array $response, string $header_name ): ?int {
 		$header_value = wp_remote_retrieve_header( $response, $header_name );
 		$header_value = is_array( $header_value ) ? (string) reset( $header_value ) : (string) $header_value;
 

@@ -61,18 +61,6 @@ class Flood {
 	}
 
 	/**
-	 * Build the default counter for an API kind, counted under the kind.
-	 *
-	 * @param string $object_type The API kind.
-	 * @return Flood The counter.
-	 */
-	public static function for_kind( string $object_type ): Flood {
-		$kind_limits = FLOOD_LIMITS_BY_KIND[ $object_type ] ?? array( FLOOD_DEFAULT_LIMIT, FLOOD_DEFAULT_WINDOW_SECS );
-
-		return new self( $object_type, $kind_limits[0], $kind_limits[1] );
-	}
-
-	/**
 	 * Get the bucket.
 	 *
 	 * @return string The bucket.
@@ -159,7 +147,7 @@ class Flood {
 	 * @param string $ip A normalised IP address.
 	 * @return string The key.
 	 */
-	public static function get_address_key( string $ip ): string {
+	public function get_address_key( string $ip ): string {
 		$packed_address = inet_pton( $ip );
 		$address_key    = $ip;
 
@@ -257,7 +245,7 @@ class Flood {
 	private function get_lock_name( string $ip ): string {
 		global $wpdb;
 
-		return FLOOD_LOCK_PREFIX . md5( $wpdb->dbname . '|' . $wpdb->prefix . '|' . $this->bucket . '|' . self::get_address_key( $ip ) );
+		return FLOOD_LOCK_PREFIX . md5( $wpdb->dbname . '|' . $wpdb->prefix . '|' . $this->bucket . '|' . $this->get_address_key( $ip ) );
 	}
 
 	/**
@@ -267,6 +255,6 @@ class Flood {
 	 * @return string The name.
 	 */
 	private function get_transient_name( string $ip ): string {
-		return TRANSIENT_FLOOD_PREFIX . md5( $this->bucket . '|' . self::get_address_key( $ip ) );
+		return TRANSIENT_FLOOD_PREFIX . md5( $this->bucket . '|' . $this->get_address_key( $ip ) );
 	}
 }

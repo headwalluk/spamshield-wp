@@ -188,11 +188,11 @@ class Wp_Comments_Module extends Module {
 		// wp_new_comment() takes slashed data (wp_handle_comment_submission() wp_slash()es it) and passes it on so.
 		$comment_data = wp_unslash( $comment_data );
 
-		if ( ! self::is_checked_comment( $comment_data ) ) {
+		if ( ! $this->is_checked_comment( $comment_data ) ) {
 			return $approved;
 		}
 
-		$fingerprint  = self::get_fingerprint( $comment_data );
+		$fingerprint  = $this->get_fingerprint( $comment_data );
 		$is_rechecked = $this->pending_verdict instanceof Verdict && $fingerprint === $this->pending_fingerprint;
 		$verdict      = $is_rechecked ? $this->pending_verdict : $this->check( $this->build_submission( $comment_data ) );
 
@@ -243,7 +243,7 @@ class Wp_Comments_Module extends Module {
 	 * @param array<string,mixed> $comment_data The comment's data.
 	 * @return bool True when it is checked.
 	 */
-	private static function is_checked_comment( array $comment_data ): bool {
+	private function is_checked_comment( array $comment_data ): bool {
 		$comment_type = is_string( $comment_data['comment_type'] ?? null ) ? $comment_data['comment_type'] : '';
 		$user_id      = (int) ( $comment_data['user_id'] ?? $comment_data['user_ID'] ?? 0 );
 		$body         = is_string( $comment_data['comment_content'] ?? null ) ? trim( $comment_data['comment_content'] ) : '';
@@ -257,11 +257,11 @@ class Wp_Comments_Module extends Module {
 	 * @param array<string,mixed> $comment_data The comment's data.
 	 * @return string The fingerprint.
 	 */
-	private static function get_fingerprint( array $comment_data ): string {
+	private function get_fingerprint( array $comment_data ): string {
 		$fingerprint_parts = array();
 
 		foreach ( array( 'comment_post_ID', 'comment_parent', 'comment_type', 'comment_author_email' ) as $data_key ) {
-			$fingerprint_parts[] = self::as_text( $comment_data[ $data_key ] ?? null );
+			$fingerprint_parts[] = $this->as_text( $comment_data[ $data_key ] ?? null );
 		}
 
 		return md5( implode( "\n", $fingerprint_parts ) );
@@ -276,9 +276,9 @@ class Wp_Comments_Module extends Module {
 	private function build_submission( array $comment_data ): Submission {
 		$post_id      = (int) ( $comment_data['comment_post_ID'] ?? 0 );
 		$parent_id    = (int) ( $comment_data['comment_parent'] ?? 0 );
-		$author_email = self::as_text( $comment_data['comment_author_email'] ?? null );
-		$author_url   = self::as_text( $comment_data['comment_author_url'] ?? null );
-		$comment_ip   = (string) $this->filter_comment_user_ip( self::as_text( $comment_data['comment_author_IP'] ?? null ) );
+		$author_email = $this->as_text( $comment_data['comment_author_email'] ?? null );
+		$author_url   = $this->as_text( $comment_data['comment_author_url'] ?? null );
+		$comment_ip   = (string) $this->filter_comment_user_ip( $this->as_text( $comment_data['comment_author_IP'] ?? null ) );
 		$signals      = array( 'isLoggedIn' => false );
 
 		if ( '' !== $author_email ) {
@@ -299,12 +299,12 @@ class Wp_Comments_Module extends Module {
 			object_type: API_KIND_COMMENT,
 			reference: sprintf( 'comment-%d-%s', $post_id, strtolower( wp_generate_password( 12, false ) ) ),
 			author: array(
-				'name'  => self::as_text( $comment_data['comment_author'] ?? null ),
+				'name'  => $this->as_text( $comment_data['comment_author'] ?? null ),
 				'email' => $author_email,
 				'url'   => $author_url,
 			),
 			content: array(
-				'body'   => self::as_text( $comment_data['comment_content'] ?? null ),
+				'body'   => $this->as_text( $comment_data['comment_content'] ?? null ),
 				'format' => 'html',
 			),
 			context: array(
@@ -323,7 +323,7 @@ class Wp_Comments_Module extends Module {
 	 * @param mixed $raw_value The value.
 	 * @return string The string, or empty for a non-scalar.
 	 */
-	private static function as_text( mixed $raw_value ): string {
+	private function as_text( mixed $raw_value ): string {
 		return is_scalar( $raw_value ) ? trim( (string) $raw_value ) : '';
 	}
 }

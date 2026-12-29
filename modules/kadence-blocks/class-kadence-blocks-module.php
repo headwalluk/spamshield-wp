@@ -193,7 +193,7 @@ class Kadence_Blocks_Module extends Module {
 		}
 
 		$this->refusal_html = '';
-		$nocheck_ids        = self::get_nocheck_field_ids( is_array( $form_args['fields'] ?? null ) ? $form_args['fields'] : array() );
+		$nocheck_ids        = $this->get_nocheck_field_ids( is_array( $form_args['fields'] ?? null ) ? $form_args['fields'] : array() );
 		$checked_fields     = array();
 
 		foreach ( $processed_fields as $processed_field ) {
@@ -203,7 +203,7 @@ class Kadence_Blocks_Module extends Module {
 					'label' => (string) ( $processed_field['label'] ?? '' ),
 					'name'  => (string) ( $processed_field['name'] ?? '' ),
 					// Kadence reads Advanced Form values from $_POST without wp_unslash().
-					'value' => self::flatten_value( wp_unslash( $processed_field['value'] ?? null ) ),
+					'value' => $this->flatten_value( wp_unslash( $processed_field['value'] ?? null ) ),
 				);
 			}
 		}
@@ -240,9 +240,9 @@ class Kadence_Blocks_Module extends Module {
 		// phpcs:enable WordPress.Security.NonceVerification.Missing
 		$form_block     = '' !== $form_id && '' !== $form_post_id && class_exists( '\KB_Ajax_Form' ) ? $this->find_legacy_form( $form_post_id, $form_id ) : null;
 		$is_honeypot_on = null !== $form_block && ( ! isset( $form_block['honeyPot'] ) || true === $form_block['honeyPot'] );
-		$checked_fields = null !== $form_block ? self::read_legacy_fields( is_array( $form_block['fields'] ?? null ) ? $form_block['fields'] : self::DEFAULT_LEGACY_FIELDS ) : null;
+		$checked_fields = null !== $form_block ? $this->read_legacy_fields( is_array( $form_block['fields'] ?? null ) ? $form_block['fields'] : self::DEFAULT_LEGACY_FIELDS ) : null;
 
-		if ( null !== $checked_fields && ! ( $is_honeypot_on && '' !== $honeypot ) && ! self::will_kadence_refuse_first( $form_block ) ) {
+		if ( null !== $checked_fields && ! ( $is_honeypot_on && '' !== $honeypot ) && ! $this->will_kadence_refuse_first( $form_block ) ) {
 			$email_entries  = is_array( $form_block['email'] ?? null ) ? $form_block['email'] : array();
 			$email_settings = is_array( $email_entries[0] ?? null ) ? $email_entries[0] : array();
 			$form_actions   = is_array( $form_block['actions'] ?? null ) ? $form_block['actions'] : array( 'email' );
@@ -267,7 +267,7 @@ class Kadence_Blocks_Module extends Module {
 	 * @param array<string,mixed> $form_block The Form block's attributes.
 	 * @return bool True when Kadence will refuse it.
 	 */
-	private static function will_kadence_refuse_first( array $form_block ): bool {
+	private function will_kadence_refuse_first( array $form_block ): bool {
 		// phpcs:disable WordPress.Security.NonceVerification.Missing -- Reads only whether Kadence's own fields are present; Kadence verifies them.
 		$is_nonce_refused = (bool) apply_filters( 'kadence_blocks_form_verify_nonce', false ) && false === check_ajax_referer( 'kb_form_nonce', '_kb_form_verify', false ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Kadence's own filter, read to match its handler.
 		$is_recaptcha_on  = isset( $form_block['recaptcha'] ) && true === $form_block['recaptcha'];
@@ -291,7 +291,7 @@ class Kadence_Blocks_Module extends Module {
 			$mail_recipient = is_array( $mail_atts['to'] ?? null ) ? implode( ',', $mail_atts['to'] ) : (string) ( $mail_atts['to'] ?? '' );
 			$subject_prefix = get_neutral_subject_prefix();
 
-			if ( self::normalise_recipients( $mail_recipient ) === self::normalise_recipients( $this->neutral_recipient ) ) {
+			if ( $this->normalise_recipients( $mail_recipient ) === $this->normalise_recipients( $this->neutral_recipient ) ) {
 				$this->neutral_recipient = '';
 				$updated_atts['subject'] = str_starts_with( $mail_atts['subject'], $subject_prefix ) ? $mail_atts['subject'] : $subject_prefix . ' ' . $mail_atts['subject'];
 			}
@@ -312,11 +312,11 @@ class Kadence_Blocks_Module extends Module {
 	 */
 	private function apply_verdict( Verdict $verdict, array $checked_fields, array $email_settings, array $form_actions, array $log_fields ): bool {
 		$is_refused     = $verdict->is_spam() || ( $verdict->is_neutral() && true === $this->get_option( 'reject_neutral' ) );
-		$form_recipient = in_array( 'email', $form_actions, true ) ? self::get_form_recipient( $email_settings ) : '';
+		$form_recipient = in_array( 'email', $form_actions, true ) ? $this->get_form_recipient( $email_settings ) : '';
 
 		if ( $is_refused ) {
 			$address            = true === $this->get_option( 'direct_email' ) ? $this->get_direct_email_address( $form_recipient ) : '';
-			$this->refusal_html = $this->build_refusal_html( $address, self::collect_messages( $checked_fields ), 'an address in the form\'s email settings' );
+			$this->refusal_html = $this->build_refusal_html( $address, $this->collect_messages( $checked_fields ), 'an address in the form\'s email settings' );
 			$this->log_block( $verdict, $log_fields );
 		} elseif ( $verdict->is_neutral() && '' !== get_neutral_subject_prefix() ) {
 			$this->neutral_recipient = $form_recipient;
@@ -350,7 +350,7 @@ class Kadence_Blocks_Module extends Module {
 	 * @param array<string,mixed> $email_settings The form's email action settings.
 	 * @return string The recipients, comma-separated.
 	 */
-	private static function get_form_recipient( array $email_settings ): string {
+	private function get_form_recipient( array $email_settings ): string {
 		$email_to = is_string( $email_settings['emailTo'] ?? null ) ? trim( $email_settings['emailTo'] ) : '';
 
 		return '' !== $email_to ? $email_to : (string) get_option( 'admin_email' );
@@ -362,7 +362,7 @@ class Kadence_Blocks_Module extends Module {
 	 * @param string $recipients The list.
 	 * @return string The normalised list.
 	 */
-	private static function normalise_recipients( string $recipients ): string {
+	private function normalise_recipients( string $recipients ): string {
 		return strtolower( (string) preg_replace( '/\s+/', '', $recipients ) );
 	}
 
@@ -412,7 +412,7 @@ class Kadence_Blocks_Module extends Module {
 			}
 		}
 
-		$content['body'] = implode( "\n\n", self::collect_messages( $checked_fields ) );
+		$content['body'] = implode( "\n\n", $this->collect_messages( $checked_fields ) );
 
 		// The API scores an empty body as malformed (content.sanity), so a form with no message
 		// field sends its text values as the body instead.
@@ -438,7 +438,7 @@ class Kadence_Blocks_Module extends Module {
 	 * @param array<int,array{type:string,label:string,name:string,value:string}> $checked_fields The fields.
 	 * @return array<int,string> The messages.
 	 */
-	private static function collect_messages( array $checked_fields ): array {
+	private function collect_messages( array $checked_fields ): array {
 		$message_fields = array_filter( $checked_fields, fn( $checked_field ) => 'textarea' === $checked_field['type'] && '' !== $checked_field['value'] );
 
 		return array_values( array_map( fn( $checked_field ) => $checked_field['value'], $message_fields ) );
@@ -450,7 +450,7 @@ class Kadence_Blocks_Module extends Module {
 	 * @param array<int,mixed> $form_fields Each field block's attributes.
 	 * @return array<int,string> The ids.
 	 */
-	private static function get_nocheck_field_ids( array $form_fields ): array {
+	private function get_nocheck_field_ids( array $form_fields ): array {
 		$nocheck_ids = array();
 
 		foreach ( $form_fields as $form_field ) {
@@ -470,7 +470,7 @@ class Kadence_Blocks_Module extends Module {
 	 * @param array<int,mixed> $form_fields The block's fields: type, label, required, multiSelect.
 	 * @return array<int,array{type:string,label:string,name:string,value:string}>|null The fields, or null when a required one is empty, which Kadence refuses itself.
 	 */
-	private static function read_legacy_fields( array $form_fields ): ?array {
+	private function read_legacy_fields( array $form_fields ): ?array {
 		$checked_fields = array();
 
 		foreach ( $form_fields as $field_index => $form_field ) {
@@ -478,7 +478,7 @@ class Kadence_Blocks_Module extends Module {
 			$field_type = is_array( $form_field ) && is_string( $form_field['type'] ?? null ) ? $form_field['type'] : 'text';
 			// phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Kadence's own handler checks the nonce; the value is sanitised below by its type.
 			$raw_value   = isset( $_POST[ $field_name ] ) ? wp_unslash( $_POST[ $field_name ] ) : '';
-			$field_value = self::flatten_value( $raw_value );
+			$field_value = $this->flatten_value( $raw_value );
 			$field_value = 'textarea' === $field_type ? sanitize_textarea_field( $field_value ) : ( 'email' === $field_type ? sanitize_email( $field_value ) : sanitize_text_field( $field_value ) );
 
 			if ( is_array( $form_field ) && true === ( $form_field['required'] ?? false ) && '' === $field_value ) {
@@ -526,7 +526,7 @@ class Kadence_Blocks_Module extends Module {
 			$block_content = $form_post instanceof \WP_Post ? $form_post->post_content : '';
 		}
 
-		$form_block = self::find_form_block( parse_blocks( $block_content ), $form_id, 0 );
+		$form_block = $this->find_form_block( parse_blocks( $block_content ), $form_id, 0 );
 
 		if ( null === $form_block ) {
 			$this->log( LOG_LEVEL_DEBUG, sprintf( 'Form block %s not found in %s; left to Kadence.', $form_id, $form_post_id ) );
@@ -543,7 +543,7 @@ class Kadence_Blocks_Module extends Module {
 	 * @param int              $depth   How many reusable blocks deep the search is.
 	 * @return array<string,mixed>|null The block's attributes, or null.
 	 */
-	private static function find_form_block( array $blocks, string $form_id, int $depth ): ?array {
+	private function find_form_block( array $blocks, string $form_id, int $depth ): ?array {
 		$form_attributes = null;
 
 		foreach ( $blocks as $block ) {
@@ -555,9 +555,9 @@ class Kadence_Blocks_Module extends Module {
 			if ( 'kadence/form' === $block_name && ( $block_attributes['uniqueID'] ?? null ) === $form_id ) {
 				$form_attributes = $block_attributes;
 			} elseif ( ! empty( $inner_blocks ) ) {
-				$form_attributes = self::find_form_block( $inner_blocks, $form_id, $depth );
+				$form_attributes = $this->find_form_block( $inner_blocks, $form_id, $depth );
 			} elseif ( $reusable_post instanceof \WP_Post && 'wp_block' === $reusable_post->post_type ) {
-				$form_attributes = self::find_form_block( parse_blocks( $reusable_post->post_content ), $form_id, $depth + 1 );
+				$form_attributes = $this->find_form_block( parse_blocks( $reusable_post->post_content ), $form_id, $depth + 1 );
 			} else {
 				// Not this form, and nothing inside it.
 			}
@@ -576,7 +576,7 @@ class Kadence_Blocks_Module extends Module {
 	 * @param mixed $submitted_value The value.
 	 * @return string The value.
 	 */
-	private static function flatten_value( mixed $submitted_value ): string {
+	private function flatten_value( mixed $submitted_value ): string {
 		$flat_value = '';
 
 		if ( is_array( $submitted_value ) ) {

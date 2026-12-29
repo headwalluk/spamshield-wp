@@ -214,11 +214,11 @@ class Asgaros_Forum_Module extends Module {
 					$author_id,
 					sprintf( 'asgaros-topic-%d', $forum_id ),
 					array(
-						'title' => self::as_unslashed_text( $add_topic['subject'] ?? null ),
-						'body'  => self::as_unslashed_text( $add_topic['content'] ?? null ),
+						'title' => $this->as_unslashed_text( $add_topic['subject'] ?? null ),
+						'body'  => $this->as_unslashed_text( $add_topic['content'] ?? null ),
 					),
 					array(
-						'forum'       => self::get_forum_name( $forum_id ),
+						'forum'       => $this->get_forum_name( $forum_id ),
 						'isNewThread' => true,
 					)
 				)
@@ -226,7 +226,7 @@ class Asgaros_Forum_Module extends Module {
 
 			if ( $this->is_refused( $verdict, array( 'forum' => $forum_id ) ) ) {
 				$add_topic['add_topic'] = false;
-				$add_topic['warning']   = self::get_refusal_message();
+				$add_topic['warning']   = $this->get_refusal_message();
 			}
 		}
 
@@ -252,19 +252,19 @@ class Asgaros_Forum_Module extends Module {
 				$this->build_submission(
 					$author_id,
 					sprintf( 'asgaros-reply-%d', $topic_id ),
-					array( 'body' => self::as_unslashed_text( $add_post['content'] ?? null ) ),
+					array( 'body' => $this->as_unslashed_text( $add_post['content'] ?? null ) ),
 					array(
-						'forum'       => self::get_forum_name( (int) ( $add_post['forum'] ?? 0 ) ),
+						'forum'       => $this->get_forum_name( (int) ( $add_post['forum'] ?? 0 ) ),
 						'threadId'    => $topic_id > 0 ? $topic_id : null,
 						'isNewThread' => false,
-						'postUrl'     => self::get_topic_url( $topic_id ),
+						'postUrl'     => $this->get_topic_url( $topic_id ),
 					)
 				)
 			);
 
 			if ( $this->is_refused( $verdict, array( 'topic' => $topic_id ) ) ) {
 				$add_post['add_post'] = false;
-				$add_post['warning']  = self::get_refusal_message();
+				$add_post['warning']  = $this->get_refusal_message();
 			}
 		}
 
@@ -285,12 +285,12 @@ class Asgaros_Forum_Module extends Module {
 		$editor_id = (int) ( $edit_post['editor'] ?? 0 );
 
 		if ( $this->is_checked_user( $editor_id ) ) {
-			$edited_ids = self::get_edited_ids();
-			$content    = array( 'body' => self::as_unslashed_text( $edit_post['content'] ?? null ) );
+			$edited_ids = $this->get_edited_ids();
+			$content    = array( 'body' => $this->as_unslashed_text( $edit_post['content'] ?? null ) );
 
 			// Asgaros fills the subject with the topic's title for every post; only a first post owns it.
 			if ( $edited_ids['is_first_post'] ) {
-				$content['title'] = self::as_unslashed_text( $edit_post['subject'] ?? null );
+				$content['title'] = $this->as_unslashed_text( $edit_post['subject'] ?? null );
 			}
 
 			$verdict = $this->check(
@@ -301,14 +301,14 @@ class Asgaros_Forum_Module extends Module {
 					array(
 						'threadId'    => $edited_ids['topic_id'] > 0 ? $edited_ids['topic_id'] : null,
 						'isNewThread' => false,
-						'postUrl'     => self::get_topic_url( $edited_ids['topic_id'] ),
+						'postUrl'     => $this->get_topic_url( $edited_ids['topic_id'] ),
 					)
 				)
 			);
 
 			if ( $this->is_refused( $verdict, array( 'post' => $edited_ids['post_id'] ) ) ) {
 				$edit_post['edit_post'] = false;
-				$edit_post['warning']   = self::get_refusal_message();
+				$edit_post['warning']   = $this->get_refusal_message();
 			}
 		}
 
@@ -328,7 +328,7 @@ class Asgaros_Forum_Module extends Module {
 	public function count_saved_topic( mixed $post_id, mixed $topic_id, mixed $subject, mixed $content, mixed $topic_url, mixed $author_id ): void {
 		$author_id   = is_numeric( $author_id ) ? (int) $author_id : 0;
 		$topic_limit = $this->get_topic_limit();
-		$poster_key  = self::get_poster_key( $author_id );
+		$poster_key  = $this->get_poster_key( $author_id );
 
 		if ( $topic_limit instanceof Flood && '' !== $poster_key && $this->is_checked_user( $author_id ) ) {
 			$topic_limit->record( $poster_key );
@@ -352,7 +352,7 @@ class Asgaros_Forum_Module extends Module {
 		 * @param bool $is_checked True to check this user.
 		 * @param int  $user_id    The user, or 0 for a guest.
 		 */
-		return (bool) apply_filters( 'spamshield_asgaros_forum_check_user', ! self::is_forum_moderator( $user_id ), $user_id );
+		return (bool) apply_filters( 'spamshield_asgaros_forum_check_user', ! $this->is_forum_moderator( $user_id ), $user_id );
 	}
 
 	/**
@@ -363,7 +363,7 @@ class Asgaros_Forum_Module extends Module {
 	 */
 	private function is_over_topic_limit( int $author_id ): bool {
 		$topic_limit = $this->get_topic_limit();
-		$poster_key  = self::get_poster_key( $author_id );
+		$poster_key  = $this->get_poster_key( $author_id );
 		$is_over     = $topic_limit instanceof Flood && '' !== $poster_key && $topic_limit->is_flooding( $poster_key );
 
 		if ( $is_over ) {
@@ -449,7 +449,7 @@ class Asgaros_Forum_Module extends Module {
 	 *
 	 * @return string The message.
 	 */
-	private static function get_refusal_message(): string {
+	private function get_refusal_message(): string {
 		return __( 'Sorry, your post was refused by our spam filter.', 'spamshield-wp' );
 	}
 
@@ -459,7 +459,7 @@ class Asgaros_Forum_Module extends Module {
 	 * @param int $author_id The author, or 0 for a guest.
 	 * @return string The key, or empty when a guest has no known address.
 	 */
-	private static function get_poster_key( int $author_id ): string {
+	private function get_poster_key( int $author_id ): string {
 		return $author_id > 0 ? 'user-' . $author_id : (string) Plugin::instance()->get_visitor_ip()->get_ip();
 	}
 
@@ -472,8 +472,8 @@ class Asgaros_Forum_Module extends Module {
 	 * @param int $user_id The user, or 0 for a guest.
 	 * @return bool True for forum staff.
 	 */
-	private static function is_forum_moderator( int $user_id ): bool {
-		$forum_instance = self::get_forum_instance();
+	private function is_forum_moderator( int $user_id ): bool {
+		$forum_instance = $this->get_forum_instance();
 		$is_moderator   = false;
 
 		if ( $user_id < 1 ) {
@@ -494,8 +494,8 @@ class Asgaros_Forum_Module extends Module {
 	 *
 	 * @return array{post_id:int,topic_id:int,is_first_post:bool} The ids, 0 when unknown; an unknown post counts as first.
 	 */
-	private static function get_edited_ids(): array {
-		$forum_instance = self::get_forum_instance();
+	private function get_edited_ids(): array {
+		$forum_instance = $this->get_forum_instance();
 		$post_id        = null !== $forum_instance && is_numeric( $forum_instance->current_post ?? null ) ? (int) $forum_instance->current_post : 0;
 		$is_first_post  = true;
 
@@ -516,15 +516,15 @@ class Asgaros_Forum_Module extends Module {
 	 * @param int $forum_id The forum.
 	 * @return string The name, or empty when unknown.
 	 */
-	private static function get_forum_name( int $forum_id ): string {
-		$forum_instance = self::get_forum_instance();
+	private function get_forum_name( int $forum_id ): string {
+		$forum_instance = $this->get_forum_instance();
 		$forum_row      = null;
 
 		if ( $forum_id > 0 && null !== $forum_instance && is_object( $forum_instance->content ?? null ) && method_exists( $forum_instance->content, 'get_forum' ) ) {
 			$forum_row = $forum_instance->content->get_forum( $forum_id );
 		}
 
-		return is_object( $forum_row ) ? self::as_text( $forum_row->name ?? null ) : '';
+		return is_object( $forum_row ) ? $this->as_text( $forum_row->name ?? null ) : '';
 	}
 
 	/**
@@ -533,8 +533,8 @@ class Asgaros_Forum_Module extends Module {
 	 * @param int $topic_id The topic.
 	 * @return string The URL, or empty when unknown.
 	 */
-	private static function get_topic_url( int $topic_id ): string {
-		$forum_instance = self::get_forum_instance();
+	private function get_topic_url( int $topic_id ): string {
+		$forum_instance = $this->get_forum_instance();
 		$topic_url      = '';
 
 		if ( $topic_id > 0 && null !== $forum_instance && is_object( $forum_instance->rewrite ?? null ) && method_exists( $forum_instance->rewrite, 'get_link' ) ) {
@@ -549,7 +549,7 @@ class Asgaros_Forum_Module extends Module {
 	 *
 	 * @return \AsgarosForum|null The instance, or null when the global isn't set.
 	 */
-	private static function get_forum_instance(): ?object {
+	private function get_forum_instance(): ?object {
 		global $asgarosforum;
 
 		return $asgarosforum instanceof \AsgarosForum ? $asgarosforum : null;
@@ -561,7 +561,7 @@ class Asgaros_Forum_Module extends Module {
 	 * @param mixed $raw_value The value.
 	 * @return string The string, or empty for a non-scalar.
 	 */
-	private static function as_text( mixed $raw_value ): string {
+	private function as_text( mixed $raw_value ): string {
 		return is_scalar( $raw_value ) ? trim( (string) $raw_value ) : '';
 	}
 
@@ -574,7 +574,7 @@ class Asgaros_Forum_Module extends Module {
 	 * @param mixed $raw_value The value.
 	 * @return string The string, or empty for a non-scalar.
 	 */
-	private static function as_unslashed_text( mixed $raw_value ): string {
+	private function as_unslashed_text( mixed $raw_value ): string {
 		return is_scalar( $raw_value ) ? trim( wp_unslash( (string) $raw_value ) ) : '';
 	}
 }

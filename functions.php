@@ -63,7 +63,7 @@ function spamshield_get_visitor_ip(): string {
  * @return SpamShield_WP\Verdict The verdict.
  */
 function spamshield_check_submission( SpamShield_WP\Submission $submission ): SpamShield_WP\Verdict {
-	return SpamShield_WP\Plugin::instance()->get_checker()->check( $submission, SpamShield_WP\Flood::for_kind( $submission->get_object_type() ) );
+	return SpamShield_WP\Plugin::instance()->get_checker()->check( $submission, SpamShield_WP\Plugin::instance()->get_checker()->get_default_flood( $submission->get_object_type() ) );
 }
 
 /**

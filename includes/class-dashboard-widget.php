@@ -58,12 +58,12 @@ class Dashboard_Widget {
 			}
 		}
 
-		$chart          = self::build_chart( $daily_counts );
+		$chart          = $this->build_chart( $daily_counts );
 		$recent_entries = $activity_log->find( array( 'view' => Activity_Log::VIEW_ALL ), DASHBOARD_RECENT, 1 )['entries'];
-		$activity_url   = Activity_Page::get_page_url();
+		$activity_url   = get_activity_page_url();
 		$settings_url   = get_settings_page_url();
 		$is_passive     = is_legacy_plugin_active();
-		$health_problem = ! $is_passive && Api_Health::is_failing() ? Api_Health::get_failure_explanation() : '';
+		$health_problem = ! $is_passive && Plugin::instance()->get_api_health()->is_failing() ? Plugin::instance()->get_api_health()->get_failure_explanation() : '';
 
 		require SPAMSHIELD_WP_PATH . 'views/dashboard-widget.php';
 	}
@@ -74,7 +74,7 @@ class Dashboard_Widget {
 	 * @param array<string,array<string,int>> $daily_counts Counts keyed by Y-m-d, then view.
 	 * @return array<string,mixed> width, height, baseline_y, peak, bars (x, segments, tooltip, label), axis labels.
 	 */
-	private static function build_chart( array $daily_counts ): array {
+	private function build_chart( array $daily_counts ): array {
 		$day_count   = max( 1, count( $daily_counts ) );
 		$slot_width  = self::CHART_WIDTH / $day_count;
 		$baseline_y  = self::CHART_TOP_PADDING + self::CHART_PLOT_HEIGHT;
@@ -87,20 +87,20 @@ class Dashboard_Widget {
 			$bar_x        = $day_index * $slot_width + ( $slot_width - self::CHART_BAR_WIDTH ) / 2;
 			$segment_top  = (float) $baseline_y;
 			$segments     = array();
-			$day_label    = wp_date( 'D j M', self::get_midday( (string) $day_key ) );
+			$day_label    = wp_date( 'D j M', $this->get_midday( (string) $day_key ) );
 			$tooltip_bits = array();
 			$series_shown = array_values( array_filter( self::CHART_SERIES, fn( $view ) => ( $day_counts[ $view ] ?? 0 ) > 0 ) );
 
 			foreach ( self::CHART_SERIES as $view ) {
 				$view_count     = (int) ( $day_counts[ $view ] ?? 0 );
-				$tooltip_bits[] = sprintf( '%s %s', number_format_i18n( $view_count ), Activity_Page::get_view_label( $view ) );
+				$tooltip_bits[] = sprintf( '%s %s', number_format_i18n( $view_count ), get_activity_view_label( $view ) );
 
 				if ( $view_count > 0 ) {
 					$segment_height = max( self::CHART_MIN_SEGMENT, $view_count / $peak * self::CHART_PLOT_HEIGHT );
 					$is_top         = end( $series_shown ) === $view;
 					$segments[]     = array(
 						'view' => $view,
-						'path' => self::build_bar_path( $bar_x, $segment_top - $segment_height, self::CHART_BAR_WIDTH, $segment_height, $is_top ),
+						'path' => $this->build_bar_path( $bar_x, $segment_top - $segment_height, self::CHART_BAR_WIDTH, $segment_height, $is_top ),
 					);
 					$segment_top   -= $segment_height + self::CHART_SEGMENT_GAP;
 				}
@@ -126,7 +126,7 @@ class Dashboard_Widget {
 			'peak'        => $peak,
 			'is_empty'    => 0 === array_sum( $daily_peaks ),
 			'bars'        => $bars,
-			'first_label' => empty( $day_keys ) ? '' : wp_date( 'j M', self::get_midday( (string) reset( $day_keys ) ) ),
+			'first_label' => empty( $day_keys ) ? '' : wp_date( 'j M', $this->get_midday( (string) reset( $day_keys ) ) ),
 			'last_label'  => _x( 'Today', 'chart axis label', 'spamshield-wp' ),
 		);
 	}
@@ -137,7 +137,7 @@ class Dashboard_Widget {
 	 * @param string $day_key A Y-m-d date.
 	 * @return int The timestamp.
 	 */
-	private static function get_midday( string $day_key ): int {
+	private function get_midday( string $day_key ): int {
 		return ( new \DateTimeImmutable( $day_key . ' 12:00:00', wp_timezone() ) )->getTimestamp();
 	}
 
@@ -151,7 +151,7 @@ class Dashboard_Widget {
 	 * @param bool  $is_top   Whether to round the top corners.
 	 * @return string The path data.
 	 */
-	private static function build_bar_path( float $left_x, float $top_y, float $width, float $height, bool $is_top ): string {
+	private function build_bar_path( float $left_x, float $top_y, float $width, float $height, bool $is_top ): string {
 		$corner   = $is_top ? min( self::CHART_CORNER, $height, $width / 2 ) : 0;
 		$right_x  = $left_x + $width;
 		$bottom_y = $top_y + $height;

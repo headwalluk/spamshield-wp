@@ -248,7 +248,7 @@ class Generateblocks_Forms_Module extends Module {
 		}
 
 		if ( is_array( $email_args ) && is_string( $email_args['body'] ?? null ) && true === $this->get_option( 'sender_details' ) ) {
-			$email_args['body'] = $this->add_sender_details( $email_args['body'], self::is_html_email( $email_args ) );
+			$email_args['body'] = $this->add_sender_details( $email_args['body'], $this->is_html_email( $email_args ) );
 		}
 
 		return $email_args;
@@ -400,7 +400,7 @@ class Generateblocks_Forms_Module extends Module {
 			if ( is_array( $cached_names ) ) {
 				$excluded_names = $cached_names;
 			} else {
-				$excluded_names = array_values( array_unique( self::find_nocheck_field_names( parse_blocks( $form_post->post_content ) ) ) );
+				$excluded_names = array_values( array_unique( $this->find_nocheck_field_names( parse_blocks( $form_post->post_content ) ) ) );
 				set_transient( $transient_name, $excluded_names, WEEK_IN_SECONDS );
 			}
 		}
@@ -414,7 +414,7 @@ class Generateblocks_Forms_Module extends Module {
 	 * @param array<int,mixed> $blocks Parsed blocks.
 	 * @return array<int,string> The field names.
 	 */
-	private static function find_nocheck_field_names( array $blocks ): array {
+	private function find_nocheck_field_names( array $blocks ): array {
 		$excluded_names = array();
 
 		foreach ( $blocks as $block ) {
@@ -425,8 +425,8 @@ class Generateblocks_Forms_Module extends Module {
 			$field_name   = is_string( $block_attrs['fieldName'] ?? null ) ? sanitize_key( $block_attrs['fieldName'] ) : '';
 
 			if ( 'generateblocks-pro/form-field' !== $block_name ) {
-				$excluded_names = array_merge( $excluded_names, self::find_nocheck_field_names( $inner_blocks ) );
-			} elseif ( '' !== $field_name && ( self::is_nocheck_marked( $block_attrs ) || self::has_marked_control( $inner_blocks ) ) ) {
+				$excluded_names = array_merge( $excluded_names, $this->find_nocheck_field_names( $inner_blocks ) );
+			} elseif ( '' !== $field_name && ( $this->is_nocheck_marked( $block_attrs ) || $this->has_marked_control( $inner_blocks ) ) ) {
 				$excluded_names[] = $field_name;
 			} else {
 				// A field without the marker is checked.
@@ -442,14 +442,14 @@ class Generateblocks_Forms_Module extends Module {
 	 * @param array<int,mixed> $blocks The field's inner blocks.
 	 * @return bool True when one does.
 	 */
-	private static function has_marked_control( array $blocks ): bool {
+	private function has_marked_control( array $blocks ): bool {
 		$is_marked = false;
 
 		foreach ( $blocks as $block ) {
 			$block_attrs  = is_array( $block ) && is_array( $block['attrs'] ?? null ) ? $block['attrs'] : array();
 			$inner_blocks = is_array( $block ) && is_array( $block['innerBlocks'] ?? null ) ? $block['innerBlocks'] : array();
 			$is_control   = is_array( $block ) && 'generateblocks-pro/form-field-control' === ( $block['blockName'] ?? '' );
-			$is_marked    = ( $is_control && self::is_nocheck_marked( $block_attrs ) ) || self::has_marked_control( $inner_blocks );
+			$is_marked    = ( $is_control && $this->is_nocheck_marked( $block_attrs ) ) || $this->has_marked_control( $inner_blocks );
 
 			if ( $is_marked ) {
 				break;
@@ -465,7 +465,7 @@ class Generateblocks_Forms_Module extends Module {
 	 * @param array<string,mixed> $block_attrs The block's attributes.
 	 * @return bool True when marked.
 	 */
-	private static function is_nocheck_marked( array $block_attrs ): bool {
+	private function is_nocheck_marked( array $block_attrs ): bool {
 		$html_attributes = is_array( $block_attrs['htmlAttributes'] ?? null ) ? $block_attrs['htmlAttributes'] : array();
 		$marker_value    = array_key_exists( self::NOCHECK_ATTRIBUTE, $html_attributes ) ? strtolower( trim( (string) $html_attributes[ self::NOCHECK_ATTRIBUTE ] ) ) : null;
 
@@ -504,9 +504,9 @@ class Generateblocks_Forms_Module extends Module {
 			}
 		} elseif ( false === $closing_offset ) {
 			$this->log( LOG_LEVEL_WARNING, 'The notification email has no footer table to add the sender details to; appended instead.' );
-			$updated_body .= '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">' . self::build_detail_rows_html( $detail_rows ) . '</table>';
+			$updated_body .= '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">' . $this->build_detail_rows_html( $detail_rows ) . '</table>';
 		} else {
-			$updated_body = substr_replace( $email_body, self::build_detail_rows_html( $detail_rows ), $closing_offset, 0 );
+			$updated_body = substr_replace( $email_body, $this->build_detail_rows_html( $detail_rows ), $closing_offset, 0 );
 		}
 
 		return $updated_body;
@@ -518,7 +518,7 @@ class Generateblocks_Forms_Module extends Module {
 	 * @param array<string,string> $detail_rows Values keyed by label.
 	 * @return string The rows.
 	 */
-	private static function build_detail_rows_html( array $detail_rows ): string {
+	private function build_detail_rows_html( array $detail_rows ): string {
 		$rows_html = '';
 
 		foreach ( $detail_rows as $row_label => $row_value ) {
@@ -538,7 +538,7 @@ class Generateblocks_Forms_Module extends Module {
 	 * @param array<string,mixed> $email_args The email arguments.
 	 * @return bool True for HTML.
 	 */
-	private static function is_html_email( array $email_args ): bool {
+	private function is_html_email( array $email_args ): bool {
 		$email_headers = is_array( $email_args['headers'] ?? null ) ? $email_args['headers'] : array();
 
 		return ! empty( array_filter( $email_headers, fn( $email_header ) => is_string( $email_header ) && false !== stripos( $email_header, 'text/html' ) ) );

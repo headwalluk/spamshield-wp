@@ -8,12 +8,12 @@
 
 namespace SpamShield_WP\Modules;
 
-use SpamShield_WP\Activity_Page;
 use SpamShield_WP\Module;
 use SpamShield_WP\Plugin;
 use SpamShield_WP\Submission;
 use SpamShield_WP\Verdict;
 
+use function SpamShield_WP\get_activity_entry_url;
 use function SpamShield_WP\get_neutral_subject_prefix;
 
 use const SpamShield_WP\API_KIND_CONTACT_MESSAGE;
@@ -269,7 +269,7 @@ class Fluent_Forms_Module extends Module {
 		$description = esc_html( sprintf( __( 'Checked by %2$s: %1$s.', 'spamshield-wp' ), $verdict_labels[ $verdict->get_verdict() ] ?? $verdict->get_verdict(), PLUGIN_NAME ) );
 
 		if ( $verdict->get_activity_id() > 0 ) {
-			$description .= sprintf( ' <a href="%s">%s</a>', esc_url( Activity_Page::get_entry_url( $verdict->get_activity_id() ) ), esc_html__( 'See the check', 'spamshield-wp' ) );
+			$description .= sprintf( ' <a href="%s">%s</a>', esc_url( get_activity_entry_url( $verdict->get_activity_id() ) ), esc_html__( 'See the check', 'spamshield-wp' ) );
 		}
 
 		return $description;
@@ -409,9 +409,9 @@ class Fluent_Forms_Module extends Module {
 		foreach ( $fields as $field_name => $field_entry ) {
 			$field_name  = (string) $field_name;
 			$element     = is_array( $field_entry ) && is_string( $field_entry['element'] ?? null ) ? $field_entry['element'] : '';
-			$field_value = str_contains( $field_name, '[' ) ? '' : self::flatten_value( $form_data[ $field_name ] ?? null );
+			$field_value = str_contains( $field_name, '[' ) ? '' : $this->flatten_value( $form_data[ $field_name ] ?? null );
 
-			if ( '' === $field_value || '' === $element || self::is_nocheck_marked( $field_entry ) ) {
+			if ( '' === $field_value || '' === $element || $this->is_nocheck_marked( $field_entry ) ) {
 				continue;
 			}
 
@@ -430,7 +430,7 @@ class Fluent_Forms_Module extends Module {
 	 * @param mixed $field_entry The field, with its raw settings.
 	 * @return bool True when marked.
 	 */
-	private static function is_nocheck_marked( mixed $field_entry ): bool {
+	private function is_nocheck_marked( mixed $field_entry ): bool {
 		$container_class = is_array( $field_entry ) && is_string( $field_entry['raw']['settings']['container_class'] ?? null ) ? $field_entry['raw']['settings']['container_class'] : '';
 
 		return in_array( self::NOCHECK_CLASS, preg_split( '/\s+/', $container_class, -1, PREG_SPLIT_NO_EMPTY ), true );
@@ -442,7 +442,7 @@ class Fluent_Forms_Module extends Module {
 	 * @param mixed $submitted_value The value.
 	 * @return string The value.
 	 */
-	private static function flatten_value( mixed $submitted_value ): string {
+	private function flatten_value( mixed $submitted_value ): string {
 		$flat_value = '';
 
 		if ( is_array( $submitted_value ) ) {

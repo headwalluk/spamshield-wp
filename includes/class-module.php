@@ -234,7 +234,7 @@ abstract class Module {
 	 * @return Flood|null The counter; null to count nothing. The API kind's default unless overridden.
 	 */
 	public function get_flood( Submission $submission ): ?Flood {
-		return Flood::for_kind( $submission->get_object_type() );
+		return Plugin::instance()->get_checker()->get_default_flood( $submission->get_object_type() );
 	}
 
 	/**

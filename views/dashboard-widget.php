@@ -66,7 +66,7 @@ echo '<div class="spamshield-chart">';
 echo '<ul class="spamshield-legend">';
 
 foreach ( array( SpamShield_WP\Activity_Log::VIEW_BLOCKED, SpamShield_WP\Activity_Log::VIEW_UNCERTAIN, SpamShield_WP\Activity_Log::VIEW_ALLOWED ) as $spamshield_view ) {
-	printf( '<li class="is-%s">%s</li>', esc_attr( $spamshield_view ), esc_html( SpamShield_WP\Activity_Page::get_view_label( $spamshield_view ) ) );
+	printf( '<li class="is-%s">%s</li>', esc_attr( $spamshield_view ), esc_html( SpamShield_WP\get_activity_view_label( $spamshield_view ) ) );
 }
 
 printf(
@@ -110,17 +110,17 @@ if ( ! empty( $recent_entries ) ) {
 	echo '<ul class="spamshield-recent">';
 
 	foreach ( $recent_entries as $spamshield_entry ) {
-		$spamshield_pill   = SpamShield_WP\Activity_Page::get_status_pill( $spamshield_entry );
-		$spamshield_time   = SpamShield_WP\Activity_Page::format_entry_time( (string) $spamshield_entry['created_gmt'] );
+		$spamshield_pill   = SpamShield_WP\get_activity_status_pill( $spamshield_entry );
+		$spamshield_time   = SpamShield_WP\format_activity_time( (string) $spamshield_entry['created_gmt'] );
 		$spamshield_sender = '' !== $spamshield_entry['author_name'] ? $spamshield_entry['author_name'] : ( '' !== $spamshield_entry['author_email'] ? $spamshield_entry['author_email'] : $spamshield_entry['ip'] );
-		$spamshield_title  = '' !== $spamshield_entry['subject'] ? $spamshield_entry['subject'] : SpamShield_WP\Activity_Page::get_excerpt( (string) $spamshield_entry['body'] );
+		$spamshield_title  = '' !== $spamshield_entry['subject'] ? $spamshield_entry['subject'] : SpamShield_WP\get_activity_excerpt( (string) $spamshield_entry['body'] );
 		$spamshield_why    = is_array( $spamshield_entry['details']['reasonMessages'] ?? null ) ? (string) reset( $spamshield_entry['details']['reasonMessages'] ) : '';
 
 		printf(
 			'<li><span class="spamshield-pill %1$s" title="%7$s">%2$s</span> <a href="%3$s">%4$s</a><span class="spamshield-recent-meta">%5$s · %6$s</span></li>',
 			esc_attr( $spamshield_pill['class'] ),
 			esc_html( $spamshield_pill['label'] ),
-			esc_url( SpamShield_WP\Activity_Page::get_entry_url( (int) $spamshield_entry['id'] ) ),
+			esc_url( SpamShield_WP\get_activity_entry_url( (int) $spamshield_entry['id'] ) ),
 			esc_html( '' !== $spamshield_title ? $spamshield_title : __( '(no message)', 'spamshield-wp' ) ),
 			esc_html( (string) $spamshield_sender ),
 			esc_html( $spamshield_time['ago'] ),

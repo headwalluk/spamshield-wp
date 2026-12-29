@@ -56,7 +56,8 @@ and stays passive while that plugin is active.
 |------|---------|
 | `spamshield-wp.php` | Bootstrap: header, path constants, require list, (de)activation |
 | `constants.php` | Every stored key, default, bound and magic value |
-| `functions-private.php` | Config getters (the only reader of `wp-config.php` constants), logging, detection |
+| `functions-private.php` | Config getters (the only reader of `wp-config.php` constants), IP address helpers, logging, detection |
+| `functions-activity.php` | Links, labels and formatting for activity entries, shared by the admin screens and the modules |
 | `functions.php` | Public PHP API, global `spamshield_` functions |
 | `functions-legacy.php` | The legacy plugin's public functions, loaded by `Plugin::boot()` only when it is inactive |
 | `includes/class-api-client.php` | The only code that makes HTTP calls to the API |

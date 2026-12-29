@@ -28,13 +28,13 @@ class Legacy_Import {
 	/**
 	 * Import every candidate not considered before, unless the plugin is passive.
 	 */
-	public static function maybe_run(): void {
+	public function maybe_run(): void {
 		if ( ! Plugin::instance()->is_active() ) {
 			return;
 		}
 
-		$import_record  = self::get_record();
-		$new_candidates = array_diff_key( self::build_candidates(), array_flip( $import_record['considered'] ) );
+		$import_record  = $this->get_record();
+		$new_candidates = array_diff_key( $this->build_candidates(), array_flip( $import_record['considered'] ) );
 		$imported_keys  = array();
 
 		foreach ( $new_candidates as $option_key => $candidate_value ) {
@@ -61,15 +61,15 @@ class Legacy_Import {
 	 *
 	 * @return array<int,string> The option keys.
 	 */
-	public static function get_pending_notice_keys(): array {
-		return self::get_record()['pending_notice'];
+	public function get_pending_notice_keys(): array {
+		return $this->get_record()['pending_notice'];
 	}
 
 	/**
 	 * Mark the admin notice as shown.
 	 */
-	public static function clear_pending_notice(): void {
-		$import_record = self::get_record();
+	public function clear_pending_notice(): void {
+		$import_record = $this->get_record();
 
 		$import_record['pending_notice'] = array();
 		update_option( OPTION_LEGACY_IMPORT, $import_record, false );
@@ -80,7 +80,7 @@ class Legacy_Import {
 	 *
 	 * @return array{considered:array<int,string>, imported:array<int,string>, pending_notice:array<int,string>, imported_at:int} The record.
 	 */
-	private static function get_record(): array {
+	private function get_record(): array {
 		$stored_record = get_option( OPTION_LEGACY_IMPORT );
 		$stored_record = is_array( $stored_record ) ? $stored_record : array();
 		$import_record = array( 'imported_at' => (int) ( $stored_record['imported_at'] ?? 0 ) );
@@ -97,7 +97,7 @@ class Legacy_Import {
 	 *
 	 * @return array<string,mixed> Values keyed by new option key; options with no usable legacy value are absent.
 	 */
-	private static function build_candidates(): array {
+	private function build_candidates(): array {
 		$candidates      = array();
 		$legacy_rule_on  = get_option( LEGACY_OPTION_COUNTRY_RULE_ON, null );
 		$legacy_mode     = get_option( LEGACY_OPTION_COUNTRY_RULE_MODE, null );
@@ -130,7 +130,7 @@ class Legacy_Import {
 		}
 
 		foreach ( Plugin::instance()->get_module_registry()->get_modules() as $module ) {
-			$candidates = array_merge( $candidates, self::build_module_candidates( $module ) );
+			$candidates = array_merge( $candidates, $this->build_module_candidates( $module ) );
 		}
 
 		return array_filter( $candidates, fn( $candidate_value ) => ! is_wp_error( $candidate_value ) );
@@ -142,12 +142,12 @@ class Legacy_Import {
 	 * @param Module $module The module.
 	 * @return array<string,mixed> Values keyed by option key; refused values are WP_Errors.
 	 */
-	private static function build_module_candidates( Module $module ): array {
+	private function build_module_candidates( Module $module ): array {
 		$module_candidates = array();
 		$option_schema     = $module->get_option_schema();
 
 		foreach ( $module->get_legacy_options() as $option_name => $legacy_key ) {
-			$schema_entry = 'enabled' === $option_name ? Module_Registry::get_enabled_schema( $module ) : ( $option_schema[ $option_name ] ?? null );
+			$schema_entry = 'enabled' === $option_name ? Plugin::instance()->get_module_registry()->get_enabled_schema( $module ) : ( $option_schema[ $option_name ] ?? null );
 			$legacy_value = get_option( $legacy_key, null );
 
 			if ( ! is_array( $schema_entry ) ) {

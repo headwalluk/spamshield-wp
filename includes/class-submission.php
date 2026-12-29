@@ -234,11 +234,11 @@ class Submission {
 
 		$request_body = array(
 			'reference' => $this->reference,
-			'client'    => self::without_empty_values( $client_block ),
-			'author'    => self::without_empty_values( $this->author ),
+			'client'    => $this->without_empty_values( $client_block ),
+			'author'    => $this->without_empty_values( $this->author ),
 			'content'   => $content,
-			'fields'    => self::without_empty_values( $this->fields ),
-			'context'   => self::without_empty_values( $this->context ),
+			'fields'    => $this->without_empty_values( $this->fields ),
+			'context'   => $this->without_empty_values( $this->context ),
 			'signals'   => $this->signals,
 			'policy'    => $policy_block,
 		);
@@ -252,7 +252,7 @@ class Submission {
 	 * @param array<string,mixed> $block_values The block.
 	 * @return array<string,mixed> The block without them.
 	 */
-	private static function without_empty_values( array $block_values ): array {
+	private function without_empty_values( array $block_values ): array {
 		return array_filter( $block_values, fn( $block_value ) => null !== $block_value && '' !== $block_value && array() !== $block_value );
 	}
 }

@@ -22,15 +22,15 @@ if ( null === $entry ) {
 	return;
 }
 
-$spamshield_status_pill = SpamShield_WP\Activity_Page::get_status_pill( $entry );
-$spamshield_entry_time  = SpamShield_WP\Activity_Page::format_entry_time( (string) $entry['created_gmt'] );
+$spamshield_status_pill = SpamShield_WP\get_activity_status_pill( $entry );
+$spamshield_entry_time  = SpamShield_WP\format_activity_time( (string) $entry['created_gmt'] );
 $spamshield_details     = $entry['details'];
 $spamshield_client      = is_array( $spamshield_details['client'] ?? null ) ? $spamshield_details['client'] : array();
 $spamshield_reasons     = is_array( $spamshield_details['reasonMessages'] ?? null ) ? $spamshield_details['reasonMessages'] : array();
 
 printf(
 	'<h1>%s <span class="spamshield-pill %s">%s</span></h1>',
-	esc_html( '' !== $entry['subject'] ? $entry['subject'] : SpamShield_WP\Activity_Page::get_kind_label( (string) $entry['object_type'] ) ),
+	esc_html( '' !== $entry['subject'] ? $entry['subject'] : SpamShield_WP\get_activity_kind_label( (string) $entry['object_type'] ) ),
 	esc_attr( $spamshield_status_pill['class'] ),
 	esc_html( $spamshield_status_pill['label'] )
 );
@@ -49,7 +49,7 @@ if ( ! empty( $spamshield_reasons ) ) {
 $spamshield_location = array_filter( array( (string) ( $spamshield_client['countryName'] ?? '' ), (string) ( $spamshield_client['continentName'] ?? '' ) ) );
 $spamshield_rows     = array(
 	array( _x( 'When', 'activity detail', 'spamshield-wp' ), $spamshield_entry_time['date'] . ' (' . $spamshield_entry_time['ago'] . ')' ),
-	array( _x( 'Source', 'activity detail; which form or plugin', 'spamshield-wp' ), SpamShield_WP\Activity_Page::get_module_label( (string) $entry['module_id'] ) . ', ' . SpamShield_WP\Activity_Page::get_kind_label( (string) $entry['object_type'] ) ),
+	array( _x( 'Source', 'activity detail; which form or plugin', 'spamshield-wp' ), SpamShield_WP\get_activity_module_label( (string) $entry['module_id'] ) . ', ' . SpamShield_WP\get_activity_kind_label( (string) $entry['object_type'] ) ),
 	array( _x( 'Name', 'activity detail; sender\'s name', 'spamshield-wp' ), (string) $entry['author_name'] ),
 	array( _x( 'Email', 'activity detail; sender\'s email address', 'spamshield-wp' ), (string) $entry['author_email'] ),
 	array( _x( 'Website', 'activity detail; sender\'s website', 'spamshield-wp' ), (string) ( $spamshield_details['authorUrl'] ?? '' ) ),

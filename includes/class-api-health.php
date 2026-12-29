@@ -27,12 +27,12 @@ class Api_Health {
 	 * @param Api_Result $api_result The result.
 	 * @param bool       $is_keyed   Whether the call needed the API key.
 	 */
-	public static function record( Api_Result $api_result, bool $is_keyed ): void {
+	public function record( Api_Result $api_result, bool $is_keyed ): void {
 		if ( Api_Result::KIND_NOT_SENT === $api_result->get_kind() ) {
 			return;
 		}
 
-		$health_record = self::get();
+		$health_record = $this->get();
 		$current_time  = time();
 
 		if ( $api_result->is_success() && ( $is_keyed || ! $health_record['is_key_failure_pending'] ) ) {
@@ -68,7 +68,7 @@ class Api_Health {
 	 *
 	 * @return array{last_success_at:?int,last_failure_at:?int,last_failure_code:string,last_failure_reason:?string,last_failure_message:string,consecutive_failures:int,rate_limit_remaining:?int,rate_limit_checked_at:?int,is_key_failure_pending:bool} The record.
 	 */
-	public static function get(): array {
+	public function get(): array {
 		$stored_record = get_option( OPTION_API_HEALTH, array() );
 		$stored_record = is_array( $stored_record ) ? $stored_record : array();
 
@@ -90,8 +90,8 @@ class Api_Health {
 	 *
 	 * @return bool True when there is at least one failure since the last success.
 	 */
-	public static function is_failing(): bool {
-		return self::get()['consecutive_failures'] > 0;
+	public function is_failing(): bool {
+		return $this->get()['consecutive_failures'] > 0;
 	}
 
 	/**
@@ -99,12 +99,12 @@ class Api_Health {
 	 *
 	 * @return string Translated sentence; empty when not failing.
 	 */
-	public static function get_failure_explanation(): string {
-		$health_record = self::get();
+	public function get_failure_explanation(): string {
+		$health_record = $this->get();
 		$explanation   = '';
 
 		if ( $health_record['consecutive_failures'] > 0 ) {
-			$explanation = self::explain_failure_code( $health_record['last_failure_code'], $health_record['last_failure_reason'] );
+			$explanation = $this->explain_failure_code( $health_record['last_failure_code'], $health_record['last_failure_reason'] );
 		}
 
 		return $explanation;
@@ -117,7 +117,7 @@ class Api_Health {
 	 * @param string|null $failure_reason The problem's reason, if any.
 	 * @return string The sentence.
 	 */
-	public static function explain_failure_code( string $failure_code, ?string $failure_reason ): string {
+	public function explain_failure_code( string $failure_code, ?string $failure_reason ): string {
 		$credential_explanations = array(
 			'malformed'        => __( 'The API key is not in the right format. Check it was copied in full.', 'spamshield-wp' ),
 			/* translators: %1$s is the plugin name, SpamShield */

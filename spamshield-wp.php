@@ -27,6 +27,7 @@ define( 'SPAMSHIELD_WP_BASENAME', plugin_basename( __FILE__ ) );
 
 require_once SPAMSHIELD_WP_PATH . 'constants.php';
 require_once SPAMSHIELD_WP_PATH . 'functions-private.php';
+require_once SPAMSHIELD_WP_PATH . 'functions-activity.php';
 require_once SPAMSHIELD_WP_PATH . 'functions.php';
 
 require_once SPAMSHIELD_WP_PATH . 'includes/country-names.php';

@@ -8,11 +8,11 @@
 
 namespace SpamShield_WP\Modules;
 
-use SpamShield_WP\Activity_Page;
 use SpamShield_WP\Module;
 use SpamShield_WP\Submission;
 use SpamShield_WP\Verdict;
 
+use function SpamShield_WP\get_activity_entry_url;
 use function SpamShield_WP\get_neutral_subject_prefix;
 
 use const SpamShield_WP\API_KIND_CONTACT_MESSAGE;
@@ -194,7 +194,7 @@ class Ninja_Forms_Module extends Module {
 			return $actions;
 		}
 
-		if ( self::has_payment_action( $actions ) ) {
+		if ( $this->has_payment_action( $actions ) ) {
 			$this->log( LOG_LEVEL_DEBUG, 'Form takes a payment; not checked.' );
 			return $actions;
 		}
@@ -205,7 +205,7 @@ class Ninja_Forms_Module extends Module {
 		$check_position  = count( $ordered_actions );
 
 		foreach ( $ordered_actions as $action_position => $action_entry ) {
-			if ( self::get_action_timing( $action_entry ) >= 0 ) {
+			if ( $this->get_action_timing( $action_entry ) >= 0 ) {
 				$check_position = $action_position;
 				break;
 			}
@@ -267,7 +267,7 @@ class Ninja_Forms_Module extends Module {
 		$is_email        = is_array( $action_settings ) && 'email' === ( $action_settings['type'] ?? '' ) && is_string( $action_settings['email_subject'] ?? null );
 		$updated         = $action_settings;
 
-		if ( $is_neutral && $is_checked_form && $is_email && '' !== $subject_prefix && ! self::is_to_visitor( (string) ( $action_settings['to'] ?? '' ) ) && ! str_starts_with( $action_settings['email_subject'], $subject_prefix ) ) {
+		if ( $is_neutral && $is_checked_form && $is_email && '' !== $subject_prefix && ! $this->is_to_visitor( (string) ( $action_settings['to'] ?? '' ) ) && ! str_starts_with( $action_settings['email_subject'], $subject_prefix ) ) {
 			$updated['email_subject'] = $subject_prefix . ' ' . $action_settings['email_subject'];
 		}
 
@@ -298,7 +298,7 @@ class Ninja_Forms_Module extends Module {
 		printf( '<br><span class="spamshield-ninja-forms-check">%s', esc_html( sprintf( __( '%2$s: %1$s', 'spamshield-wp' ), $verdict_labels[ $stored_verdict ] ?? $stored_verdict, PLUGIN_NAME ) ) );
 
 		if ( $activity_id > 0 ) {
-			printf( ' <a href="%s">%s</a>', esc_url( Activity_Page::get_entry_url( $activity_id ) ), esc_html__( 'See the check', 'spamshield-wp' ) );
+			printf( ' <a href="%s">%s</a>', esc_url( get_activity_entry_url( $activity_id ) ), esc_html__( 'See the check', 'spamshield-wp' ) );
 		}
 
 		echo '</span>';
@@ -310,7 +310,7 @@ class Ninja_Forms_Module extends Module {
 	 * @param array<int|string,mixed> $actions The actions.
 	 * @return bool True when one does.
 	 */
-	private static function has_payment_action( array $actions ): bool {
+	private function has_payment_action( array $actions ): bool {
 		$takes_payment = false;
 
 		foreach ( $actions as $action_entry ) {
@@ -334,7 +334,7 @@ class Ninja_Forms_Module extends Module {
 	 * @param mixed $action_entry The action, with its settings.
 	 * @return int The timing; 0 when the class is unknown.
 	 */
-	private static function get_action_timing( mixed $action_entry ): int {
+	private function get_action_timing( mixed $action_entry ): int {
 		$action_type       = is_array( $action_entry ) && is_string( $action_entry['settings']['type'] ?? null ) ? $action_entry['settings']['type'] : '';
 		$registered_action = '' !== $action_type ? ( Ninja_Forms()->actions[ $action_type ] ?? null ) : null;
 
@@ -347,7 +347,7 @@ class Ninja_Forms_Module extends Module {
 	 * @param string $email_to The To setting.
 	 * @return bool True when it does.
 	 */
-	private static function is_to_visitor( string $email_to ): bool {
+	private function is_to_visitor( string $email_to ): bool {
 		return ! empty( array_filter( self::VISITOR_MERGE_TAGS, fn( $merge_tag_prefix ) => str_contains( $email_to, $merge_tag_prefix ) ) );
 	}
 
@@ -481,9 +481,9 @@ class Ninja_Forms_Module extends Module {
 
 		foreach ( $fields as $field_entry ) {
 			$field_type  = is_array( $field_entry ) && is_string( $field_entry['type'] ?? null ) ? $field_entry['type'] : '';
-			$field_value = is_array( $field_entry ) ? self::flatten_value( $field_entry['value'] ?? null ) : '';
+			$field_value = is_array( $field_entry ) ? $this->flatten_value( $field_entry['value'] ?? null ) : '';
 
-			if ( '' === $field_value || '' === $field_type || self::is_nocheck_marked( $field_entry ) ) {
+			if ( '' === $field_value || '' === $field_type || $this->is_nocheck_marked( $field_entry ) ) {
 				continue;
 			}
 
@@ -503,7 +503,7 @@ class Ninja_Forms_Module extends Module {
 	 * @param mixed $field_entry The field, with its settings flattened in.
 	 * @return bool True when marked.
 	 */
-	private static function is_nocheck_marked( mixed $field_entry ): bool {
+	private function is_nocheck_marked( mixed $field_entry ): bool {
 		$container_class = is_array( $field_entry ) && is_string( $field_entry['container_class'] ?? null ) ? $field_entry['container_class'] : '';
 
 		return in_array( self::NOCHECK_CLASS, preg_split( '/\s+/', $container_class, -1, PREG_SPLIT_NO_EMPTY ), true );
@@ -515,7 +515,7 @@ class Ninja_Forms_Module extends Module {
 	 * @param mixed $submitted_value The value.
 	 * @return string The value.
 	 */
-	private static function flatten_value( mixed $submitted_value ): string {
+	private function flatten_value( mixed $submitted_value ): string {
 		$flat_value = '';
 
 		if ( is_array( $submitted_value ) ) {

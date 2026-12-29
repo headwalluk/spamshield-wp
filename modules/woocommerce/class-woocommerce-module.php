@@ -458,7 +458,7 @@ class Woocommerce_Module extends Module {
 			// No address to judge, or a shop manager: always let through.
 		} elseif ( $this->has_too_many_failed_orders( $visitor_ip ) ) {
 			$refusal = $this->get_failed_orders_message( $checkout_path );
-			$this->record_refusal( $checkout_path, self::RULE_FAILED_ORDERS, Verdict::refused_locally( VERDICT_REASON_FAILED_ORDERS ), $visitor_ip, $billing_name, $billing_email );
+			$this->record_refusal( $checkout_path, self::RULE_FAILED_ORDERS, new Verdict( VERDICT_SPAM, VERDICT_REASON_FAILED_ORDERS ), $visitor_ip, $billing_name, $billing_email );
 		} elseif ( true === $this->get_option( $switch_name ) ) {
 			$refusal = $this->get_data_centre_refusal( $checkout_path, $billing_name, $billing_email );
 		} else {
@@ -498,7 +498,7 @@ class Woocommerce_Module extends Module {
 			$is_data_centre = null !== $visitor_ip && true === apply_filters( 'spamshield_woocommerce_is_data_centre', $is_data_centre, $visitor_ip, $checkout_path, $ip_profile );
 
 			if ( $is_data_centre ) {
-				$verdict = null === $reputation_entry ? Verdict::refused_locally( VERDICT_REASON_DATA_CENTRE ) : Verdict::from_ip_reputation( $reputation_entry );
+				$verdict = null === $reputation_entry ? new Verdict( VERDICT_SPAM, VERDICT_REASON_DATA_CENTRE ) : Plugin::instance()->get_ip_reputation()->build_verdict( $reputation_entry );
 				$verdict = $verdict->with_site_rule( SITE_RULE_DATA_CENTRE )->with_verdict( VERDICT_SPAM, VERDICT_REASON_DATA_CENTRE );
 				$refusal = $this->get_refusal_message( $checkout_path, self::RULE_DATA_CENTRE );
 				$this->record_refusal( $checkout_path, self::RULE_DATA_CENTRE, $verdict, $visitor_ip, $billing_name, $billing_email );

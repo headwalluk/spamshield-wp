@@ -191,7 +191,7 @@ class Registration_Module extends Module {
 	 */
 	public function filter_wordpress_errors( mixed $errors, mixed $user_login, mixed $user_email ): mixed {
 		if ( $errors instanceof \WP_Error ) {
-			$this->add_refusal( $errors, self::as_text( $user_login ), self::as_text( $user_email ), self::ENTRY_POINT_WORDPRESS );
+			$this->add_refusal( $errors, $this->as_text( $user_login ), $this->as_text( $user_email ), self::ENTRY_POINT_WORDPRESS );
 		}
 
 		return $errors;
@@ -205,7 +205,7 @@ class Registration_Module extends Module {
 	 */
 	public function filter_multisite_signup( mixed $signup_result ): mixed {
 		if ( is_array( $signup_result ) && ( $signup_result['errors'] ?? null ) instanceof \WP_Error ) {
-			$this->add_refusal( $signup_result['errors'], self::as_text( $signup_result['user_name'] ?? null ), self::as_text( $signup_result['user_email'] ?? null ), self::ENTRY_POINT_MULTISITE );
+			$this->add_refusal( $signup_result['errors'], $this->as_text( $signup_result['user_name'] ?? null ), $this->as_text( $signup_result['user_email'] ?? null ), self::ENTRY_POINT_MULTISITE );
 		}
 
 		return $signup_result;
@@ -222,7 +222,7 @@ class Registration_Module extends Module {
 	 */
 	public function filter_woocommerce_errors( mixed $errors, mixed $user_login, mixed $password, mixed $user_email ): mixed {
 		if ( $errors instanceof \WP_Error ) {
-			$this->add_refusal( $errors, self::as_text( $user_login ), self::as_text( $user_email ), self::ENTRY_POINT_WOOCOMMERCE );
+			$this->add_refusal( $errors, $this->as_text( $user_login ), $this->as_text( $user_email ), self::ENTRY_POINT_WOOCOMMERCE );
 		}
 
 		return $errors;
@@ -363,7 +363,7 @@ class Registration_Module extends Module {
 	 * @param mixed $raw_value The value.
 	 * @return string The string, or empty for a non-scalar.
 	 */
-	private static function as_text( mixed $raw_value ): string {
+	private function as_text( mixed $raw_value ): string {
 		return is_scalar( $raw_value ) ? trim( (string) $raw_value ) : '';
 	}
 }

@@ -83,6 +83,22 @@ class Plugin {
 	private ?Activity_Log $activity_log = null;
 
 	/**
+	 * The record of how API calls are going, built on first use.
+	 *
+	 * @since 3.1.0
+	 * @var ?Api_Health
+	 */
+	private ?Api_Health $api_health = null;
+
+	/**
+	 * The import of the older plugin's settings, built on first use.
+	 *
+	 * @since 3.1.0
+	 * @var ?Legacy_Import
+	 */
+	private ?Legacy_Import $legacy_import = null;
+
+	/**
 	 * The module registry, built on first use.
 	 *
 	 * @since 0.10.0
@@ -183,6 +199,34 @@ class Plugin {
 	}
 
 	/**
+	 * Get the record of how API calls are going.
+	 *
+	 * @since 3.1.0
+	 * @return Api_Health The record.
+	 */
+	public function get_api_health(): Api_Health {
+		if ( null === $this->api_health ) {
+			$this->api_health = new Api_Health();
+		}
+
+		return $this->api_health;
+	}
+
+	/**
+	 * Get the import of the older plugin's settings.
+	 *
+	 * @since 3.1.0
+	 * @return Legacy_Import The import.
+	 */
+	public function get_legacy_import(): Legacy_Import {
+		if ( null === $this->legacy_import ) {
+			$this->legacy_import = new Legacy_Import();
+		}
+
+		return $this->legacy_import;
+	}
+
+	/**
 	 * Get the module registry.
 	 *
 	 * @since 0.10.0
@@ -222,7 +266,7 @@ class Plugin {
 
 		// Supports must-use installs, where activation hooks don't fire.
 		add_action( 'admin_init', array( $this, 'check_first_run' ), 1 );
-		add_action( 'admin_init', array( Legacy_Import::class, 'maybe_run' ), 2 );
+		add_action( 'admin_init', array( $this->get_legacy_import(), 'maybe_run' ), 2 );
 
 		add_action( 'before_woocommerce_init', array( $this, 'declare_woocommerce_compatibility' ) );
 		add_action( 'admin_notices', array( $this, 'admin_notices' ) );
@@ -449,19 +493,19 @@ class Plugin {
 				/* translators: 1: the plugin name, SpamShield, 2: the older plugin's name, Spam Shield */
 				esc_html( sprintf( __( 'The older %2$s plugin is still active, so %1$s is not checking anything. This stops every submission being checked twice.', 'spamshield-wp' ), PLUGIN_NAME, LEGACY_PLUGIN_NAME ) )
 			);
-		} elseif ( $this->is_active() && current_user_can( 'manage_options' ) && Api_Health::is_failing() ) {
+		} elseif ( $this->is_active() && current_user_can( 'manage_options' ) && $this->get_api_health()->is_failing() ) {
 			printf(
 				'<div class="notice notice-error"><p><strong>%s</strong> %s %s</p></div>',
 				/* translators: %s is the plugin name, SpamShield */
 				esc_html( sprintf( __( '%s cannot reach the API, so submissions are not being checked.', 'spamshield-wp' ), PLUGIN_NAME ) ),
-				esc_html( Api_Health::get_failure_explanation() ),
+				esc_html( $this->get_api_health()->get_failure_explanation() ),
 				esc_html__( 'Submissions are still delivered.', 'spamshield-wp' )
 			);
 		} else {
 			// Nothing to report.
 		}
 
-		foreach ( current_user_can( 'manage_options' ) ? Module_Registry::get_failures() : array() as $failed_module_id => $module_failure ) {
+		foreach ( current_user_can( 'manage_options' ) ? $this->get_module_registry()->get_failures() : array() as $failed_module_id => $module_failure ) {
 			printf(
 				'<div class="notice notice-error"><p><strong>%s</strong> %s</p></div>',
 				/* translators: 1: a module id such as contact-form-7, 2: the plugin name, SpamShield */
@@ -470,7 +514,7 @@ class Plugin {
 			);
 		}
 
-		$imported_keys = current_user_can( 'manage_options' ) ? Legacy_Import::get_pending_notice_keys() : array();
+		$imported_keys = current_user_can( 'manage_options' ) ? $this->get_legacy_import()->get_pending_notice_keys() : array();
 
 		if ( ! empty( $imported_keys ) ) {
 			printf(
@@ -488,7 +532,7 @@ class Plugin {
 				esc_url( get_settings_page_url( SETTINGS_TAB_PROTECTION ) ),
 				esc_html__( 'Review them', 'spamshield-wp' )
 			);
-			Legacy_Import::clear_pending_notice();
+			$this->get_legacy_import()->clear_pending_notice();
 		}
 
 		$ip_warning = $this->is_active() && current_user_can( 'manage_options' ) ? get_visitor_ip_warning_explanation( $this->get_visitor_ip() ) : '';

@@ -497,6 +497,76 @@ function get_cloudflare_ip_ranges(): array {
 
 
 /**
+ * Normalise an IP address: validated, compressed, and IPv4-mapped IPv6 turned into IPv4.
+ *
+ * @param mixed $candidate_ip A value that may hold an IP address.
+ * @return string|null The normalised address, or null when it is not one.
+ */
+function normalise_ip( mixed $candidate_ip ): ?string {
+	$normalised_ip = null;
+	$trimmed_ip    = is_string( $candidate_ip ) ? trim( $candidate_ip ) : '';
+
+	if ( '' !== $trimmed_ip && false !== filter_var( $trimmed_ip, FILTER_VALIDATE_IP ) ) {
+		$packed_ip = (string) inet_pton( $trimmed_ip );
+
+		if ( 16 === strlen( $packed_ip ) && str_starts_with( $packed_ip, str_repeat( "\0", 10 ) . "\xff\xff" ) ) {
+			$packed_ip = substr( $packed_ip, 12 );
+		}
+
+		$normalised_ip = (string) inet_ntop( $packed_ip );
+	}
+
+	return $normalised_ip;
+}
+
+/**
+ * Check whether an address is public: not private, loopback, link-local or reserved.
+ *
+ * @param string $ip A normalised address.
+ * @return bool True for a public address.
+ */
+function is_public_ip( string $ip ): bool {
+	return false !== filter_var( $ip, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE );
+}
+
+/**
+ * Check that a value is a CIDR range or a single address.
+ *
+ * @param string $candidate_range The value, e.g. 10.0.0.0/8, 2001:db8::/32 or 10.0.0.5.
+ * @return bool True when it parses.
+ */
+function is_valid_ip_range( string $candidate_range ): bool {
+	return null !== parse_ip_range( $candidate_range );
+}
+
+/**
+ * Parse one CIDR range or single address.
+ *
+ * @param string $raw_range The range.
+ * @return array{network:string,bits:int}|null The packed network and prefix length, or null.
+ */
+function parse_ip_range( string $raw_range ): ?array {
+	$parsed_range = null;
+	$range_parts  = explode( '/', trim( $raw_range ), 2 );
+	$network_ip   = normalise_ip( $range_parts[0] );
+
+	if ( null !== $network_ip ) {
+		$packed_network = (string) inet_pton( $network_ip );
+		$max_bits       = strlen( $packed_network ) * 8;
+		$prefix_text    = $range_parts[1] ?? (string) $max_bits;
+
+		if ( ctype_digit( $prefix_text ) && (int) $prefix_text <= $max_bits ) {
+			$parsed_range = array(
+				'network' => $packed_network,
+				'bits'    => (int) $prefix_text,
+			);
+		}
+	}
+
+	return $parsed_range;
+}
+
+/**
  * Explain a visitor-IP warning to a site operator.
  *
  * @since 0.3.0

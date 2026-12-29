@@ -68,7 +68,7 @@ class Verdict {
 	private int $activity_id = 0;
 
 	/**
-	 * Build a verdict; use the named constructors.
+	 * Build a verdict. A value that isn't one of the VERDICT_* values becomes none.
 	 *
 	 * @param string                   $verdict        One of the VERDICT_* values.
 	 * @param string                   $reason         Why.
@@ -77,77 +77,13 @@ class Verdict {
 	 * @param Api_Result|null          $api_result     The API call.
 	 * @param array<int,string>        $site_rules     The site rules that matched.
 	 */
-	private function __construct( string $verdict, string $reason, array $classification, ?array $client, ?Api_Result $api_result, array $site_rules = array() ) {
+	public function __construct( string $verdict, string $reason, array $classification = array(), ?array $client = null, ?Api_Result $api_result = null, array $site_rules = array() ) {
 		$this->verdict        = in_array( $verdict, VERDICTS, true ) ? $verdict : VERDICT_NONE;
 		$this->reason         = $reason;
 		$this->classification = $classification;
 		$this->client         = $client;
 		$this->api_result     = $api_result;
 		$this->site_rules     = $site_rules;
-	}
-
-	/**
-	 * Build a verdict from a successful classify response.
-	 *
-	 * @param Api_Result $api_result A success.
-	 * @return Verdict The API's verdict, or none when the response carries no usable one.
-	 */
-	public static function from_api_result( Api_Result $api_result ): Verdict {
-		$response_body  = $api_result->get_body();
-		$classification = is_array( $response_body['classification'] ?? null ) ? $response_body['classification'] : array();
-		$client         = is_array( $response_body['client'] ?? null ) ? $response_body['client'] : null;
-		$api_verdict    = $classification['verdict'] ?? null;
-		$is_usable      = in_array( $api_verdict, array( VERDICT_HAM, VERDICT_NEUTRAL, VERDICT_SPAM ), true );
-
-		return new self( $is_usable ? $api_verdict : VERDICT_NONE, $is_usable ? VERDICT_REASON_API : VERDICT_REASON_MALFORMED, $classification, $client, $api_result );
-	}
-
-	/**
-	 * Build a verdict from an IP reputation entry, for kinds the API can't check yet.
-	 *
-	 * @since 0.9.0
-	 * @param array<string,mixed> $reputation_entry An Ip_Reputation entry: verdict, reasons, profile.
-	 * @return Verdict The address's verdict, or none when the entry carries no usable one.
-	 */
-	public static function from_ip_reputation( array $reputation_entry ): Verdict {
-		$api_verdict = $reputation_entry['verdict'] ?? null;
-		$is_usable   = in_array( $api_verdict, array( VERDICT_HAM, VERDICT_NEUTRAL, VERDICT_SPAM ), true );
-		$profile     = is_array( $reputation_entry['profile'] ?? null ) ? $reputation_entry['profile'] : null;
-		$reasons     = is_array( $reputation_entry['reasons'] ?? null ) ? $reputation_entry['reasons'] : array();
-
-		return new self(
-			$is_usable ? $api_verdict : VERDICT_NONE,
-			$is_usable ? VERDICT_REASON_API : VERDICT_REASON_MALFORMED,
-			array(
-				'kind'    => API_KIND_IP,
-				'verdict' => $is_usable ? $api_verdict : null,
-				'reasons' => $reasons,
-			),
-			$profile,
-			null
-		);
-	}
-
-	/**
-	 * Build a no-verdict: the check didn't run, or failed.
-	 *
-	 * @param string          $reason     Why.
-	 * @param Api_Result|null $api_result The failed call, if one was made.
-	 * @return Verdict The verdict.
-	 */
-	public static function none( string $reason, ?Api_Result $api_result = null ): Verdict {
-		return new self( VERDICT_NONE, $reason, array(), null, $api_result );
-	}
-
-	/**
-	 * Build a spam verdict reached without the API, e.g. a flood block.
-	 *
-	 * @since 0.6.0
-	 * @param string $reason Why, e.g. VERDICT_REASON_FLOOD.
-	 * @return Verdict The verdict.
-	 */
-	public static function refused_locally( string $reason ): Verdict {
-		return new self( VERDICT_SPAM, $reason, array(), null, null );
 	}
 
 	/**
@@ -376,7 +312,7 @@ class Verdict {
 		} elseif ( VERDICT_REASON_FILTERED === $this->reason ) {
 			$explanation = __( 'Code on this site, through the spamshield_verdict filter, said not to check it.', 'spamshield-wp' );
 		} else {
-			$explanation = Api_Health::explain_failure_code( $this->reason, $this->api_result?->get_problem_reason() );
+			$explanation = Plugin::instance()->get_api_health()->explain_failure_code( $this->reason, $this->api_result?->get_problem_reason() );
 		}
 
 		return $explanation;

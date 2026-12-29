@@ -135,7 +135,7 @@ class Settings_Page {
 		$test_outcome = array(
 			'is_success'  => $api_result->is_success(),
 			'tested_at'   => time(),
-			'explanation' => $api_result->is_success() ? '' : Api_Health::get_failure_explanation(),
+			'explanation' => $api_result->is_success() ? '' : Plugin::instance()->get_api_health()->get_failure_explanation(),
 			'account'     => is_array( $account_body['account'] ?? null ) ? $account_body['account'] : array(),
 			'key'         => is_array( $account_body['key'] ?? null ) ? $account_body['key'] : array(),
 			'caller'      => is_array( $account_body['caller'] ?? null ) ? $account_body['caller'] : array(),
@@ -458,7 +458,7 @@ class Settings_Page {
 	 */
 	private function get_module_schema( Module $module ): array {
 		$enabled_key   = $module->get_option_key( 'enabled' );
-		$module_schema = array( $enabled_key => array_merge( Module_Registry::get_enabled_schema( $module ), array( 'section' => $module->get_id() ) ) );
+		$module_schema = array( $enabled_key => array_merge( Plugin::instance()->get_module_registry()->get_enabled_schema( $module ), array( 'section' => $module->get_id() ) ) );
 
 		foreach ( $module->get_option_schema() as $option_name => $schema_entry ) {
 			$depends_on = isset( $schema_entry['depends_on'] ) ? $module->get_option_key( (string) $schema_entry['depends_on'] ) : $enabled_key;
@@ -636,7 +636,7 @@ class Settings_Page {
 	 */
 	private function build_status_rows(): array {
 		$capabilities  = Plugin::instance()->get_api_client()->get_capabilities();
-		$health_record = Api_Health::get();
+		$health_record = Plugin::instance()->get_api_health()->get();
 		$api_key       = get_api_key();
 		$server_source = __( 'the default', 'spamshield-wp' );
 
@@ -714,7 +714,7 @@ class Settings_Page {
 			array(
 				'label'      => __( 'Last failure', 'spamshield-wp' ),
 				'value'      => null === $health_record['last_failure_at'] ? __( 'None', 'spamshield-wp' ) : sprintf( '%s: %s', $this->format_time( $health_record['last_failure_at'] ), $this->explain_last_failure( $health_record ) ),
-				'is_problem' => Api_Health::is_failing(),
+				'is_problem' => Plugin::instance()->get_api_health()->is_failing(),
 			),
 			array(
 				'label'      => __( 'API calls available at last check', 'spamshield-wp' ),
@@ -733,7 +733,7 @@ class Settings_Page {
 	 * Fetch the account once when the recorded quota figure is missing or over an hour old.
 	 */
 	private function refresh_stale_quota(): void {
-		$checked_at  = Api_Health::get()['rate_limit_checked_at'];
+		$checked_at  = Plugin::instance()->get_api_health()->get()['rate_limit_checked_at'];
 		$is_stale    = null === $checked_at || ( time() - $checked_at ) > QUOTA_REFRESH_AFTER_SECS;
 		$is_too_soon = false !== get_transient( TRANSIENT_QUOTA_REFRESH );
 
@@ -835,7 +835,7 @@ class Settings_Page {
 	 * @return string The explanation.
 	 */
 	private function explain_last_failure( array $health_record ): string {
-		return Api_Health::explain_failure_code( (string) $health_record['last_failure_code'], $health_record['last_failure_reason'] );
+		return Plugin::instance()->get_api_health()->explain_failure_code( (string) $health_record['last_failure_code'], $health_record['last_failure_reason'] );
 	}
 
 	/**

@@ -98,7 +98,7 @@ class Api_Result {
 	private ?int $rate_limit_remaining;
 
 	/**
-	 * Build a result; use the named constructors.
+	 * Build a result.
 	 *
 	 * @param string              $kind                 One of the KIND_* values.
 	 * @param int                 $http_status          HTTP status, or 0.
@@ -107,90 +107,13 @@ class Api_Result {
 	 * @param int|null            $retry_after_seconds  Retry-After, if given.
 	 * @param int|null            $rate_limit_remaining RateLimit-Remaining, if given.
 	 */
-	private function __construct( string $kind, int $http_status, array $body, string $message, ?int $retry_after_seconds, ?int $rate_limit_remaining ) {
+	public function __construct( string $kind, int $http_status = 0, array $body = array(), string $message = '', ?int $retry_after_seconds = null, ?int $rate_limit_remaining = null ) {
 		$this->kind                 = $kind;
 		$this->http_status          = $http_status;
 		$this->body                 = $body;
 		$this->message              = $message;
 		$this->retry_after_seconds  = $retry_after_seconds;
 		$this->rate_limit_remaining = $rate_limit_remaining;
-	}
-
-	/**
-	 * Build a success result.
-	 *
-	 * @param int                 $http_status          HTTP status.
-	 * @param array<string,mixed> $body                 Decoded body.
-	 * @param int|null            $rate_limit_remaining RateLimit-Remaining, if given.
-	 * @return Api_Result The result.
-	 */
-	public static function success( int $http_status, array $body, ?int $rate_limit_remaining ): Api_Result {
-		return new self( self::KIND_SUCCESS, $http_status, $body, '', null, $rate_limit_remaining );
-	}
-
-	/**
-	 * Build a problem result from an error response's decoded body.
-	 *
-	 * @param int                 $http_status          HTTP status.
-	 * @param array<string,mixed> $body                 Decoded problem body.
-	 * @param int|null            $retry_after_seconds  Retry-After, if given.
-	 * @param int|null            $rate_limit_remaining RateLimit-Remaining, if given.
-	 * @return Api_Result The result.
-	 */
-	public static function problem( int $http_status, array $body, ?int $retry_after_seconds, ?int $rate_limit_remaining ): Api_Result {
-		$title = is_string( $body['title'] ?? null ) ? $body['title'] : '';
-
-		return new self( self::KIND_PROBLEM, $http_status, $body, $title, $retry_after_seconds, $rate_limit_remaining );
-	}
-
-	/**
-	 * Build a transport-error result.
-	 *
-	 * @param string $message The WP_Error message.
-	 * @return Api_Result The result.
-	 */
-	public static function transport_error( string $message ): Api_Result {
-		return new self( self::KIND_TRANSPORT_ERROR, 0, array(), $message, null, null );
-	}
-
-	/**
-	 * Build a malformed-response result.
-	 *
-	 * @param int    $http_status HTTP status.
-	 * @param string $message     What was wrong with it.
-	 * @return Api_Result The result.
-	 */
-	public static function malformed( int $http_status, string $message ): Api_Result {
-		return new self( self::KIND_MALFORMED, $http_status, array(), $message, null, null );
-	}
-
-	/**
-	 * Build a not-configured result.
-	 *
-	 * @return Api_Result The result.
-	 */
-	public static function not_configured(): Api_Result {
-		return new self( self::KIND_NOT_CONFIGURED, 0, array(), 'No usable API key: neither SPAMSHIELD_API_KEY nor the stored setting holds an ss_ key.', null, null );
-	}
-
-	/**
-	 * Build a bad-base-URL result.
-	 *
-	 * @since 0.10.0
-	 * @return Api_Result The result.
-	 */
-	public static function bad_base_url(): Api_Result {
-		return new self( self::KIND_BAD_BASE_URL, 0, array(), 'The API base URL is not valid, so nothing was sent.', null, null );
-	}
-
-	/**
-	 * Build a not-sent result.
-	 *
-	 * @param string $message Why the request wasn't sent.
-	 * @return Api_Result The result.
-	 */
-	public static function not_sent( string $message ): Api_Result {
-		return new self( self::KIND_NOT_SENT, 0, array(), $message, null, null );
 	}
 
 	/**

@@ -268,7 +268,7 @@ class Settings {
 	 */
 	public function sanitize_proxy_ranges( mixed $raw_value ): string|\WP_Error {
 		$raw_ranges     = is_string( $raw_value ) ? array_filter( array_map( 'trim', preg_split( '/[\s,]+/', $raw_value ) ) ) : array();
-		$invalid_ranges = array_filter( $raw_ranges, fn( $raw_range ) => ! Visitor_Ip::is_valid_range( $raw_range ) );
+		$invalid_ranges = array_filter( $raw_ranges, fn( $raw_range ) => ! is_valid_ip_range( $raw_range ) );
 		$result         = implode( "\n", $raw_ranges );
 
 		if ( ! empty( $invalid_ranges ) ) {

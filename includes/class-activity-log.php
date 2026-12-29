@@ -109,10 +109,10 @@ class Activity_Log {
 
 		$author  = $submission->get_author();
 		$content = $submission->get_content();
-		$subject = self::as_text( $content['subject'] ?? null );
-		$subject = '' !== $subject ? $subject : self::as_text( $content['title'] ?? null );
+		$subject = $this->as_text( $content['subject'] ?? null );
+		$subject = '' !== $subject ? $subject : $this->as_text( $content['title'] ?? null );
 		$details = array(
-			'authorUrl'      => self::as_text( $author['url'] ?? null ),
+			'authorUrl'      => $this->as_text( $author['url'] ?? null ),
 			'fields'         => $submission->get_fields(),
 			'context'        => $submission->get_context(),
 			'userAgent'      => $client_block['userAgent'] ?? '',
@@ -138,10 +138,10 @@ class Activity_Log {
 				'ip'                => $client_block['ip'] ?? '',
 				'country'           => is_known_country_code( $verdict->get_client_field( 'country' ) ) ? $verdict->get_client_field( 'country' ) : '',
 				'user_id'           => $submission->get_user_id(),
-				'author_name'       => mb_substr( self::as_text( $author['name'] ?? null ), 0, 255 ),
-				'author_email'      => mb_substr( self::as_text( $author['email'] ?? null ), 0, 255 ),
+				'author_name'       => mb_substr( $this->as_text( $author['name'] ?? null ), 0, 255 ),
+				'author_email'      => mb_substr( $this->as_text( $author['email'] ?? null ), 0, 255 ),
 				'subject'           => mb_substr( $subject, 0, 255 ),
-				'body'              => mb_strcut( self::as_text( $content['body'] ?? null ), 0, CONTENT_BODY_MAX_BYTES, 'UTF-8' ),
+				'body'              => mb_strcut( $this->as_text( $content['body'] ?? null ), 0, CONTENT_BODY_MAX_BYTES, 'UTF-8' ),
 				'details'           => (string) wp_json_encode( $details ),
 				'classification_id' => $verdict->get_classification_id() ?? '',
 			),
@@ -181,7 +181,7 @@ class Activity_Log {
 
 		$entry = $wpdb->get_row( $wpdb->prepare( 'SELECT * FROM %i WHERE id = %d', $this->get_table_name(), $activity_id ), ARRAY_A );
 
-		return is_array( $entry ) ? self::decode_entry( $entry ) : null;
+		return is_array( $entry ) ? $this->decode_entry( $entry ) : null;
 	}
 
 	/**
@@ -211,7 +211,7 @@ class Activity_Log {
 		);
 
 		return array(
-			'entries' => array_map( array( self::class, 'decode_entry' ), is_array( $rows ) ? $rows : array() ),
+			'entries' => array_map( array( $this, 'decode_entry' ), is_array( $rows ) ? $rows : array() ),
 			'total'   => $total,
 		);
 	}
@@ -265,7 +265,7 @@ class Activity_Log {
 			$local_day = ( new \DateTimeImmutable( (string) $row['created_gmt'], new \DateTimeZone( 'UTC' ) ) )->setTimezone( $site_timezone )->format( 'Y-m-d' );
 
 			if ( isset( $daily_counts[ $local_day ] ) ) {
-				++$daily_counts[ $local_day ][ self::get_entry_view( $row ) ];
+				++$daily_counts[ $local_day ][ $this->get_entry_view( $row ) ];
 			}
 		}
 
@@ -363,7 +363,7 @@ class Activity_Log {
 	 * @param array<string,mixed> $entry A row with verdict, reason and outcome.
 	 * @return string A VIEW_* value other than VIEW_ALL.
 	 */
-	public static function get_entry_view( array $entry ): string {
+	public function get_entry_view( array $entry ): string {
 		$entry_view = self::VIEW_ALLOWED;
 
 		if ( VERDICT_REASON_FLOOD === ( $entry['reason'] ?? '' ) ) {
@@ -453,14 +453,14 @@ class Activity_Log {
 	 * @param array<string,mixed> $entry A row.
 	 * @return array<string,mixed> The entry.
 	 */
-	private static function decode_entry( array $entry ): array {
+	private function decode_entry( array $entry ): array {
 		$decoded_details = json_decode( (string) ( $entry['details'] ?? '' ), true );
 
 		$entry['id']      = (int) $entry['id'];
 		$entry['user_id'] = (int) $entry['user_id'];
 		$entry['score']   = is_numeric( $entry['score'] ) ? (float) $entry['score'] : null;
 		$entry['details'] = is_array( $decoded_details ) ? $decoded_details : array();
-		$entry['view']    = self::get_entry_view( $entry );
+		$entry['view']    = $this->get_entry_view( $entry );
 
 		return $entry;
 	}
@@ -471,7 +471,7 @@ class Activity_Log {
 	 * @param mixed $raw_value The value.
 	 * @return string The text, or an empty string.
 	 */
-	private static function as_text( mixed $raw_value ): string {
+	private function as_text( mixed $raw_value ): string {
 		return is_scalar( $raw_value ) ? (string) $raw_value : '';
 	}
 }

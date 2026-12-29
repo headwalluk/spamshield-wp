@@ -190,7 +190,7 @@ class Contact_Form_7_Module extends Module {
 			$submission->add_spam_log(
 				array(
 					'agent'  => 'spamshield',
-					'reason' => self::summarise_reasons( $this->current_verdict ),
+					'reason' => $this->summarise_reasons( $this->current_verdict ),
 				)
 			);
 
@@ -279,7 +279,7 @@ class Contact_Form_7_Module extends Module {
 		} elseif ( 'score' === $tag_field ) {
 			$tag_value = null === $verdict->get_score() ? '' : (string) $verdict->get_score();
 		} elseif ( 'reasons' === $tag_field ) {
-			$tag_value = self::summarise_reasons( $verdict );
+			$tag_value = $this->summarise_reasons( $verdict );
 		} elseif ( 'classification_id' === $tag_field ) {
 			$tag_value = (string) $verdict->get_classification_id();
 		} else {
@@ -339,7 +339,7 @@ class Contact_Form_7_Module extends Module {
 		foreach ( $contact_form->scan_form_tags() as $form_tag ) {
 			$field_name  = is_string( $form_tag->name ?? null ) ? $form_tag->name : '';
 			$base_type   = is_string( $form_tag->basetype ?? null ) ? $form_tag->basetype : '';
-			$field_value = '' !== $field_name ? self::flatten_posted_value( $submission->get_posted_data( $field_name ) ) : '';
+			$field_value = '' !== $field_name ? $this->flatten_posted_value( $submission->get_posted_data( $field_name ) ) : '';
 
 			if ( '' === $field_value || $form_tag->has_option( self::NOCHECK_OPTION ) ) {
 				continue;
@@ -390,7 +390,7 @@ class Contact_Form_7_Module extends Module {
 	 * @param mixed $posted_value The value from get_posted_data().
 	 * @return string The value.
 	 */
-	private static function flatten_posted_value( mixed $posted_value ): string {
+	private function flatten_posted_value( mixed $posted_value ): string {
 		$flat_value = '';
 
 		if ( is_array( $posted_value ) ) {
@@ -410,7 +410,7 @@ class Contact_Form_7_Module extends Module {
 	 * @param Verdict $verdict The verdict.
 	 * @return string The summary.
 	 */
-	private static function summarise_reasons( Verdict $verdict ): string {
+	private function summarise_reasons( Verdict $verdict ): string {
 		$reason_messages = $verdict->get_reason_messages();
 
 		return sprintf( 'SpamShield: %s (%s)', $verdict->get_verdict(), empty( $reason_messages ) ? $verdict->get_reason() : implode( '; ', $reason_messages ) );

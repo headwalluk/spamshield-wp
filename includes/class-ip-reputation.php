@@ -55,7 +55,7 @@ class Ip_Reputation {
 	 * @return array<string,mixed>|null The entry, or null for an invalid address or a failed lookup.
 	 */
 	public function lookup( string $ip, bool $needs_verdict = true, int $timeout_seconds = API_TIMEOUT_SECONDS ): ?array {
-		$normalised_ip = Visitor_Ip::normalise( $ip );
+		$normalised_ip = normalise_ip( $ip );
 		$found_entries = null === $normalised_ip ? array() : $this->lookup_many( array( $normalised_ip ), $needs_verdict, $timeout_seconds );
 
 		return null === $normalised_ip ? null : ( $found_entries[ $normalised_ip ] ?? null );
@@ -74,7 +74,7 @@ class Ip_Reputation {
 		$uncached_ips       = array();
 		$this->last_failure = null;
 
-		foreach ( array_unique( array_filter( array_map( array( Visitor_Ip::class, 'normalise' ), $ips ) ) ) as $normalised_ip ) {
+		foreach ( array_unique( array_filter( array_map( __NAMESPACE__ . '\normalise_ip', $ips ) ) ) as $normalised_ip ) {
 			$cached_entry = $this->get_cached_entry( $normalised_ip );
 
 			if ( null !== $cached_entry && ( ! $needs_verdict || null !== $cached_entry['verdict'] ) ) {
@@ -107,7 +107,7 @@ class Ip_Reputation {
 	 * @param mixed $client_block The response's client block; null when no client.ip was sent.
 	 */
 	public function seed( mixed $client_block ): void {
-		$normalised_ip = is_array( $client_block ) ? Visitor_Ip::normalise( $client_block['ip'] ?? null ) : null;
+		$normalised_ip = is_array( $client_block ) ? normalise_ip( $client_block['ip'] ?? null ) : null;
 
 		if ( null !== $normalised_ip && null === $this->get_cached_entry( $normalised_ip ) ) {
 			$this->store_entry( $normalised_ip, null, array(), $client_block );
@@ -120,11 +120,34 @@ class Ip_Reputation {
 	 * @param string $ip The address.
 	 */
 	public function forget( string $ip ): void {
-		$normalised_ip = Visitor_Ip::normalise( $ip );
+		$normalised_ip = normalise_ip( $ip );
 
 		if ( null !== $normalised_ip ) {
-			delete_transient( self::get_transient_name( $normalised_ip ) );
+			delete_transient( $this->get_transient_name( $normalised_ip ) );
 		}
+	}
+
+	/**
+	 * Build a verdict from an entry, for checks made by address alone.
+	 *
+	 * @since 3.1.0
+	 * @param array<string,mixed> $reputation_entry An entry from lookup(): verdict, reasons, profile.
+	 * @return Verdict The address's verdict, or none when the entry carries no usable one.
+	 */
+	public function build_verdict( array $reputation_entry ): Verdict {
+		$api_verdict = $reputation_entry['verdict'] ?? null;
+		$is_usable   = in_array( $api_verdict, array( VERDICT_HAM, VERDICT_NEUTRAL, VERDICT_SPAM ), true );
+
+		return new Verdict(
+			$is_usable ? $api_verdict : VERDICT_NONE,
+			$is_usable ? VERDICT_REASON_API : VERDICT_REASON_MALFORMED,
+			array(
+				'kind'    => API_KIND_IP,
+				'verdict' => $is_usable ? $api_verdict : null,
+				'reasons' => is_array( $reputation_entry['reasons'] ?? null ) ? $reputation_entry['reasons'] : array(),
+			),
+			is_array( $reputation_entry['profile'] ?? null ) ? $reputation_entry['profile'] : null
+		);
 	}
 
 	/**
@@ -183,7 +206,7 @@ class Ip_Reputation {
 			'base_url'   => $this->api_client->get_base_url(),
 		);
 
-		set_transient( self::get_transient_name( $normalised_ip ), $cache_entry, IP_REPUTATION_CACHE_SECS );
+		set_transient( $this->get_transient_name( $normalised_ip ), $cache_entry, IP_REPUTATION_CACHE_SECS );
 
 		return $cache_entry;
 	}
@@ -195,7 +218,7 @@ class Ip_Reputation {
 	 * @return array<string,mixed>|null The entry, or null when absent or unreadable.
 	 */
 	private function get_cached_entry( string $normalised_ip ): ?array {
-		$cached_entry = get_transient( self::get_transient_name( $normalised_ip ) );
+		$cached_entry = get_transient( $this->get_transient_name( $normalised_ip ) );
 
 		$is_usable = is_array( $cached_entry )
 			&& ( $cached_entry['ip'] ?? null ) === $normalised_ip
@@ -211,7 +234,7 @@ class Ip_Reputation {
 	 * @param string $normalised_ip The address.
 	 * @return string The name.
 	 */
-	private static function get_transient_name( string $normalised_ip ): string {
+	private function get_transient_name( string $normalised_ip ): string {
 		return TRANSIENT_IP_PREFIX . $normalised_ip;
 	}
 }

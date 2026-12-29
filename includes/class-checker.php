@@ -66,17 +66,17 @@ class Checker {
 		$verdict      = null;
 
 		if ( ! $is_active ) {
-			$verdict = Verdict::none( VERDICT_REASON_INACTIVE );
+			$verdict = new Verdict( VERDICT_NONE, VERDICT_REASON_INACTIVE );
 		} elseif ( false === $this->api_client->is_kind_enabled( $object_type ) ) {
-			$verdict = Verdict::none( VERDICT_REASON_KIND_UNAVAILABLE );
+			$verdict = new Verdict( VERDICT_NONE, VERDICT_REASON_KIND_UNAVAILABLE );
 		} elseif ( $is_flooding ) {
-			$verdict = Verdict::refused_locally( VERDICT_REASON_FLOOD );
+			$verdict = new Verdict( VERDICT_SPAM, VERDICT_REASON_FLOOD );
 		} elseif ( API_KIND_IP === $object_type ) {
 			$verdict = $this->check_address( $client_ip );
 		} else {
 			$policy_block = get_policy_block( $object_type );
 			$api_result   = $this->api_client->classify( $object_type, $submission->to_request_body( $client_block, $policy_block ) );
-			$verdict      = $api_result->is_success() ? Verdict::from_api_result( $api_result ) : Verdict::none( $api_result->get_failure_code(), $api_result );
+			$verdict      = $this->build_verdict( $api_result );
 
 			if ( VERDICT_REASON_MALFORMED === $verdict->get_reason() ) {
 				write_log( LOG_LEVEL_ERROR, sprintf( 'classify/%s succeeded without a usable verdict; treated as unchecked.', $object_type ) );
@@ -109,6 +109,44 @@ class Checker {
 	}
 
 	/**
+	 * Get the default flood counter for an API kind, counted under the kind.
+	 *
+	 * @since 3.1.0
+	 * @param string $object_type The API kind.
+	 * @return Flood The counter.
+	 */
+	public function get_default_flood( string $object_type ): Flood {
+		$kind_limits = FLOOD_LIMITS_BY_KIND[ $object_type ] ?? array( FLOOD_DEFAULT_LIMIT, FLOOD_DEFAULT_WINDOW_SECS );
+
+		return new Flood( $object_type, $kind_limits[0], $kind_limits[1] );
+	}
+
+	/**
+	 * Build a verdict from a classify call: the API's own, or none when the call failed or carries no usable one.
+	 *
+	 * @since 3.1.0
+	 * @param Api_Result $api_result The call's result.
+	 * @return Verdict The verdict.
+	 */
+	private function build_verdict( Api_Result $api_result ): Verdict {
+		$response_body  = $api_result->is_success() ? $api_result->get_body() : array();
+		$classification = is_array( $response_body['classification'] ?? null ) ? $response_body['classification'] : array();
+		$client         = is_array( $response_body['client'] ?? null ) ? $response_body['client'] : null;
+		$api_verdict    = $classification['verdict'] ?? null;
+		$verdict        = null;
+
+		if ( ! $api_result->is_success() ) {
+			$verdict = new Verdict( VERDICT_NONE, $api_result->get_failure_code(), api_result: $api_result );
+		} elseif ( in_array( $api_verdict, array( VERDICT_HAM, VERDICT_NEUTRAL, VERDICT_SPAM ), true ) ) {
+			$verdict = new Verdict( $api_verdict, VERDICT_REASON_API, $classification, $client, $api_result );
+		} else {
+			$verdict = new Verdict( VERDICT_NONE, VERDICT_REASON_MALFORMED, $classification, $client, $api_result );
+		}
+
+		return $verdict;
+	}
+
+	/**
 	 * Check a submission by its sender's address alone, through the IP reputation cache.
 	 *
 	 * The site rules are left to the module, since they differ by entry point.
@@ -121,13 +159,13 @@ class Checker {
 		$verdict          = null;
 
 		if ( null === $client_ip ) {
-			$verdict = Verdict::none( VERDICT_REASON_NO_ADDRESS );
+			$verdict = new Verdict( VERDICT_NONE, VERDICT_REASON_NO_ADDRESS );
 		} elseif ( null !== $reputation_entry ) {
-			$verdict = Verdict::from_ip_reputation( $reputation_entry );
+			$verdict = $this->ip_reputation->build_verdict( $reputation_entry );
 		} elseif ( null !== $this->ip_reputation->get_last_failure() ) {
-			$verdict = Verdict::none( $this->ip_reputation->get_last_failure()->get_failure_code(), $this->ip_reputation->get_last_failure() );
+			$verdict = $this->build_verdict( $this->ip_reputation->get_last_failure() );
 		} else {
-			$verdict = Verdict::none( VERDICT_REASON_MALFORMED );
+			$verdict = new Verdict( VERDICT_NONE, VERDICT_REASON_MALFORMED );
 		}
 
 		return $verdict;
@@ -141,15 +179,15 @@ class Checker {
 	 */
 	private function build_client_block( Submission $submission ): array {
 		$client_block = array();
-		$client_ip    = null !== $submission->get_ip() ? Visitor_Ip::normalise( $submission->get_ip() ) : Plugin::instance()->get_visitor_ip()->get_ip();
+		$client_ip    = null !== $submission->get_ip() ? normalise_ip( $submission->get_ip() ) : Plugin::instance()->get_visitor_ip()->get_ip();
 
 		if ( null !== $client_ip ) {
 			$client_block['ip'] = $client_ip;
 		}
 
 		// phpcs:disable WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Sanitised by read_request_header().
-		$user_agent      = self::read_request_header( wp_unslash( $_SERVER['HTTP_USER_AGENT'] ?? '' ), USER_AGENT_MAX_LENGTH );
-		$accept_language = self::read_request_header( wp_unslash( $_SERVER['HTTP_ACCEPT_LANGUAGE'] ?? '' ), ACCEPT_LANGUAGE_MAX_LEN );
+		$user_agent      = $this->read_request_header( wp_unslash( $_SERVER['HTTP_USER_AGENT'] ?? '' ), USER_AGENT_MAX_LENGTH );
+		$accept_language = $this->read_request_header( wp_unslash( $_SERVER['HTTP_ACCEPT_LANGUAGE'] ?? '' ), ACCEPT_LANGUAGE_MAX_LEN );
 		// phpcs:enable WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
 
 		if ( '' !== $user_agent ) {
@@ -170,7 +208,7 @@ class Checker {
 	 * @param int   $max_length Longest value the API accepts.
 	 * @return string The value, or an empty string.
 	 */
-	private static function read_request_header( mixed $raw_value, int $max_length ): string {
+	private function read_request_header( mixed $raw_value, int $max_length ): string {
 		return is_string( $raw_value ) ? mb_substr( sanitize_text_field( $raw_value ), 0, $max_length ) : '';
 	}
 
