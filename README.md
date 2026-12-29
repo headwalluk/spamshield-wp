@@ -1,5 +1,6 @@
 # SpamShield
 
+[![Version](https://img.shields.io/github/v/release/headwalluk/spamshield-wp?label=version&color=blue)](https://github.com/headwalluk/spamshield-wp/releases/latest)
 [![PHP](https://img.shields.io/badge/PHP-8.2+-purple.svg)](https://www.php.net/supported-versions.php)
 [![WordPress](https://img.shields.io/badge/WordPress-6.9+-21759B.svg)](https://wordpress.org/download/releases/)
 [![License](https://img.shields.io/badge/license-GPL--2.0+-green.svg)](https://www.gnu.org/licenses/gpl-2.0.html)
@@ -15,23 +16,23 @@ site-wide rules, and modules, each connecting core to one plugin. A module can s
 SpamShield or inside the plugin it protects. It is for site owners who want spam checking without
 a CAPTCHA, and replaces the older **Spam Shield** plugin.
 
-Download `spamshield-wp.zip` from the [latest release](https://github.com/headwalluk/spamshield-wp/releases/latest)
-and install it through **Plugins → Add New → Upload Plugin**. Later versions arrive through the
-WordPress Updates screen. You need a SpamShield API key: see [Getting started](docs/getting-started.md).
-
 ## Documentation
 
 ### Site owners
 
-- [Getting started](docs/getting-started.md) — Requirements, installing, the API key, moving from the older plugin, and what is sent to the API
+- [Getting started](docs/getting-started.md): requirements, installing, the API key, moving from the older plugin, and what is sent to the API
+- [Configuration](docs/configuration.md): every setting, its default, and messages marked "Please check"
+- [Modules](docs/modules.md): what is checked in each plugin, and each one's settings
+- [Troubleshooting](docs/troubleshooting.md): genuine messages refused, spam getting through, and connection problems
 
 ### Developers
 
-- [How it works](docs/developers/how-it-works.md) — The check, the visitor's address, and what is stored
-- [Hooks, filters and functions](docs/developers/hooks-and-filters.md) — The public PHP API, fixed from 3.0.0
-- [Writing a module](docs/developers/modules.md) — Connecting another plugin to SpamShield (provisional until 3.1)
-- [Changelog](CHANGELOG.md) — Every release
+- [How it works](docs/developers/how-it-works.md): the check, the visitor's address, and what is stored
+- [Hooks, filters and functions](docs/developers/hooks-and-filters.md): the public PHP API, fixed from 3.0.0
+- [Writing a module](docs/developers/modules.md): connecting another plugin to SpamShield (provisional until 3.1)
+- [Changelog](CHANGELOG.md): every release
+- [Security policy](SECURITY.md): how to report a vulnerability
 
 ## Licence
 
-GPL v2 or later.
+GPL v2 or later. See [LICENSE](LICENSE).

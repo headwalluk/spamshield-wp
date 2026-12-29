@@ -71,6 +71,26 @@ jobs:
           cp spamshield-wp-${{ steps.get_version.outputs.version }}.zip spamshield-wp.zip
           cd ..
 
+      - name: Write release notes
+        # The version's CHANGELOG.md section. The updater shows these notes in the
+        # plugin's "View details" panel, so an empty section fails the build.
+        env:
+          TAG_VERSION: ${{ steps.get_version.outputs.version }}
+        run: |
+          set -euo pipefail
+
+          awk -v heading="## [${TAG_VERSION}]" '
+            /^## / { in_section = ( index( $0, heading ) == 1 ); next }
+            in_section { print }
+          ' CHANGELOG.md > build/release-notes.md
+
+          if ! grep -q '[^[:space:]]' build/release-notes.md; then
+            echo "::error::CHANGELOG.md has no notes under ${TAG_VERSION}."
+            exit 1
+          fi
+
+          printf '\n---\n\nNew installs: download `spamshield-wp.zip` below and upload it at Plugins → Add New → Upload Plugin. Earlier versions are listed in [CHANGELOG.md](https://github.com/%s/blob/main/CHANGELOG.md).\n' "${GITHUB_REPOSITORY}" >> build/release-notes.md
+
       - name: Create GitHub Release
         uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3 # v3.0.4
         with:
@@ -78,15 +98,6 @@ jobs:
           files: |
             build/spamshield-wp-${{ steps.get_version.outputs.version }}.zip
             build/spamshield-wp.zip
-          body: |
-            **SpamShield v${{ steps.get_version.outputs.version }}**
-
-            Spam protection for WordPress forms, comments, sign-ups and the WooCommerce checkout, through the SpamShield API.
-
-            Download `spamshield-wp.zip` and install via WordPress admin (Plugins → Add New → Upload Plugin), or upload to your `wp-content/plugins/` directory.
-
-            Sites running a previous version will receive this update automatically via the in-plugin GitHub updater.
-
-            See [CHANGELOG.md](https://github.com/${{ github.repository }}/blob/main/CHANGELOG.md) for full release notes.
+          body_path: build/release-notes.md
           draft: false
           prerelease: false

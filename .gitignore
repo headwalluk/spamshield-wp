@@ -39,3 +39,6 @@ code-analysis/
 *~
 .#*
 \#*#
+
+# Working copies of planning pages. Never published.
+.hisp/

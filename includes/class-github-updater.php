@@ -10,6 +10,9 @@
  *
  * Each release must attach "<slug>.zip" or "<slug>-<version>.zip", and the main
  * plugin file must sit at the repository root, where its header is read at the tag.
+ * Optional files: "assets/icon.svg" is shown beside the plugin's updates. The "View details"
+ * panel uses "assets/banner.svg" (1544 x 500), "views/plugin-description.php", which prints
+ * the description, and the repository's CHANGELOG.md at the release tag.
  *
  * @package SpamShield_WP
  * @since 1.0.0
@@ -63,6 +66,34 @@ class Github_Updater {
 	 * @var string
 	 */
 	private const USER_AGENT = 'WordPress';
+
+	/**
+	 * Optional update icon, relative to the plugin directory.
+	 *
+	 * @var string
+	 */
+	private const ICON_PATH = 'assets/icon.svg';
+
+	/**
+	 * Optional "View details" banner, relative to the plugin directory.
+	 *
+	 * @var string
+	 */
+	private const BANNER_PATH = 'assets/banner.svg';
+
+	/**
+	 * Optional template that prints the "View details" description, relative to the plugin directory.
+	 *
+	 * @var string
+	 */
+	private const DESCRIPTION_PATH = 'views/plugin-description.php';
+
+	/**
+	 * Number of versions shown in the "View details" changelog.
+	 *
+	 * @var int
+	 */
+	private const CHANGELOG_VERSIONS = 10;
 
 	/**
 	 * Absolute path to the main plugin file.
@@ -150,6 +181,7 @@ class Github_Updater {
 	public static function delete_cache( string $plugin_slug ): void {
 		delete_transient( self::get_cache_key( $plugin_slug, 'release' ) );
 		delete_transient( self::get_cache_key( $plugin_slug, 'failed' ) );
+		delete_transient( self::get_cache_key( $plugin_slug, 'changelog' ) );
 	}
 
 	/**
@@ -158,7 +190,7 @@ class Github_Updater {
 	 * @since 1.6.1
 	 *
 	 * @param string $plugin_slug Plugin directory name.
-	 * @param string $suffix      "release" or "failed".
+	 * @param string $suffix      "release", "failed" or "changelog".
 	 * @return string Transient name.
 	 */
 	private static function get_cache_key( string $plugin_slug, string $suffix ): string {
@@ -178,13 +210,14 @@ class Github_Updater {
 	}
 
 	/**
-	 * Check GitHub for a newer release and inject into the update transient.
+	 * Check GitHub for a newer release and list the plugin in the update transient.
 	 *
 	 * @since 1.0.0
+	 * @since 1.11.0 Lists an up-to-date plugin in no_update.
 	 *
 	 * @param mixed $transient The update_plugins transient — an object once core
 	 *                          has built it, but false or empty on early passes.
-	 * @return mixed The transient, unchanged unless an update was injected.
+	 * @return mixed The transient, with this plugin in response or no_update when it was checked.
 	 */
 	public function check_for_update( mixed $transient ): mixed {
 		$checked = is_object( $transient ) && property_exists( $transient, 'checked' ) ? $transient->checked : false;
@@ -197,46 +230,89 @@ class Github_Updater {
 		} else {
 			$installed_version = $this->get_installed_version( $checked );
 			$release           = $this->get_latest_release();
+			$list_name         = 'no_update';
 
 			if ( ! is_array( $release ) ) {
 				$this->log( 'check_for_update: no release data returned from GitHub.' );
+				$release = $this->get_installed_release();
 			} elseif ( version_compare( $installed_version, $release['version'], '>=' ) ) {
 				$this->log( 'check_for_update: current version ' . $installed_version . ' is up to date (latest: ' . $release['version'] . ').' );
 			} else {
 				$this->log( 'check_for_update: update available ' . $installed_version . ' → ' . $release['version'] . '.' );
-				$transient->response[ $this->plugin_basename ] = (object) array(
-					'slug'         => $this->plugin_slug,
-					'plugin'       => $this->plugin_basename,
-					'new_version'  => $release['version'],
-					'url'          => $release['html_url'],
-					'package'      => $release['zip_url'],
-					'requires'     => $release['requires'],
-					'requires_php' => $release['requires_php'],
-				);
+				$list_name = 'response';
 			}
+
+			// The Plugins screen shows "View details" only for a plugin in one of these lists, and reads response first.
+			unset( $transient->response[ $this->plugin_basename ], $transient->no_update[ $this->plugin_basename ] );
+			$transient->{$list_name}[ $this->plugin_basename ] = $this->build_update_entry( $release );
 		}
 
 		return $transient;
 	}
 
 	/**
-	 * Hide this plugin's stored update offer while the updater is disabled.
+	 * Build this plugin's entry for the update transient.
+	 *
+	 * @since 1.11.0
+	 *
+	 * @param array $release Release data from get_latest_release() or get_installed_release().
+	 * @return object The entry, in the shape core stores for a wordpress.org plugin.
+	 */
+	private function build_update_entry( array $release ): object {
+		$entry = array(
+			'slug'         => $this->plugin_slug,
+			'plugin'       => $this->plugin_basename,
+			'new_version'  => $release['version'],
+			'url'          => $release['html_url'],
+			'package'      => $release['zip_url'],
+			'requires'     => $release['requires'],
+			'requires_php' => $release['requires_php'],
+		);
+
+		$icon_url = $this->get_artwork_url( self::ICON_PATH );
+		if ( '' !== $icon_url ) {
+			$entry['icons'] = array( 'svg' => $icon_url );
+		}
+
+		return (object) $entry;
+	}
+
+	/**
+	 * Get the URL of an optional artwork file shipped with the plugin.
+	 *
+	 * @since 1.11.0
+	 *
+	 * @param string $relative_path Path relative to the plugin directory.
+	 * @return string The URL, or '' when the plugin doesn't ship the file.
+	 */
+	private function get_artwork_url( string $relative_path ): string {
+		$url = '';
+
+		if ( is_readable( plugin_dir_path( $this->plugin_file ) . $relative_path ) ) {
+			// Cron and WP-CLI aren't SSL requests, so plugins_url() alone would give an http URL.
+			$url = set_url_scheme( plugins_url( $relative_path, $this->plugin_file ), 'admin' );
+		}
+
+		return $url;
+	}
+
+	/**
+	 * Hide this plugin's stored update entry while the updater is disabled.
 	 *
 	 * @since 1.8.0
+	 * @since 1.11.0 Hides a no_update entry too.
 	 *
 	 * @param mixed $transient The update_plugins transient as read.
-	 * @return mixed The transient, without this plugin's offer when disabled.
+	 * @return mixed The transient, without this plugin's entry when disabled.
 	 */
 	public function withdraw_offer_when_disabled( mixed $transient ): mixed {
-		// An offer stored before the filter was switched off survives until the next check, up to 12 hours.
-		if (
-			is_object( $transient ) &&
-			isset( $transient->response ) &&
-			is_array( $transient->response ) &&
-			isset( $transient->response[ $this->plugin_basename ] ) &&
-			! $this->is_enabled()
-		) {
-			unset( $transient->response[ $this->plugin_basename ] );
+		// An entry stored before the filter was switched off survives until the next check, up to 12 hours.
+		if ( is_object( $transient ) && ! $this->is_enabled() ) {
+			foreach ( array( 'response', 'no_update' ) as $list_name ) {
+				if ( isset( $transient->{$list_name} ) && is_array( $transient->{$list_name} ) ) {
+					unset( $transient->{$list_name}[ $this->plugin_basename ] );
+				}
+			}
 		}
 
 		return $transient;
@@ -314,35 +390,220 @@ class Github_Updater {
 			return $result;
 		}
 
-		$release = $this->get_latest_release();
+		// With no answer from GitHub, returning $result would make core ask wordpress.org about this slug.
+		$release     = $this->get_latest_release() ?? $this->get_installed_release();
+		$plugin_data = $this->get_installed_header();
 
-		if ( is_array( $release ) ) {
-			if ( ! function_exists( 'get_plugin_data' ) ) {
-				require_once ABSPATH . 'wp-admin/includes/plugin.php';
-			}
-			$plugin_data = get_plugin_data( $this->plugin_file, false, true );
+		$result                = new \stdClass();
+		$result->name          = $plugin_data['Name'];
+		$result->slug          = $this->plugin_slug;
+		$result->external      = true; // No wordpress.org link in the panel.
+		$result->version       = $release['version'];
+		$result->author        = $plugin_data['AuthorName'];
+		$result->homepage      = '' === $plugin_data['PluginURI'] ? $release['html_url'] : $plugin_data['PluginURI'];
+		$result->requires      = $release['requires'];
+		$result->requires_php  = $release['requires_php'];
+		$result->downloaded    = 0;
+		$result->last_updated  = $release['published_at'];
+		$result->download_link = $release['zip_url'];
+		$result->sections      = array( 'description' => $this->get_description( $plugin_data['Description'] ) );
 
-			$result                = new \stdClass();
-			$result->name          = $plugin_data['Name'] ?? $this->plugin_slug;
-			$result->slug          = $this->plugin_slug;
-			$result->version       = $release['version'];
-			$result->author        = $plugin_data['AuthorName'] ?? '';
-			$result->homepage      = $plugin_data['PluginURI'] ?? $release['html_url'];
-			$result->requires      = $release['requires'];
-			$result->requires_php  = $release['requires_php'];
-			$result->downloaded    = 0;
-			$result->last_updated  = $release['published_at'] ?? '';
-			$result->download_link = $release['zip_url'];
+		$changelog = $this->get_changelog( $release );
+		if ( '' !== $changelog ) {
+			$result->sections['changelog'] = $changelog;
+		}
 
-			if ( ! empty( $release['body'] ) ) {
-				$result->sections = array(
-					'description' => $plugin_data['Description'] ?? '',
-					'changelog'   => wp_kses_post( wpautop( $release['body'] ) ),
+		$banner_url = $this->get_artwork_url( self::BANNER_PATH );
+		if ( '' !== $banner_url ) {
+			$result->banners = array(
+				'low'  => $banner_url,
+				'high' => $banner_url,
+			);
+		}
+
+		return $result;
+	}
+
+	/**
+	 * Get the panel's description from the plugin's template, or its header when it has none.
+	 *
+	 * @since 1.11.0
+	 *
+	 * @param string $header_description The header's Description field.
+	 * @return string Description HTML.
+	 */
+	private function get_description( string $header_description ): string {
+		$description   = $header_description;
+		$template_path = plugin_dir_path( $this->plugin_file ) . self::DESCRIPTION_PATH;
+
+		if ( is_readable( $template_path ) ) {
+			ob_start();
+			include $template_path;
+			$description = (string) ob_get_clean();
+		}
+
+		return wp_kses_post( $description );
+	}
+
+	/**
+	 * Get the recent versions' changelog, or the release notes when it can't be read.
+	 *
+	 * Requested only when the panel is opened: GitHub allows 60 API requests an hour per server.
+	 *
+	 * @since 1.11.0
+	 *
+	 * @param array $release Release data from get_latest_release() or get_installed_release().
+	 * @return string Changelog HTML, or '' when there is none.
+	 */
+	private function get_changelog( array $release ): string {
+		$changelog = '';
+
+		if ( '' !== $release['tag_name'] ) {
+			$cache_key = self::get_cache_key( $this->plugin_slug, 'changelog' );
+			$cached    = get_transient( $cache_key );
+
+			if ( is_array( $cached ) && ( $cached['tag_name'] ?? '' ) === $release['tag_name'] ) {
+				$changelog = (string) ( $cached['html'] ?? '' );
+			} else {
+				$changelog = $this->clean_changelog( $this->request_changelog( $release['tag_name'] ), $release['tag_name'] );
+
+				set_transient(
+					$cache_key,
+					array(
+						'tag_name' => $release['tag_name'],
+						'html'     => $changelog,
+					),
+					'' === $changelog ? self::FAILURE_CACHE_TTL : self::CACHE_TTL
 				);
 			}
 		}
 
-		return $result;
+		if ( '' === $changelog ) {
+			$changelog = wp_kses_post( $release['body_html'] );
+		}
+
+		// Admin styles push an h2 or h3 below the panel's sidebar, leaving a gap: h2 becomes h4, and so on.
+		return str_replace(
+			array( '<h4', '</h4>', '<h3', '</h3>', '<h2', '</h2>' ),
+			array( '<h6', '</h6>', '<h5', '</h5>', '<h4', '</h4>' ),
+			$changelog
+		);
+	}
+
+	/**
+	 * Request CHANGELOG.md at a release tag, rendered as HTML by GitHub, logging every failure.
+	 *
+	 * @since 1.11.0
+	 *
+	 * @param string $tag_name The release's git tag.
+	 * @return string The whole file as HTML, or '' on failure.
+	 */
+	private function request_changelog( string $tag_name ): string {
+		$html = '';
+		$url  = sprintf( 'https://api.github.com/repos/%s/contents/CHANGELOG.md?ref=%s', $this->github_repo, rawurlencode( $tag_name ) );
+
+		$response = wp_remote_get(
+			$url,
+			array(
+				'timeout'    => self::REQUEST_TIMEOUT,
+				'user-agent' => self::USER_AGENT,
+				'headers'    => array(
+					'Accept' => 'application/vnd.github.html+json',
+				),
+			)
+		);
+
+		if ( is_wp_error( $response ) ) {
+			$this->log_error( 'request_changelog: HTTP request to ' . $url . ' failed — ' . $response->get_error_message() );
+		} elseif ( 200 !== wp_remote_retrieve_response_code( $response ) ) {
+			$this->log_error( 'request_changelog: GitHub returned HTTP ' . wp_remote_retrieve_response_code( $response ) . ' for ' . $url . '.' );
+		} else {
+			$html = wp_remote_retrieve_body( $response );
+		}
+
+		return $html;
+	}
+
+	/**
+	 * Reduce GitHub's rendered changelog to the most recent released versions.
+	 *
+	 * @since 1.11.0
+	 *
+	 * @param string $html     The whole file as HTML, with one h2 per version.
+	 * @param string $tag_name The release's git tag, for relative links.
+	 * @return string Clean HTML, or '' when no version was found.
+	 */
+	private function clean_changelog( string $html, string $tag_name ): string {
+		$versions     = array();
+		$file_url     = sprintf( 'https://github.com/%s/blob/%s/', $this->github_repo, rawurlencode( $tag_name ) );
+		$allowed_tags = array(
+			'a'          => array( 'href' => array() ),
+			'blockquote' => array(),
+			'br'         => array(),
+			'code'       => array(),
+			'em'         => array(),
+			'h2'         => array(),
+			'h3'         => array(),
+			'h4'         => array(),
+			'li'         => array(),
+			'ol'         => array(),
+			'p'          => array(),
+			'pre'        => array(),
+			'strong'     => array(),
+			'ul'         => array(),
+		);
+
+		// GitHub adds a permalink after each heading, which would be left as an empty link.
+		$html = (string) preg_replace( '#<a\b[^>]*\bclass="anchor"[^>]*>.*?</a>#s', '', $html );
+		$html = wp_kses( $html, $allowed_tags );
+
+		// The lookahead skips [Unreleased] and the file's introduction.
+		if ( preg_match_all( '#<h2>\[?(?=\d)([^<\]]+)\]?(.*?)(?=<h2>|\z)#s', $html, $matches, PREG_SET_ORDER ) ) {
+			foreach ( array_slice( $matches, 0, self::CHANGELOG_VERSIONS ) as $version_match ) {
+				$versions[] = '<h2>' . $version_match[1] . rtrim( $version_match[2] );
+			}
+
+			$versions[] = '<p><a href="CHANGELOG.md">CHANGELOG.md</a></p>';
+		}
+
+		return links_add_base_url( implode( "\n", $versions ), $file_url );
+	}
+
+	/**
+	 * Read the installed plugin's header.
+	 *
+	 * @since 1.11.0
+	 *
+	 * @return array Header fields, as get_plugin_data() returns them.
+	 */
+	private function get_installed_header(): array {
+		if ( ! function_exists( 'get_plugin_data' ) ) {
+			require_once ABSPATH . 'wp-admin/includes/plugin.php';
+		}
+
+		return get_plugin_data( $this->plugin_file, false, true );
+	}
+
+	/**
+	 * Describe the installed version as a release, for when GitHub has no answer.
+	 *
+	 * @since 1.11.0
+	 *
+	 * @return array Release data with no package, notes or date.
+	 */
+	private function get_installed_release(): array {
+		$plugin_data = $this->get_installed_header();
+
+		return array(
+			'version'      => $plugin_data['Version'],
+			'tag_name'     => '',
+			'zip_url'      => '',
+			'html_url'     => $plugin_data['PluginURI'],
+			'body_html'    => '',
+			'published_at' => '',
+			'requires'     => $plugin_data['RequiresWP'],
+			'requires_php' => $plugin_data['RequiresPHP'],
+		);
 	}
 
 	/**
@@ -397,8 +658,8 @@ class Github_Updater {
 		$failure_key = self::get_cache_key( $this->plugin_slug, 'failed' );
 		$cached      = get_transient( $release_key );
 
-		// A cache entry from a version that didn't record requirements counts as a miss.
-		if ( is_array( $cached ) && array_key_exists( 'requires_php', $cached ) ) {
+		// A cache entry from before 1.11.0 has no tag_name or body_html, and counts as a miss.
+		if ( is_array( $cached ) && array_key_exists( 'tag_name', $cached ) ) {
 			$this->log( 'get_latest_release: using cached release data.' );
 			$release = $cached;
 		} elseif ( false !== get_transient( $failure_key ) ) {
@@ -438,7 +699,8 @@ class Github_Updater {
 				'timeout'    => self::REQUEST_TIMEOUT,
 				'user-agent' => self::USER_AGENT,
 				'headers'    => array(
-					'Accept' => 'application/vnd.github.v3+json',
+					// The "full" media type adds body_html, the release notes rendered from Markdown.
+					'Accept' => 'application/vnd.github.full+json',
 				),
 			)
 		);
@@ -486,9 +748,10 @@ class Github_Updater {
 
 			$release = array(
 				'version'      => $tag_version,
+				'tag_name'     => $tag_name,
 				'zip_url'      => $zip_url,
 				'html_url'     => $body['html_url'] ?? '',
-				'body'         => $body['body'] ?? '',
+				'body_html'    => $body['body_html'] ?? '',
 				'published_at' => $body['published_at'] ?? '',
 				'requires'     => $header['requires'],
 				'requires_php' => $header['requires_php'],

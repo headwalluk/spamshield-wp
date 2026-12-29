@@ -36,8 +36,8 @@ wp plugin install https://github.com/headwalluk/spamshield-wp/releases/latest/do
 ```
 
 Later versions arrive through the WordPress Updates screen, from the plugin's GitHub releases.
-WordPress asks GitHub from your server, sending nothing about the site, so GitHub sees only the
-server's address. To manage updates another way, return false from the
+The check for a new version shows GitHub only your server's address. When WordPress downloads an
+update, it also tells GitHub the site's address, as it does for any plugin download. To manage updates another way, return false from the
 `spamshield_updater_enabled` filter.
 
 ## The API key

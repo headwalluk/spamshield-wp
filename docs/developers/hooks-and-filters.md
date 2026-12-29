@@ -87,6 +87,7 @@ reference number that would only confuse the check.
 
 ## Updates and privacy
 
-Updates come from the plugin's GitHub releases. WordPress asks GitHub about them from the
-server, with the user agent `WordPress` and nothing about the site, so GitHub sees only the
-server's address.
+Updates come from the plugin's GitHub releases. The plugin's own requests (the latest release, its
+header and the changelog) use the user agent `WordPress` and send nothing about the site, so GitHub
+sees only the server's address. WordPress downloads the zip itself, with its default user agent,
+which includes the site's URL.
