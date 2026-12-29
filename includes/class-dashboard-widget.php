@@ -61,7 +61,7 @@ class Dashboard_Widget {
 		$chart          = self::build_chart( $daily_counts );
 		$recent_entries = $activity_log->find( array( 'view' => Activity_Log::VIEW_ALL ), DASHBOARD_RECENT, 1 )['entries'];
 		$activity_url   = Activity_Page::get_page_url();
-		$settings_url   = Settings::get_page_url();
+		$settings_url   = get_settings_page_url();
 		$is_passive     = is_legacy_plugin_active();
 		$health_problem = ! $is_passive && Api_Health::is_failing() ? Api_Health::get_failure_explanation() : '';
 

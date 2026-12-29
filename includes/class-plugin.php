@@ -43,6 +43,14 @@ class Plugin {
 	private bool $is_passive = false;
 
 	/**
+	 * The settings reader, built on first use.
+	 *
+	 * @since 3.1.0
+	 * @var ?Settings
+	 */
+	private ?Settings $settings = null;
+
+	/**
 	 * The shared API client, built on first use.
 	 *
 	 * @since 0.10.0
@@ -102,6 +110,20 @@ class Plugin {
 		}
 
 		return self::$instance;
+	}
+
+	/**
+	 * Get the settings reader.
+	 *
+	 * @since 3.1.0
+	 * @return Settings The reader.
+	 */
+	public function get_settings(): Settings {
+		if ( null === $this->settings ) {
+			$this->settings = new Settings();
+		}
+
+		return $this->settings;
 	}
 
 	/**
@@ -216,7 +238,7 @@ class Plugin {
 
 		if ( is_admin() ) {
 			$activity_page    = new Activity_Page();
-			$settings         = new Settings();
+			$settings_page    = new Settings_Page( $this->get_settings() );
 			$dashboard_widget = new Dashboard_Widget();
 
 			// The SpamShield menu and Activity screen. Before the Settings submenu, which hangs from it.
@@ -225,12 +247,12 @@ class Plugin {
 			add_filter( 'set_screen_option_' . ACTIVITY_PER_PAGE_OPTION, array( $activity_page, 'save_per_page' ), 10, 3 );
 
 			// The settings page, its two buttons, and its link on the Plugins screen.
-			add_action( 'admin_menu', array( $settings, 'add_settings_page' ) );
-			add_action( 'admin_init', array( $settings, 'register_settings' ) );
-			add_action( 'admin_enqueue_scripts', array( $settings, 'enqueue_scripts' ) );
-			add_action( 'admin_post_' . ACTION_TEST_CONNECTION, array( $settings, 'handle_test_connection' ) );
-			add_action( 'admin_post_' . ACTION_DELETE_STORED_KEY, array( $settings, 'handle_delete_stored_key' ) );
-			add_filter( 'plugin_action_links_' . SPAMSHIELD_WP_BASENAME, array( $settings, 'add_action_links' ) );
+			add_action( 'admin_menu', array( $settings_page, 'add_settings_page' ) );
+			add_action( 'admin_init', array( $settings_page, 'register_settings' ) );
+			add_action( 'admin_enqueue_scripts', array( $settings_page, 'enqueue_scripts' ) );
+			add_action( 'admin_post_' . ACTION_TEST_CONNECTION, array( $settings_page, 'handle_test_connection' ) );
+			add_action( 'admin_post_' . ACTION_DELETE_STORED_KEY, array( $settings_page, 'handle_delete_stored_key' ) );
+			add_filter( 'plugin_action_links_' . SPAMSHIELD_WP_BASENAME, array( $settings_page, 'add_action_links' ) );
 
 			// The Dashboard summary.
 			add_action( 'wp_dashboard_setup', array( $dashboard_widget, 'add_widget' ) );
@@ -403,11 +425,8 @@ class Plugin {
 		$stored_version = get_option( OPTION_VERSION );
 
 		if ( false === $stored_version ) {
-			foreach ( get_default_settings() as $option_name => $default_value ) {
-				// add_option() leaves an existing value untouched.
-				add_option( $option_name, $default_value );
-			}
-
+			// add_option() leaves an existing value untouched.
+			add_option( OPTION_DELETE_DATA_ON_UNINSTALL, DEFAULT_DELETE_DATA_ON_UNINSTALL );
 			add_option( OPTION_VERSION, SPAMSHIELD_WP_VERSION );
 		} elseif ( SPAMSHIELD_WP_VERSION !== $stored_version ) {
 			update_option( OPTION_VERSION, SPAMSHIELD_WP_VERSION );
@@ -466,7 +485,7 @@ class Plugin {
 					)
 				),
 				esc_html__( 'Settings you had already saved here were left alone.', 'spamshield-wp' ),
-				esc_url( Settings::get_page_url( SETTINGS_TAB_PROTECTION ) ),
+				esc_url( get_settings_page_url( SETTINGS_TAB_PROTECTION ) ),
 				esc_html__( 'Review them', 'spamshield-wp' )
 			);
 			Legacy_Import::clear_pending_notice();

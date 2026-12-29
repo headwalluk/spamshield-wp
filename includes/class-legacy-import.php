@@ -114,7 +114,7 @@ class Legacy_Import {
 		if ( is_string( $legacy_codes ) ) {
 			// Codes the new list doesn't know are dropped rather than refusing the whole list.
 			$known_codes                             = array_filter( parse_country_codes( $legacy_codes ), __NAMESPACE__ . '\is_known_country_code' );
-			$candidates[ OPTION_COUNTRY_RULE_CODES ] = Settings::sanitize_country_codes( implode( ',', $known_codes ) );
+			$candidates[ OPTION_COUNTRY_RULE_CODES ] = Plugin::instance()->get_settings()->sanitize_country_codes( implode( ',', $known_codes ) );
 		}
 
 		if ( 'non-latin' === $legacy_script ) {
@@ -153,7 +153,7 @@ class Legacy_Import {
 			if ( ! is_array( $schema_entry ) ) {
 				write_log( LOG_LEVEL_WARNING, sprintf( 'Module %s maps %s to an option it does not declare; skipped.', $module->get_id(), $legacy_key ) );
 			} elseif ( null !== $legacy_value ) {
-				$module_candidates[ $module->get_option_key( $option_name ) ] = Option_Schema::sanitize( $module->convert_legacy_value( $option_name, $legacy_value ), $schema_entry );
+				$module_candidates[ $module->get_option_key( $option_name ) ] = Plugin::instance()->get_settings()->sanitize( $module->convert_legacy_value( $option_name, $legacy_value ), $schema_entry );
 			} else {
 				// The legacy plugin never stored it.
 			}

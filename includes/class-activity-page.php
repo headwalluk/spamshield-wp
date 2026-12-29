@@ -139,7 +139,7 @@ class Activity_Page {
 			$activity_table = new Activity_Table();
 			$activity_table->prepare_items();
 			$retention_days = get_activity_retention_days();
-			$settings_url   = Settings::get_page_url( SETTINGS_TAB_ADVANCED );
+			$settings_url   = get_settings_page_url( SETTINGS_TAB_ADVANCED );
 
 			require SPAMSHIELD_WP_PATH . 'views/activity-page.php';
 		}

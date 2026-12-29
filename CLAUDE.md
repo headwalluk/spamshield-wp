@@ -68,7 +68,8 @@ and stays passive while that plugin is active.
 | `includes/class-activity-page.php`, `class-activity-table.php` | The SpamShield menu and Activity screen |
 | `includes/class-dashboard-widget.php` | The Dashboard summary |
 | `includes/class-module.php`, `class-module-registry.php` | The module contract |
-| `includes/class-settings.php` | Schema-driven settings page |
+| `includes/class-settings.php` | Typed, validated reads of every setting, and their sanitisers. Holds no translated text, since settings are read before `init` |
+| `includes/class-settings-page.php` | The schema-driven settings page, which adds the labels |
 | `includes/class-github-updater.php` | In-plugin updater, copied from Quick 2FA with only its `namespace` and `@package` lines changed. Fixes go into Quick 2FA first |
 | `modules/<id>/` | Core modules, one directory each |
 

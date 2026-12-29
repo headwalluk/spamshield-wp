@@ -20,15 +20,20 @@ defined( 'ABSPATH' ) || die();
 // ============================================================================
 
 /**
- * Get the default value of every core option.
+ * Get the settings page URL.
  *
- * @since 0.1.0
- * @return array<string,mixed> Default settings, keyed by option name.
+ * @since 3.1.0
+ * @param string $tab_slug A SETTINGS_TAB_* value, or empty for the default tab.
+ * @return string The URL.
  */
-function get_default_settings(): array {
-	return array(
-		OPTION_DELETE_DATA_ON_UNINSTALL => DEFAULT_DELETE_DATA_ON_UNINSTALL,
-	);
+function get_settings_page_url( string $tab_slug = '' ): string {
+	$query_args = array( 'page' => SETTINGS_PAGE_SLUG );
+
+	if ( '' !== $tab_slug ) {
+		$query_args['tab'] = $tab_slug;
+	}
+
+	return add_query_arg( $query_args, admin_url( 'admin.php' ) );
 }
 
 /**
@@ -38,7 +43,7 @@ function get_default_settings(): array {
  * @return string The prefix; empty to mark nothing.
  */
 function get_neutral_subject_prefix(): string {
-	$stored_prefix = (string) get_option( OPTION_NEUTRAL_SUBJECT_PREFIX, DEFAULT_NEUTRAL_SUBJECT_PREFIX );
+	$stored_prefix = Plugin::instance()->get_settings()->get_string( OPTION_NEUTRAL_SUBJECT_PREFIX );
 
 	/**
 	 * Filter the subject prefix on messages delivered with a neutral verdict.
@@ -123,8 +128,8 @@ function get_country_name( string $country_code ): string {
  * @return array{mode:string,countryCodes:array<int,string>}|null The rule, or null when off or no countries are listed.
  */
 function get_country_rule(): ?array {
-	$rule_mode     = (string) get_option( OPTION_COUNTRY_RULE_MODE, DEFAULT_COUNTRY_RULE_MODE );
-	$country_codes = array_values( array_filter( parse_country_codes( (string) get_option( OPTION_COUNTRY_RULE_CODES, DEFAULT_COUNTRY_RULE_CODES ) ), __NAMESPACE__ . '\is_known_country_code' ) );
+	$rule_mode     = Plugin::instance()->get_settings()->get_string( OPTION_COUNTRY_RULE_MODE );
+	$country_codes = array_values( array_filter( parse_country_codes( Plugin::instance()->get_settings()->get_string( OPTION_COUNTRY_RULE_CODES ) ), __NAMESPACE__ . '\is_known_country_code' ) );
 	$is_in_force   = in_array( $rule_mode, array( COUNTRY_RULE_BLOCK_LIST, COUNTRY_RULE_ALLOW_LIST ), true ) && ! empty( $country_codes );
 
 	return $is_in_force ? array(
@@ -154,7 +159,7 @@ function is_country_ruled_out( string $country_code ): bool {
  * @return array<string,float>|null The rule, e.g. {nonLatin: 0.2}, or null when off.
  */
 function get_script_rule(): ?array {
-	$script_rule = (string) get_option( OPTION_SCRIPT_RULE, DEFAULT_SCRIPT_RULE );
+	$script_rule = Plugin::instance()->get_settings()->get_string( OPTION_SCRIPT_RULE );
 
 	return isset( SCRIPT_RULE_API_NAMES[ $script_rule ] ) ? array( SCRIPT_RULE_API_NAMES[ $script_rule ] => SCRIPT_RULE_THRESHOLD ) : null;
 }
@@ -166,7 +171,7 @@ function get_script_rule(): ?array {
  * @return bool True when it does.
  */
 function is_blocking_data_centres(): bool {
-	return (bool) filter_var( get_option( OPTION_BLOCK_DATA_CENTRES, DEFAULT_BLOCK_DATA_CENTRES ), FILTER_VALIDATE_BOOLEAN );
+	return Plugin::instance()->get_settings()->get_bool( OPTION_BLOCK_DATA_CENTRES );
 }
 
 /**
@@ -287,9 +292,7 @@ function is_api_key_from_constant(): bool {
  * @return string The stored key, or an empty string.
  */
 function get_stored_api_key(): string {
-	$stored_value = get_option( OPTION_API_KEY, '' );
-
-	return is_string( $stored_value ) ? trim( $stored_value ) : '';
+	return trim( Plugin::instance()->get_settings()->get_string( OPTION_API_KEY ) );
 }
 
 /**
@@ -344,9 +347,7 @@ function is_api_base_url_from_constant(): bool {
  * @return int Days, within the retention bounds.
  */
 function get_activity_retention_days(): int {
-	$stored_days = get_option( OPTION_ACTIVITY_RETENTION_DAYS, DEFAULT_ACTIVITY_RETENTION_DAYS );
-
-	return is_numeric( $stored_days ) ? max( ACTIVITY_RETENTION_MIN_DAYS, min( ACTIVITY_RETENTION_MAX_DAYS, (int) $stored_days ) ) : DEFAULT_ACTIVITY_RETENTION_DAYS;
+	return Plugin::instance()->get_settings()->get_int( OPTION_ACTIVITY_RETENTION_DAYS );
 }
 
 /**
@@ -356,7 +357,7 @@ function get_activity_retention_days(): int {
  * @return bool True to show it.
  */
 function is_dashboard_widget_enabled(): bool {
-	$is_enabled = (bool) filter_var( get_option( OPTION_DASHBOARD_WIDGET, DEFAULT_DASHBOARD_WIDGET ), FILTER_VALIDATE_BOOLEAN );
+	$is_enabled = Plugin::instance()->get_settings()->get_bool( OPTION_DASHBOARD_WIDGET );
 
 	/**
 	 * Filter whether the SpamShield dashboard widget is shown. Runs after the setting.
@@ -397,7 +398,7 @@ function get_api_base_url(): string {
  * @return string HTTPS base URL, or an empty string when the result is not valid.
  */
 function resolve_api_base_url(): string {
-	$stored_url    = (string) get_option( OPTION_API_BASE_URL, '' );
+	$stored_url    = Plugin::instance()->get_settings()->get_string( OPTION_API_BASE_URL );
 	$candidate_url = '' !== $stored_url ? $stored_url : DEFAULT_API_BASE_URL;
 	$api_base_url  = '';
 
@@ -458,7 +459,7 @@ function is_valid_api_base_url( mixed $candidate_url ): bool {
  * @return string Header name, e.g. X-Forwarded-For; empty when no proxy is configured.
  */
 function get_trusted_proxy_header(): string {
-	return trim( (string) get_option( OPTION_TRUSTED_PROXY_HEADER, DEFAULT_TRUSTED_PROXY_HEADER ) );
+	return trim( Plugin::instance()->get_settings()->get_string( OPTION_TRUSTED_PROXY_HEADER ) );
 }
 
 /**
@@ -468,7 +469,7 @@ function get_trusted_proxy_header(): string {
  * @return array<int,string> The ranges, blank lines removed.
  */
 function get_trusted_proxy_ranges(): array {
-	$stored_ranges = (string) get_option( OPTION_TRUSTED_PROXY_RANGES, DEFAULT_TRUSTED_PROXY_RANGES );
+	$stored_ranges = Plugin::instance()->get_settings()->get_string( OPTION_TRUSTED_PROXY_RANGES );
 
 	return array_values( array_filter( array_map( 'trim', preg_split( '/[\s,]+/', $stored_ranges ) ) ) );
 }

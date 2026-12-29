@@ -260,7 +260,7 @@ abstract class Module {
 		$option_value  = null;
 
 		if ( isset( $option_schema[ $option_name ] ) ) {
-			$option_value = Option_Schema::read( $this->get_option_key( $option_name ), $option_schema[ $option_name ] );
+			$option_value = Plugin::instance()->get_settings()->read_option( $this->get_option_key( $option_name ), $option_schema[ $option_name ] );
 		} else {
 			$this->log( LOG_LEVEL_ERROR, sprintf( 'get_option( %s ): not in the option schema.', $option_name ) );
 		}

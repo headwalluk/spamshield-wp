@@ -110,7 +110,7 @@ if ( SpamShield_WP\Option_Schema::TYPE_BOOL === $spamshield_field['type'] ) {
 
 echo $spamshield_help; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Built from esc_html() above.
 
-if ( SpamShield_WP\Settings::API_KEY_STATE_STORED === $spamshield_field['key_state'] ) {
+if ( SpamShield_WP\Settings_Page::API_KEY_STATE_STORED === $spamshield_field['key_state'] ) {
 	printf(
 		'<div class="spamshield-key-note"><p><span class="dashicons dashicons-info" aria-hidden="true"></span> %s</p><p>%s</p><pre class="spamshield-key-snippet"><code>%s</code></pre></div>',
 		esc_html__( 'This key is stored in the WordPress database. That works, but wp-config.php is a more robust place for it: every copy and backup of the database carries the key with it, so a staging site copied from this one would use it too.', 'spamshield-wp' ),
@@ -118,7 +118,7 @@ if ( SpamShield_WP\Settings::API_KEY_STATE_STORED === $spamshield_field['key_sta
 		esc_html( sprintf( __( 'To move it, create a new key in your %s account and add it to wp-config.php like this. This page then offers to delete the stored key.', 'spamshield-wp' ), SpamShield_WP\PLUGIN_NAME ) ),
 		esc_html( sprintf( "define( '%s', 'ss_…' );", SpamShield_WP\CONFIG_API_KEY ) )
 	);
-} elseif ( SpamShield_WP\Settings::API_KEY_STATE_BOTH === $spamshield_field['key_state'] ) {
+} elseif ( SpamShield_WP\Settings_Page::API_KEY_STATE_BOTH === $spamshield_field['key_state'] ) {
 	printf(
 		'<div class="spamshield-key-note is-warning"><p><span class="dashicons dashicons-warning" aria-hidden="true"></span> %s</p><p><button type="submit" form="spamshield-delete-stored-key" class="button">%s</button></p></div>',
 		/* translators: %s is the name of a wp-config.php constant */

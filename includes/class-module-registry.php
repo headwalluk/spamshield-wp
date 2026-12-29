@@ -203,7 +203,7 @@ class Module_Registry {
 
 		if ( ! $module->is_host_available() ) {
 			$status = MODULE_STATUS_HOST_MISSING;
-		} elseif ( true !== Option_Schema::read( $module->get_option_key( 'enabled' ), self::get_enabled_schema( $module ) ) ) {
+		} elseif ( ! $this->is_switched_on( $module ) ) {
 			$status = MODULE_STATUS_DISABLED;
 		} elseif ( $is_passive ) {
 			$status = MODULE_STATUS_PASSIVE;
@@ -214,6 +214,25 @@ class Module_Registry {
 		}
 
 		return $status;
+	}
+
+	/**
+	 * Check whether a module's on/off switch is on.
+	 *
+	 * Read without get_enabled_schema(), whose translated label can't be fetched this early:
+	 * modules are evaluated on plugins_loaded, before init.
+	 *
+	 * @since 3.1.0
+	 * @param Module $module The module.
+	 * @return bool True when it is on.
+	 */
+	private function is_switched_on( Module $module ): bool {
+		$switch_rule = array(
+			'type'    => Option_Schema::TYPE_BOOL,
+			'default' => $module->is_enabled_by_default(),
+		);
+
+		return true === Plugin::instance()->get_settings()->read_option( $module->get_option_key( 'enabled' ), $switch_rule );
 	}
 
 	/**
