@@ -509,7 +509,7 @@ function get_visitor_ip_warning_explanation( Visitor_Ip $visitor_ip ): string {
 	switch ( $visitor_ip->get_warning() ) {
 		case IP_WARNING_PRIVATE_REMOTE_ADDR:
 			/* translators: 1: an IP address such as 10.0.0.1, 2: the plugin name, SpamShield */
-			$explanation = sprintf( __( 'Requests reach this site from a private address (%1$s), so %2$s is probably behind a proxy it cannot see through, and every visitor would share that address. Set the trusted proxy under Settings, %2$s, Advanced.', 'spamshield-wp' ), $remote_addr, PLUGIN_NAME );
+			$explanation = sprintf( __( 'Requests reach this site from a private address (%1$s), so %2$s is probably behind a proxy it cannot see through, and every visitor would share that address. Set the trusted proxy under %2$s, Settings, Advanced.', 'spamshield-wp' ), $remote_addr, PLUGIN_NAME );
 			break;
 
 		case IP_WARNING_CLOUDFLARE_NO_HEADER:
@@ -519,7 +519,7 @@ function get_visitor_ip_warning_explanation( Visitor_Ip $visitor_ip ): string {
 
 		case IP_WARNING_PROXY_HEADER_UNUSABLE:
 			/* translators: 1: an HTTP header name such as X-Forwarded-For, 2: the plugin name, SpamShield */
-			$explanation = sprintf( __( 'The trusted proxy\'s %1$s header held no usable visitor address. Check the trusted proxy settings under Settings, %2$s, Advanced.', 'spamshield-wp' ), get_trusted_proxy_header(), PLUGIN_NAME );
+			$explanation = sprintf( __( 'The trusted proxy\'s %1$s header held no usable visitor address. Check the trusted proxy settings under %2$s, Settings, Advanced.', 'spamshield-wp' ), get_trusted_proxy_header(), PLUGIN_NAME );
 			break;
 
 		case IP_WARNING_INVALID_REMOTE_ADDR:

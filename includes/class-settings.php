@@ -308,7 +308,7 @@ class Settings {
 					'section'    => 'uncertain',
 					'label'      => __( 'Subject prefix', 'spamshield-wp' ),
 					/* translators: %s is the plugin name, SpamShield */
-					'help'       => sprintf( __( 'When %s is unsure about a message, it is still delivered, with this at the start of the email subject so you can filter it. Leave empty to mark nothing. A module can be set to refuse these messages instead.', 'spamshield-wp' ), PLUGIN_NAME ),
+					'help'       => sprintf( __( 'When %s is not sure about a message, it is still delivered, with this at the start of the email subject. The message may well be genuine, so read it before replying or clicking any links. Leave empty to mark nothing. A module can be set to refuse these messages instead.', 'spamshield-wp' ), PLUGIN_NAME ),
 					'max_length' => NEUTRAL_PREFIX_MAX_CHARS,
 				),
 			),

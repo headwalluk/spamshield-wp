@@ -6,9 +6,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Changed
+
+- Messages SpamShield is not sure about now arrive with `[Please check]` at the start of the subject, not `[Possible spam]`. They may well be genuine, and the old wording invited people to skip them. A prefix saved on the General tab is kept. If you have a mail filter that looks for `[Possible spam]`, update it, or enter the old prefix on the General tab
+
 ### Fixed
 
 - WordPress comments, Asgaros Forum posts and Kadence Advanced Form messages were checked and kept in Activity with a backslash before every quote mark (`I\'m`), because those plugins hand their text over still slashed. They are now sent and stored as written. Entries already in Activity keep their backslashes until they are pruned
+- The two warnings about a proxy hiding visitors' addresses pointed to the wrong menu. The trusted proxy is under SpamShield → Settings → Advanced
 
 ## [3.0.0] - 2026-11-29
 
