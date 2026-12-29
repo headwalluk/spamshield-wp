@@ -229,7 +229,7 @@ class Settings_Page {
 				),
 				OPTION_API_BASE_URL     => array(
 					'section'     => 'connection',
-					'label'       => __( 'API server', 'spamshield-wp' ),
+					'label'       => _x( 'API server', 'setting; the address of the server that provides the API', 'spamshield-wp' ),
 					/* translators: %1$s is the plugin name, SpamShield */
 					'help'        => sprintf( __( 'Leave empty to use the %1$s service. A hosting provider running its own %1$s server gives you its address: an https address with no path. Changing it clears everything cached from the old server.', 'spamshield-wp' ), PLUGIN_NAME ),
 					'placeholder' => DEFAULT_API_BASE_URL,
@@ -245,9 +245,9 @@ class Settings_Page {
 				OPTION_COUNTRY_RULE_MODE      => array(
 					'display' => 'radio',
 					'section' => 'countries',
-					'label'   => __( 'Country rule', 'spamshield-wp' ),
+					'label'   => _x( 'Country rule', 'setting; accept or block messages by the sender\'s country', 'spamshield-wp' ),
 					'choices' => array(
-						COUNTRY_RULE_OFF        => __( 'No country rule', 'spamshield-wp' ),
+						COUNTRY_RULE_OFF        => _x( 'No country rule', 'setting choice; messages are accepted from every country', 'spamshield-wp' ),
 						COUNTRY_RULE_BLOCK_LIST => __( 'Block messages from these countries', 'spamshield-wp' ),
 						COUNTRY_RULE_ALLOW_LIST => __( 'Only accept messages from these countries', 'spamshield-wp' ),
 					),
@@ -277,7 +277,7 @@ class Settings_Page {
 				),
 				OPTION_NEUTRAL_SUBJECT_PREFIX => array(
 					'section' => 'uncertain',
-					'label'   => __( 'Subject prefix', 'spamshield-wp' ),
+					'label'   => _x( 'Subject prefix', 'setting; text added to the start of an email\'s subject line', 'spamshield-wp' ),
 					/* translators: %s is the plugin name, SpamShield */
 					'help'    => sprintf( __( 'When %s is not sure about a message, it is still delivered, with this at the start of the email subject. The message may well be genuine, so read it before replying or clicking any links. Leave empty to mark nothing. A module can be set to refuse these messages instead.', 'spamshield-wp' ), PLUGIN_NAME ),
 				),
@@ -364,16 +364,17 @@ class Settings_Page {
 		$rule_phrases = array();
 
 		if ( null !== $country_rule ) {
-			$country_count  = count( $country_rule['countryCodes'] );
-			$rule_phrases[] = sprintf(
-				COUNTRY_RULE_BLOCK_LIST === $country_rule['mode']
-					/* translators: 1: number of countries, 2: their codes, such as BR, RU */
-					? _n( 'blocking %1$d country (%2$s)', 'blocking %1$d countries (%2$s)', $country_count, 'spamshield-wp' )
-					/* translators: 1: number of countries, 2: their codes, such as GB, IE */
-					: _n( 'only accepting %1$d country (%2$s)', 'only accepting %1$d countries (%2$s)', $country_count, 'spamshield-wp' ),
-				$country_count,
-				implode( ', ', $country_rule['countryCodes'] )
-			);
+			$country_count = count( $country_rule['countryCodes'] );
+
+			if ( COUNTRY_RULE_BLOCK_LIST === $country_rule['mode'] ) {
+				/* translators: 1: number of countries, 2: their codes, such as BR, RU */
+				$phrase_format = _n( 'blocking %1$d country (%2$s)', 'blocking %1$d countries (%2$s)', $country_count, 'spamshield-wp' );
+			} else {
+				/* translators: 1: number of countries, 2: their codes, such as GB, IE */
+				$phrase_format = _n( 'only accepting %1$d country (%2$s)', 'only accepting %1$d countries (%2$s)', $country_count, 'spamshield-wp' );
+			}
+
+			$rule_phrases[] = sprintf( $phrase_format, $country_count, implode( ', ', $country_rule['countryCodes'] ) );
 		}
 
 		$script_phrases = array(
@@ -560,7 +561,7 @@ class Settings_Page {
 		}
 
 		if ( self::API_KEY_STATE_STORED === $key_state ) {
-			$schema_entry['help'] = __( 'A key is saved. Leave this empty to keep it, or enter a new one to replace it.', 'spamshield-wp' );
+			$schema_entry['help'] = __( 'A key is already saved. Leave this empty to keep it, or enter a new one to replace it.', 'spamshield-wp' );
 		}
 
 		return array(
@@ -613,12 +614,12 @@ class Settings_Page {
 		$module_labels = array_values( array_map( fn( $module ) => $module->get_label(), $this->get_detected_modules() ) );
 		$tab_intro     = '';
 
-		if ( SETTINGS_TAB_PROTECTION === $active_tab ) {
-			$tab_intro = empty( $module_labels )
-				/* translators: %s is the plugin name, SpamShield */
-				? sprintf( __( 'These rules apply to every module. No module is in use yet: none of the plugins %s works with is installed.', 'spamshield-wp' ), PLUGIN_NAME )
-				/* translators: 1: a list of module names, such as "Contact Form 7", 2: the plugin name, SpamShield */
-				: sprintf( __( 'These rules apply to every module, and so to everything %2$s checks on this site. In use here: %1$s. Settings for one module only are on the Modules tab.', 'spamshield-wp' ), implode( ', ', $module_labels ), PLUGIN_NAME );
+		if ( SETTINGS_TAB_PROTECTION === $active_tab && empty( $module_labels ) ) {
+			/* translators: %s is the plugin name, SpamShield */
+			$tab_intro = sprintf( __( 'These rules apply to every module. No module is in use yet: none of the plugins %s works with is installed.', 'spamshield-wp' ), PLUGIN_NAME );
+		} elseif ( SETTINGS_TAB_PROTECTION === $active_tab ) {
+			/* translators: 1: a list of module names, such as "Contact Form 7", 2: the plugin name, SpamShield */
+			$tab_intro = sprintf( __( 'These rules apply to every module, and so to everything %2$s checks on this site. In use here: %1$s. Settings for one module only are on the Modules tab.', 'spamshield-wp' ), implode( ', ', $module_labels ), PLUGIN_NAME );
 		} elseif ( SETTINGS_TAB_MODULES === $active_tab ) {
 			/* translators: %s is the plugin name, SpamShield */
 			$tab_intro = sprintf( __( 'Each module connects %s to one plugin. The settings here apply to that plugin only. The rules on the Protection tab apply to every module.', 'spamshield-wp' ), PLUGIN_NAME );
@@ -650,9 +651,8 @@ class Settings_Page {
 		}
 
 		$server_version = is_array( $capabilities['server'] ?? null )
-			/* translators: 1: server software name, 2: its version */
-			? sprintf( __( '%1$s %2$s', 'spamshield-wp' ), (string) ( $capabilities['server']['name'] ?? '' ), (string) ( $capabilities['server']['version'] ?? '' ) )
-			: __( 'Not reachable just now', 'spamshield-wp' );
+			? sprintf( '%s %s', (string) ( $capabilities['server']['name'] ?? '' ), (string) ( $capabilities['server']['version'] ?? '' ) )
+			: _x( 'Not reachable just now', 'status of a server', 'spamshield-wp' );
 
 		$kind_labels = array();
 
@@ -667,7 +667,7 @@ class Settings_Page {
 		$key_source = is_api_key_from_constant() ? sprintf( __( '%s in wp-config.php', 'spamshield-wp' ), CONFIG_API_KEY ) : __( 'the setting below', 'spamshield-wp' );
 
 		if ( null !== $api_key ) {
-			/* translators: 1: a shortened API key, such as ss_AB12…WXYZ, 2: where it came from, such as "the setting below" */
+			/* translators: 1: an API server URL or a shortened API key, 2: where it came from, such as "the setting below" */
 			$key_value = sprintf( __( '%1$s (from %2$s)', 'spamshield-wp' ), get_api_key_hint( $api_key ), $key_source );
 		} elseif ( is_api_key_from_constant() ) {
 			/* translators: %s is the name of a wp-config.php constant */
@@ -689,11 +689,18 @@ class Settings_Page {
 			// No quota figure recorded yet.
 		}
 
+		if ( '' !== get_api_base_url() ) {
+			/* translators: 1: an API server URL or a shortened API key, 2: where it came from, such as "the setting below" */
+			$server_value = sprintf( __( '%1$s (from %2$s)', 'spamshield-wp' ), get_api_base_url(), $server_source );
+		} else {
+			/* translators: %s is where the API server URL came from, such as "the setting below" */
+			$server_value = sprintf( __( 'Not valid (from %s), so nothing is being checked', 'spamshield-wp' ), $server_source );
+		}
+
 		return array(
 			array(
-				'label'      => __( 'API server', 'spamshield-wp' ),
-				/* translators: 1: a URL, 2: where it came from, such as "the default" */
-				'value'      => '' !== get_api_base_url() ? sprintf( __( '%1$s (from %2$s)', 'spamshield-wp' ), get_api_base_url(), $server_source ) : sprintf( __( 'Not valid (from %s), so nothing is being checked', 'spamshield-wp' ), $server_source ),
+				'label'      => _x( 'API server', 'setting; the address of the server that provides the API', 'spamshield-wp' ),
+				'value'      => $server_value,
 				'is_problem' => '' === get_api_base_url(),
 			),
 			array(
@@ -707,12 +714,12 @@ class Settings_Page {
 				'is_problem' => null === $api_key,
 			),
 			array(
-				'label'      => __( 'Last successful call', 'spamshield-wp' ),
+				'label'      => _x( 'Last successful call', 'status label; an API request, not a phone call', 'spamshield-wp' ),
 				'value'      => $this->format_time( $health_record['last_success_at'] ),
 				'is_problem' => false,
 			),
 			array(
-				'label'      => __( 'Last failure', 'spamshield-wp' ),
+				'label'      => _x( 'Last failure', 'status label; an API request that failed', 'spamshield-wp' ),
 				'value'      => null === $health_record['last_failure_at'] ? __( 'None', 'spamshield-wp' ) : sprintf( '%s: %s', $this->format_time( $health_record['last_failure_at'] ), $this->explain_last_failure( $health_record ) ),
 				'is_problem' => Plugin::instance()->get_api_health()->is_failing(),
 			),
@@ -722,7 +729,7 @@ class Settings_Page {
 				'is_problem' => 0 === $health_record['rate_limit_remaining'],
 			),
 			array(
-				'label'      => __( 'Checks the server offers', 'spamshield-wp' ),
+				'label'      => _x( 'Checks the server offers', 'status label; the kinds of spam check that the server can do', 'spamshield-wp' ),
 				'value'      => empty( $kind_labels ) ? __( 'Not known yet', 'spamshield-wp' ) : implode( ', ', $kind_labels ),
 				'is_problem' => false,
 			),
@@ -767,7 +774,7 @@ class Settings_Page {
 				'is_problem' => null === $visitor_ip->get_ip(),
 			),
 			array(
-				'label'      => __( 'Found from', 'spamshield-wp' ),
+				'label'      => _x( 'Found from', 'status label; where the visitor\'s IP address was read from', 'spamshield-wp' ),
 				'value'      => $source_labels[ $visitor_ip->get_source() ] ?? $visitor_ip->get_source(),
 				'is_problem' => false,
 			),
@@ -817,10 +824,10 @@ class Settings_Page {
 	 */
 	private function describe_module_status( string $module_status ): string {
 		$status_labels = array(
-			MODULE_STATUS_ACTIVE           => __( 'Checking submissions', 'spamshield-wp' ),
+			MODULE_STATUS_ACTIVE           => _x( 'Checking submissions', 'status; the plugin is scanning submitted forms for spam', 'spamshield-wp' ),
 			/* translators: %s is the older plugin's name, Spam Shield */
 			MODULE_STATUS_PASSIVE          => sprintf( __( 'Paused while the older %s plugin is active', 'spamshield-wp' ), LEGACY_PLUGIN_NAME ),
-			MODULE_STATUS_DISABLED         => __( 'Switched off', 'spamshield-wp' ),
+			MODULE_STATUS_DISABLED         => _x( 'Switched off', 'status of a feature; disabled', 'spamshield-wp' ),
 			MODULE_STATUS_KIND_UNAVAILABLE => __( 'Standing down: the API server does not offer this check', 'spamshield-wp' ),
 			MODULE_STATUS_FAILED           => __( 'Failed to start; see the notice above', 'spamshield-wp' ),
 		);

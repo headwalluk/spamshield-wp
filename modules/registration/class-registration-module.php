@@ -137,14 +137,14 @@ class Registration_Module extends Module {
 			'country_rule'       => array(
 				'type'    => Option_Schema::TYPE_BOOL,
 				'default' => false,
-				'label'   => __( 'Apply the country rule to new accounts', 'spamshield-wp' ),
+				'label'   => _x( 'Apply the country rule to new accounts', 'setting switch; the rule accepts or blocks people by country', 'spamshield-wp' ),
 				'help'    => __( 'Uses the country rule on the Protection tab. An address whose country is unknown is allowed.', 'spamshield-wp' ),
 			),
 			'block_data_centres' => array(
 				'type'    => Option_Schema::TYPE_BOOL,
 				'default' => false,
 				'label'   => __( 'Refuse new accounts from data centres (VPNs, proxies and hosting providers)', 'spamshield-wp' ),
-				'help'    => __( 'Separate from the Protection tab\'s data-centre rule, which covers messages. Real people using a VPN will be asked to switch it off.', 'spamshield-wp' ),
+				'help'    => __( 'This is separate from the data-centre rule on the Protection tab, which covers messages. Real people using a VPN will be asked to switch it off.', 'spamshield-wp' ),
 			),
 		);
 	}

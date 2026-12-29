@@ -49,6 +49,11 @@ and stays passive while that plugin is active.
 - **Icon and banner use the SpamShield brand**, not the purple Headwall plugin style.
   `assets/icon.svg` is the brand kit's icon unchanged, and `assets/banner.svg` is drawn by hand
   from its lanes. Don't run `make-banner.py` here
+- **`Plugin URI` is `https://spamshield.cloud/docs/wordpress/`**, not the plugin's
+  headwall-hosting.com page. It is the "Visit plugin site" link and the updater's homepage
+- **Translations hold hand corrections** in `languages/*.po` where DeepL misread a short string.
+  wp-translate keeps them while the English is unchanged. It fills Polish's third plural form with
+  English, so check `msgstr[2]` in `pl_PL` after adding a countable string
 
 ## Where things are
 

@@ -54,8 +54,10 @@ counted against it.
 
 You can change the prefix, or empty it to mark nothing. It's only added to the email your site
 receives, never to a confirmation sent to the visitor. If a form sends one email to you and the
-visitor together, that email isn't marked: send the visitor a separate one if you want the prefix. If you'd rather not receive these messages at
-all, a form plugin's module can refuse them, but you will lose some genuine enquiries.
+visitor together, that email isn't marked: send the visitor a separate one if you want the prefix.
+
+If you'd rather not receive these messages at all, a form plugin's module can refuse them, but you
+will lose some genuine enquiries.
 
 ## Advanced
 

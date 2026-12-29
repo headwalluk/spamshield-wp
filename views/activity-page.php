@@ -41,7 +41,7 @@ printf(
 	esc_html(
 		sprintf(
 			/* translators: 1: a number of days, 2: the plugin name, SpamShield */
-			_n( 'Everything %2$s checked, with what was sent. Entries are kept for %1$d day.', 'Everything %2$s checked, with what was sent. Entries are kept for %1$d days.', $retention_days, 'spamshield-wp' ),
+			_n( 'This list shows what %2$s has checked, and what was sent. Entries are kept for %1$d day.', 'This list shows what %2$s has checked, and what was sent. Entries are kept for %1$d days.', $retention_days, 'spamshield-wp' ),
 			$retention_days,
 			SpamShield_WP\PLUGIN_NAME
 		)
@@ -61,7 +61,7 @@ if ( isset( $_GET['view'] ) ) {
 }
 // phpcs:enable WordPress.Security.NonceVerification.Recommended
 
-$activity_table->search_box( __( 'Search activity', 'spamshield-wp' ), 'spamshield-activity' );
+$activity_table->search_box( _x( 'Search activity', 'verb; button that searches the activity log', 'spamshield-wp' ), 'spamshield-activity' );
 $activity_table->display();
 echo '</form>';
 echo '</div>';

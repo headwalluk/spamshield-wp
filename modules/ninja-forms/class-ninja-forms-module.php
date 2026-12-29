@@ -298,7 +298,7 @@ class Ninja_Forms_Module extends Module {
 		printf( '<br><span class="spamshield-ninja-forms-check">%s', esc_html( sprintf( __( '%2$s: %1$s', 'spamshield-wp' ), $verdict_labels[ $stored_verdict ] ?? $stored_verdict, PLUGIN_NAME ) ) );
 
 		if ( $activity_id > 0 ) {
-			printf( ' <a href="%s">%s</a>', esc_url( get_activity_entry_url( $activity_id ) ), esc_html__( 'See the check', 'spamshield-wp' ) );
+			printf( ' <a href="%s">%s</a>', esc_url( get_activity_entry_url( $activity_id ) ), esc_html_x( 'See the check', 'link; view the details of this spam check', 'spamshield-wp' ) );
 		}
 
 		echo '</span>';

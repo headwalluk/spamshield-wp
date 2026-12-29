@@ -67,7 +67,7 @@ class Activity_Table extends \WP_List_Table {
 	public function get_columns(): array {
 		return array(
 			'cb'      => '<input type="checkbox">',
-			'created' => _x( 'When', 'activity column', 'spamshield-wp' ),
+			'created' => _x( 'When', 'activity column; date and time of the check', 'spamshield-wp' ),
 			'status'  => _x( 'Result', 'activity column; blocked, allowed and so on', 'spamshield-wp' ),
 			'sender'  => _x( 'From', 'activity column; who sent it', 'spamshield-wp' ),
 			'message' => _x( 'Message', 'activity column', 'spamshield-wp' ),
@@ -171,8 +171,8 @@ class Activity_Table extends \WP_List_Table {
 
 			echo '<div class="alignleft actions">';
 			$this->render_filter( 'source', __( 'All sources', 'spamshield-wp' ), $source_names, (string) $this->filters['module_id'] );
-			$this->render_filter( 'kind', __( 'All kinds', 'spamshield-wp' ), $kind_names, (string) $this->filters['object_type'] );
-			$this->render_filter( 'period', __( 'Any time', 'spamshield-wp' ), $period_names, (string) $this->filters['period'] );
+			$this->render_filter( 'kind', _x( 'All kinds', 'filter choice; every kind of submission', 'spamshield-wp' ), $kind_names, (string) $this->filters['object_type'] );
+			$this->render_filter( 'period', _x( 'Any time', 'filter choice; from any date', 'spamshield-wp' ), $period_names, (string) $this->filters['period'] );
 			submit_button( _x( 'Filter', 'verb; button label', 'spamshield-wp' ), '', 'filter_action', false );
 			echo '</div>';
 		}
@@ -182,7 +182,7 @@ class Activity_Table extends \WP_List_Table {
 	 * Say there is nothing to show.
 	 */
 	public function no_items(): void {
-		esc_html_e( 'Nothing has been checked yet that matches.', 'spamshield-wp' );
+		esc_html_e( 'No checked submissions match.', 'spamshield-wp' );
 	}
 
 	/**

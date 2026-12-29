@@ -27,7 +27,7 @@ See [Messages SpamShield isn't sure about](configuration.md#messages-spamshield-
 1. Check that the entry is in Activity. If it isn't, the module for that form may be off, or the
    form's plugin may not be one SpamShield works with
 2. If the entry says **Not checked**, open it to see why. An API key problem and a used-up quota are
-   the likeliest reasons
+   the likeliest reasons. A form with only choices, such as tick boxes, has no text to check
 3. If it was checked and allowed, consider the country or alphabet rule on the Protection tab
 
 ## "SpamShield is paused"

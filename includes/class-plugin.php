@@ -321,11 +321,14 @@ class Plugin {
 
 		$is_legacy_active = is_plugin_active( LEGACY_PLUGIN_BASENAME );
 		$column_count     = $wp_list_table instanceof \WP_List_Table ? $wp_list_table->get_column_count() : 3;
-		$note_text        = $is_legacy_active
+
+		if ( $is_legacy_active ) {
 			/* translators: 1: the older plugin's name, Spam Shield, 2: the plugin name, SpamShield */
-			? sprintf( __( 'This is the older %1$s 2.x. %2$s is paused while it is active, so nothing is checked twice. Deactivate it to switch over: %2$s copies across the settings they share.', 'spamshield-wp' ), LEGACY_PLUGIN_NAME, PLUGIN_NAME )
+			$note_text = sprintf( __( 'This is the older %1$s 2.x. %2$s is paused while it is active, so nothing is checked twice. Deactivate it to switch over: %2$s copies across the settings they share.', 'spamshield-wp' ), LEGACY_PLUGIN_NAME, PLUGIN_NAME );
+		} else {
 			/* translators: 1: the older plugin's name, Spam Shield, 2: the plugin name, SpamShield */
-			: sprintf( __( 'This is the older %1$s 2.x, and %2$s has taken over from it. Keep it until you are sure you won\'t switch back, then delete it.', 'spamshield-wp' ), LEGACY_PLUGIN_NAME, PLUGIN_NAME );
+			$note_text = sprintf( __( 'This is the older %1$s 2.x, and %2$s has taken over from it. Keep it until you are sure you won\'t switch back, then delete it.', 'spamshield-wp' ), LEGACY_PLUGIN_NAME, PLUGIN_NAME );
+		}
 
 		printf(
 			'<tr class="plugin-update-tr %1$s"><td colspan="%2$d" class="plugin-update colspanchange"><div class="notice inline notice-%3$s notice-alt"><p><strong>%4$s</strong> %5$s</p></div></td></tr>',
@@ -499,7 +502,7 @@ class Plugin {
 				/* translators: %s is the plugin name, SpamShield */
 				esc_html( sprintf( __( '%s cannot reach the API, so submissions are not being checked.', 'spamshield-wp' ), PLUGIN_NAME ) ),
 				esc_html( $this->get_api_health()->get_failure_explanation() ),
-				esc_html__( 'Submissions are still delivered.', 'spamshield-wp' )
+				esc_html_x( 'Submissions are still delivered.', 'messages sent through website forms still arrive', 'spamshield-wp' )
 			);
 		} else {
 			// Nothing to report.

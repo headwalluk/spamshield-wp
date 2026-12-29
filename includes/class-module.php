@@ -151,7 +151,7 @@ abstract class Module {
 			'direct_email'         => array(
 				'type'    => Option_Schema::TYPE_BOOL,
 				'default' => false,
-				'label'   => __( 'Offer a direct email when a message is refused', 'spamshield-wp' ),
+				'label'   => _x( 'Offer a direct email when a message is refused', 'setting switch; show the visitor a button to email the site themselves', 'spamshield-wp' ),
 				/* translators: %s is the plugin name, SpamShield */
 				'help'    => sprintf( __( 'Shows the visitor a button under the form that opens their own email program, addressed to you, with their message filled in. A real person caught by mistake can still reach you. Only shown when %s refused the message. The address is sent to the visitor\'s browser, so a spammer that runs scripts can read it.', 'spamshield-wp' ), PLUGIN_NAME ),
 			),

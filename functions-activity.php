@@ -122,8 +122,8 @@ function get_activity_module_label( string $module_id ): string {
  */
 function get_activity_kind_label( string $object_type ): string {
 	$kind_labels = array(
-		API_KIND_CONTACT_MESSAGE => _x( 'Contact message', 'kind of submission', 'spamshield-wp' ),
-		API_KIND_COMMENT         => _x( 'Comment', 'kind of submission; a blog comment', 'spamshield-wp' ),
+		API_KIND_CONTACT_MESSAGE => _x( 'Contact message', 'kind of submission; a message sent through a contact form', 'spamshield-wp' ),
+		API_KIND_COMMENT         => _x( 'Comment', 'kind of submission; a reader\'s comment under a blog post', 'spamshield-wp' ),
 		API_KIND_FORUM_POST      => _x( 'Forum post', 'kind of submission', 'spamshield-wp' ),
 	);
 

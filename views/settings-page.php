@@ -104,7 +104,7 @@ if ( is_array( $test_outcome ) && $test_outcome['is_success'] ) {
 		/* translators: 1: calls used today, 2: the daily allowance, 3: calls left */
 		printf( '<li>%s</li>', esc_html( sprintf( __( 'Quota: %1$s of %2$s used today, %3$s left.', 'spamshield-wp' ), number_format_i18n( (int) ( $spamshield_quota['usedToday'] ?? 0 ) ), number_format_i18n( (int) ( $spamshield_quota['daily'] ?? 0 ) ), number_format_i18n( (int) ( $spamshield_quota['remaining'] ?? 0 ) ) ) ) );
 	} else {
-		printf( '<li>%s</li>', esc_html__( 'Quota: unmetered.', 'spamshield-wp' ) );
+		printf( '<li>%s</li>', esc_html__( 'Quota: no daily limit.', 'spamshield-wp' ) );
 	}
 
 	if ( is_array( $spamshield_caller_site ) ) {

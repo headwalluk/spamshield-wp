@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name: SpamShield
- * Plugin URI: https://headwall-hosting.com/plugins/spamshield-wp/
+ * Plugin URI: https://spamshield.cloud/docs/wordpress/
  * Description: Modular spam and fraud protection for forms, comments, registrations and checkout, powered by the SpamShield API.
  * Version: 3.0.0
  * Requires at least: 6.9

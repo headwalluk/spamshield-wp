@@ -1,0 +1,1744 @@
+msgid ""
+msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: el_GR\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: 2026-12-29T20:10:44+00:00\n"
+"POT-Creation-Date: 2026-12-29T19:53:24+00:00\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Project-Id-Version: SpamShield 3.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/spamshield-wp\n"
+"X-Domain: spamshield-wp\n"
+"X-Generator: WP-CLI 3.0.1\n"
+
+#. Plugin Name of the plugin
+#: spamshield-wp.php:3
+msgid "SpamShield"
+msgstr "SpamShield"
+
+#. Plugin URI of the plugin
+#: spamshield-wp.php:4
+msgid "https://spamshield.cloud/docs/wordpress/"
+msgstr "https://spamshield.cloud/docs/wordpress/"
+
+#. Description of the plugin
+#: spamshield-wp.php:5
+msgid "Modular spam and fraud protection for forms, comments, registrations and checkout, powered by the SpamShield API."
+msgstr "Αρθρωτή προστασία από ανεπιθύμητα μηνύματα και απάτες για φόρμες, σχόλια, εγγραφές και διαδικασία ολοκλήρωσης αγοράς, με τη χρήση του API SpamShield."
+
+#. Author of the plugin
+#: spamshield-wp.php:9
+msgid "Paul Faulkner"
+msgstr "Paul Faulkner"
+
+#. Author URI of the plugin
+#: spamshield-wp.php:10
+msgid "https://headwall-hosting.com/a-web-guys-blog/"
+msgstr "https://headwall-hosting.com/a-web-guys-blog/"
+
+#: functions-activity.php:63
+msgctxt "activity filter"
+msgid "All"
+msgstr "Όλα"
+
+#: functions-activity.php:64
+msgctxt "activity status; refused as spam"
+msgid "Blocked"
+msgstr "Αποκλεισμένο"
+
+#: functions-activity.php:65
+msgctxt "activity status; delivered but flagged as possible spam"
+msgid "Uncertain"
+msgstr "Αβέβαιο"
+
+#: functions-activity.php:66
+msgctxt "activity status; delivered"
+msgid "Allowed"
+msgstr "Επιτρέπεται"
+
+#: functions-activity.php:67
+msgctxt "activity status; refused for sending too often"
+msgid "Flood"
+msgstr "Πλημμύρα"
+
+#: functions-activity.php:88
+msgctxt "activity status; delivered without a spam check"
+msgid "Not checked"
+msgstr "Δεν έχει ελεγχθεί"
+
+#: functions-activity.php:109
+msgctxt "activity source; checked by the site's own code"
+msgid "Custom code"
+msgstr "Προσαρμοσμένος κώδικας"
+
+#: functions-activity.php:125
+msgctxt "kind of submission; a message sent through a contact form"
+msgid "Contact message"
+msgstr "Μήνυμα επικοινωνίας"
+
+#: functions-activity.php:126
+msgctxt "kind of submission; a reader's comment under a blog post"
+msgid "Comment"
+msgstr "Σχόλιο"
+
+#: functions-activity.php:127
+msgctxt "kind of submission"
+msgid "Forum post"
+msgstr "Δημοσίευση στο φόρουμ"
+
+#. translators: %s is a length of time, e.g. 5 mins
+#: functions-activity.php:145
+#, php-format
+msgid "%s ago"
+msgstr "%s πριν"
+
+#. translators: %s is the site's domain name
+#: functions-private.php:72
+#, php-format
+msgid "Website enquiry: %s"
+msgstr "Ερώτηση σχετικά με τον ιστότοπο: %s"
+
+#: functions-private.php:73
+msgid "Send your message by email instead"
+msgstr "Στείλτε το μήνυμά σας μέσω email"
+
+#. translators: 1: an IP address such as 10.0.0.1, 2: the plugin name, SpamShield
+#: functions-private.php:583
+#, php-format
+msgid "Requests reach this site from a private address (%1$s), so %2$s is probably behind a proxy it cannot see through, and every visitor would share that address. Set the trusted proxy under %2$s, Settings, Advanced."
+msgstr "Τα αιτήματα φτάνουν σε αυτόν τον ιστότοπο από μια ιδιωτική διεύθυνση (%1$s), οπότε το %2$s πιθανώς βρίσκεται πίσω από έναν διακομιστή μεσολάβησης (proxy) που δεν μπορεί να διαπεράσει, και κάθε επισκέπτης θα μοιράζεται αυτή τη διεύθυνση. Ορίστε τον αξιόπιστο διακομιστή μεσολάβησης στην ενότητα %2$s, Ρυθμίσεις, Για προχωρημένους."
+
+#. translators: %s is an IP address such as 162.158.1.1
+#: functions-private.php:588
+#, php-format
+msgid "A request came from a Cloudflare address (%s) without a usable CF-Connecting-IP header, so the visitor's address could not be found."
+msgstr "Λάβαμε ένα αίτημα από μια διεύθυνση Cloudflare (%s) χωρίς χρήσιμη κεφαλίδα CF-Connecting-IP, οπότε δεν ήταν δυνατή η εύρεση της διεύθυνσης του επισκέπτη."
+
+#. translators: 1: an HTTP header name such as X-Forwarded-For, 2: the plugin name, SpamShield
+#: functions-private.php:593
+#, php-format
+msgid "The trusted proxy's %1$s header held no usable visitor address. Check the trusted proxy settings under %2$s, Settings, Advanced."
+msgstr "Η κεφαλίδα %1$s του αξιόπιστου διακομιστή μεσολάβησης δεν περιείχε καμία χρήσιμη διεύθυνση επισκέπτη. Ελέγξτε τις ρυθμίσεις του αξιόπιστου διακομιστή μεσολάβησης στην ενότητα %2$s, Ρυθμίσεις, Για προχωρημένους."
+
+#: functions-private.php:597
+msgid "The web server did not pass PHP a valid client address (REMOTE_ADDR), so visitors cannot be identified."
+msgstr "Ο διακομιστής ιστού δεν διαβίβασε στο PHP μια έγκυρη διεύθυνση πελάτη (REMOTE_ADDR), επομένως δεν είναι δυνατή η ταυτοποίηση των επισκεπτών."
+
+#. translators: %s is the plugin name, SpamShield
+#: includes/class-activity-page.php:27
+#: includes/class-activity-page.php:39
+#, php-format
+msgid "%s activity"
+msgstr "Δραστηριότητα του %s"
+
+#: includes/class-activity-page.php:40
+msgctxt "admin menu item; recent spam checks"
+msgid "Activity"
+msgstr "Δραστηριότητα"
+
+#: includes/class-activity-page.php:87
+#: includes/class-settings-page.php:128
+#: includes/class-settings-page.php:155
+msgid "You are not allowed to do that."
+msgstr "Δεν επιτρέπεται να το κάνεις αυτό."
+
+#: includes/class-activity-page.php:106
+msgid "Entries per page"
+msgstr "Αποτελέσματα ανά σελίδα"
+
+#: includes/class-activity-table.php:70
+msgctxt "activity column; date and time of the check"
+msgid "When"
+msgstr "Πότε"
+
+#: includes/class-activity-table.php:71
+msgctxt "activity column; blocked, allowed and so on"
+msgid "Result"
+msgstr "Αποτέλεσμα"
+
+#: includes/class-activity-table.php:72
+msgctxt "activity column; who sent it"
+msgid "From"
+msgstr "Από"
+
+#: includes/class-activity-table.php:73
+msgctxt "activity column"
+msgid "Message"
+msgstr "Μήνυμα"
+
+#: includes/class-activity-table.php:74
+msgctxt "activity column; which form or plugin"
+msgid "Source"
+msgstr "Πηγή"
+
+#: includes/class-activity-table.php:143
+msgctxt "verb; bulk action"
+msgid "Delete"
+msgstr "Διαγραφή"
+
+#: includes/class-activity-table.php:167
+msgctxt "activity period"
+msgid "Today"
+msgstr "Σήμερα"
+
+#: includes/class-activity-table.php:168
+msgctxt "activity period"
+msgid "Last 7 days"
+msgstr "Τελευταίες 7 ημέρες"
+
+#: includes/class-activity-table.php:169
+msgctxt "activity period"
+msgid "Last 30 days"
+msgstr "Τελευταίες 30 ημέρες"
+
+#: includes/class-activity-table.php:173
+msgid "All sources"
+msgstr "Όλες οι πηγές"
+
+#: includes/class-activity-table.php:174
+msgctxt "filter choice; every kind of submission"
+msgid "All kinds"
+msgstr "Όλα τα είδη"
+
+#: includes/class-activity-table.php:175
+msgctxt "filter choice; from any date"
+msgid "Any time"
+msgstr "Οποιαδήποτε ημερομηνία"
+
+#: includes/class-activity-table.php:176
+msgctxt "verb; button label"
+msgid "Filter"
+msgstr "Φίλτρο"
+
+#: includes/class-activity-table.php:185
+msgid "No checked submissions match."
+msgstr "Δεν υπάρχουν υποβολές που να ταιριάζουν."
+
+#: includes/class-activity-table.php:269
+#: views/activity-entry.php:76
+#: views/dashboard-widget.php:124
+msgid "(no message)"
+msgstr "(χωρίς μήνυμα)"
+
+#: includes/class-activity-table.php:272
+msgctxt "verb; row action"
+msgid "View"
+msgstr "Προβολή"
+
+#: includes/class-activity-table.php:273
+msgctxt "verb; row action"
+msgid "Delete"
+msgstr "Διαγραφή"
+
+#: includes/class-api-health.php:122
+msgid "The API key is not in the right format. Check it was copied in full."
+msgstr "Το κλειδί API δεν έχει τη σωστή μορφή. Βεβαιωθείτε ότι το αντιγράψατε ολόκληρο."
+
+#. translators: %1$s is the plugin name, SpamShield
+#: includes/class-api-health.php:124
+#, php-format
+msgid "The API key is an old-style key, which this version of %1$s cannot use. Create a new key in your %1$s account."
+msgstr "Το κλειδί API είναι κλειδί παλαιού τύπου, το οποίο δεν μπορεί να χρησιμοποιήσει αυτή η έκδοση του %1$s. Δημιουργήστε ένα νέο κλειδί στον λογαριασμό σας στο %1$s."
+
+#: includes/class-api-health.php:125
+msgid "The API key was not recognised. Check it was copied in full."
+msgstr "Το κλειδί API δεν αναγνωρίστηκε. Βεβαιωθείτε ότι το αντιγράψατε ολόκληρο."
+
+#. translators: %s is the plugin name, SpamShield
+#: includes/class-api-health.php:127
+#, php-format
+msgid "The API key has been revoked. Create a new key in your %s account."
+msgstr "Το κλειδί API έχει ανακληθεί. Δημιουργήστε ένα νέο κλειδί στον λογαριασμό σας στο %s."
+
+#. translators: %s is the plugin name, SpamShield
+#: includes/class-api-health.php:129
+#, php-format
+msgid "The %s account for this API key is not active."
+msgstr "Ο λογαριασμός %s για αυτό το κλειδί API δεν είναι ενεργός."
+
+#. translators: %s is the plugin name, SpamShield
+#: includes/class-api-health.php:134
+#, php-format
+msgid "No API key is configured. Enter it in %s, Settings, or add SPAMSHIELD_API_KEY to wp-config.php."
+msgstr "Δεν έχει ρυθμιστεί κλειδί API. Εισάγετέ το στο %s, στις Ρυθμίσεις, ή προσθέστε το SPAMSHIELD_API_KEY στο αρχείο wp-config.php."
+
+#. translators: 1: the plugin name, SpamShield, 2: the name of a wp-config.php constant
+#: includes/class-api-health.php:136
+#, php-format
+msgid "The %1$s API server URL is not valid, so nothing is being sent to it. It must be an https address with no path, such as https://api.spamshield.cloud. Check %2$s in wp-config.php and the API server setting."
+msgstr "Η διεύθυνση URL του διακομιστή API %1$s δεν είναι έγκυρη, επομένως δεν αποστέλλεται τίποτα σε αυτήν. Πρέπει να είναι μια διεύθυνση https χωρίς διαδρομή, όπως https://api.spamshield.cloud. Ελέγξτε το %2$s στο αρχείο wp-config.php και τη ρύθμιση του διακομιστή API."
+
+#. translators: %s is the plugin name, SpamShield
+#: includes/class-api-health.php:138
+#, php-format
+msgid "The %s API server could not be reached."
+msgstr "Δεν ήταν δυνατή η πρόσβαση στον διακομιστή API %s."
+
+#. translators: %s is the plugin name, SpamShield
+#: includes/class-api-health.php:140
+#, php-format
+msgid "The %s API server sent a response that was not from the API. Check the API server URL."
+msgstr "Ο διακομιστής API %s έστειλε μια απάντηση που δεν προήλθε από το API. Ελέγξτε τη διεύθυνση URL του διακομιστή API."
+
+#. translators: %s is the plugin name, SpamShield
+#: includes/class-api-health.php:142
+#, php-format
+msgid "The check was not sent, usually because today's %s quota is used up. Checks resume when it resets."
+msgstr "Ο έλεγχος δεν αποστάλη, συνήθως επειδή έχει εξαντληθεί το σημερινό όριο %s. Οι έλεγχοι θα ξαναρχίσουν όταν το όριο επαναρυθμιστεί."
+
+#: includes/class-api-health.php:143
+msgid "The API key was not sent."
+msgstr "Το κλειδί API δεν αποστάλη."
+
+#: includes/class-api-health.php:144
+msgid "The API key is wrong, or has been revoked."
+msgstr "Το κλειδί API είναι λανθασμένο ή έχει ανακληθεί."
+
+#: includes/class-api-health.php:145
+msgid "The API key is not allowed to classify messages. It needs the classify scope."
+msgstr "Το κλειδί API δεν έχει δικαίωμα να ταξινομεί μηνύματα. Χρειάζεται το πεδίο εφαρμογής «classify»."
+
+#: includes/class-api-health.php:146
+msgid "The API key cannot be used from this server's network."
+msgstr "Το κλειδί API δεν μπορεί να χρησιμοποιηθεί από το δίκτυο αυτού του διακομιστή."
+
+#. translators: %s is the plugin name, SpamShield
+#: includes/class-api-health.php:148
+#, php-format
+msgid "The %s account is on hold."
+msgstr "Ο λογαριασμός %s έχει τεθεί σε αναστολή."
+
+#. translators: %s is the plugin name, SpamShield
+#: includes/class-api-health.php:150
+#, php-format
+msgid "The %s account is blocked."
+msgstr "Ο λογαριασμός %s έχει αποκλειστεί."
+
+#. translators: %s is the plugin name, SpamShield
+#: includes/class-api-health.php:152
+#, php-format
+msgid "Today's %s quota is used up. Checks resume when it resets."
+msgstr "Η σημερινή ποσόστωση του %s έχει εξαντληθεί. Οι έλεγχοι θα ξαναρχίσουν όταν επαναρυθμιστεί."
+
+#. translators: %s is the plugin name, SpamShield
+#: includes/class-api-health.php:154
+#, php-format
+msgid "The %s server has switched off checks of this type."
+msgstr "Ο διακομιστής %s έχει απενεργοποιήσει τους ελέγχους αυτού του τύπου."
+
+#. translators: %s is the plugin name, SpamShield
+#: includes/class-api-health.php:156
+#: includes/class-api-health.php:158
+#, php-format
+msgid "%s sent the API a request it could not accept. This is a plugin bug; the PHP error log has the details."
+msgstr "Το %s έστειλε στο API ένα αίτημα που δεν μπόρεσε να δεχτεί. Πρόκειται για σφάλμα του πρόσθετου· το αρχείο καταγραφής σφαλμάτων PHP περιέχει τις λεπτομέρειες."
+
+#: includes/class-api-health.php:159
+msgid "A submission was too large for the API to check."
+msgstr "Μια υποβολή ήταν πολύ μεγάλη για να την ελέγξει το API."
+
+#. translators: %s is the plugin name, SpamShield
+#: includes/class-api-health.php:161
+#, php-format
+msgid "The %s API server had an internal error."
+msgstr "Ο διακομιστής API %s παρουσίασε εσωτερικό σφάλμα."
+
+#. translators: %s is the plugin name, SpamShield
+#: includes/class-api-health.php:163
+#, php-format
+msgid "The %s API server is temporarily unavailable."
+msgstr "Ο διακομιστής API %s δεν είναι προσωρινά διαθέσιμος."
+
+#. translators: %s is the plugin name, SpamShield
+#: includes/class-api-health.php:167
+#, php-format
+msgid "The %s API returned an error. The PHP error log has the details."
+msgstr "Το API %s επέστρεψε σφάλμα. Το αρχείο καταγραφής σφαλμάτων PHP περιέχει τις λεπτομέρειες."
+
+#: includes/class-dashboard-widget.php:130
+msgctxt "chart axis label"
+msgid "Today"
+msgstr "Σήμερα"
+
+#. translators: %s is a host plugin's name, such as Contact Form 7
+#: includes/class-module.php:114
+#, php-format
+msgid "Check %s submissions"
+msgstr "Έλεγχος των υποβολών %s"
+
+#. translators: %s is the plugin name, SpamShield
+#: includes/class-module.php:137
+#, php-format
+msgid "Also refuse messages %s is unsure about"
+msgstr "Επίσης, απορρίψτε τα μηνύματα για τα οποία το %s δεν είναι σίγουρο"
+
+#: includes/class-module.php:138
+msgid "Off: they are delivered with the subject prefix from the Protection tab. On: they are refused like spam, so some real messages will be lost."
+msgstr "Απενεργοποιημένη: τα μηνύματα παραδίδονται με το πρόθεμα θέματος από την καρτέλα «Προστασία». Ενεργοποιημένη: τα μηνύματα απορρίπτονται ως ανεπιθύμητα, οπότε ορισμένα πραγματικά μηνύματα θα χαθούν."
+
+#: includes/class-module.php:154
+msgctxt "setting switch; show the visitor a button to email the site themselves"
+msgid "Offer a direct email when a message is refused"
+msgstr "Προσφορά άμεσου email όταν ένα μήνυμα απορριφθεί"
+
+#. translators: %s is the plugin name, SpamShield
+#: includes/class-module.php:156
+#, php-format
+msgid "Shows the visitor a button under the form that opens their own email program, addressed to you, with their message filled in. A real person caught by mistake can still reach you. Only shown when %s refused the message. The address is sent to the visitor's browser, so a spammer that runs scripts can read it."
+msgstr "Εμφανίζει στον επισκέπτη ένα κουμπί κάτω από τη φόρμα, το οποίο ανοίγει το δικό του πρόγραμμα ηλεκτρονικού ταχυδρομείου, με παραλήπτη εσάς και το μήνυμά του ήδη συμπληρωμένο. Ένας πραγματικός χρήστης που έχει καταγραφεί κατά λάθος μπορεί ακόμα να επικοινωνήσει μαζί σας. Εμφανίζεται μόνο όταν το %s απέρριψε το μήνυμα. Η διεύθυνση αποστέλλεται στον περιηγητή του επισκέπτη, οπότε ένας σπαμμέρ που εκτελεί σενάρια μπορεί να τη διαβάσει."
+
+#: includes/class-module.php:161
+msgid "Direct email address"
+msgstr "Άμεση διεύθυνση ηλεκτρονικού ταχυδρομείου"
+
+#: includes/class-module.php:169
+msgid "Direct email subject"
+msgstr "Θέμα άμεσου μηνύματος ηλεκτρονικού ταχυδρομείου"
+
+#: includes/class-module.php:170
+msgid "Suggested subject; the visitor can change it. Leave empty for \"Website enquiry\" and the site's address."
+msgstr "Προτεινόμενο θέμα· ο επισκέπτης μπορεί να το αλλάξει. Αφήστε το κενό για «Ερώτηση σχετικά με τον ιστότοπο» και τη διεύθυνση του ιστότοπου."
+
+#: includes/class-module.php:190
+#: modules/generateblocks-forms/class-generateblocks-forms-module.php:222
+msgid "Sorry, our spam filter stopped your message, so it was not sent."
+msgstr "Λυπούμαστε, αλλά το φίλτρο ανεπιθύμητων μηνυμάτων μας μπλόκαρε το μήνυμά σας, οπότε δεν αποστάληκε."
+
+#. translators: 1: the older plugin's name, Spam Shield, 2: the plugin name, SpamShield
+#: includes/class-plugin.php:327
+#, php-format
+msgid "This is the older %1$s 2.x. %2$s is paused while it is active, so nothing is checked twice. Deactivate it to switch over: %2$s copies across the settings they share."
+msgstr "Αυτό είναι το παλαιότερο %1$s 2.x. Το %2$s τίθεται σε παύση όσο είναι ενεργό, οπότε δεν γίνεται διπλός έλεγχος. Απενεργοποιήστε το για να πραγματοποιήσετε τη μετάβαση: το %2$s αντιγράφει τις ρυθμίσεις που μοιράζονται."
+
+#. translators: 1: the older plugin's name, Spam Shield, 2: the plugin name, SpamShield
+#: includes/class-plugin.php:330
+#, php-format
+msgid "This is the older %1$s 2.x, and %2$s has taken over from it. Keep it until you are sure you won't switch back, then delete it."
+msgstr "Αυτό είναι το παλαιότερο %1$s 2.x, και το %2$s το έχει αντικαταστήσει. Κρατήστε το μέχρι να είστε σίγουροι ότι δεν θα επιστρέψετε στο παλιό, και μετά διαγράψτε το."
+
+#. translators: %s is the plugin name, SpamShield
+#: includes/class-plugin.php:339
+#, php-format
+msgid "Replaced by %s."
+msgstr "Αντικαταστάθηκε από το %s."
+
+#. translators: %s is the older plugin's name, Spam Shield
+#: includes/class-plugin.php:357
+#, php-format
+msgid "Replaces %s 2.x"
+msgstr "Αντικαθιστά το %s 2.x"
+
+#. translators: 1: a number of days, 2: the plugin name, SpamShield
+#: includes/class-plugin.php:448
+#, php-format
+msgid "To protect this site from spam and abuse, what you submit through its forms (your name, email address, message and IP address, and details of your browser) is checked by the %2$s service. A copy is kept on this site for %1$d day, so that a message blocked by mistake can be found and answered, and is then deleted."
+msgid_plural "To protect this site from spam and abuse, what you submit through its forms (your name, email address, message and IP address, and details of your browser) is checked by the %2$s service. A copy is kept on this site for %1$d days, so that a message blocked by mistake can be found and answered, and is then deleted."
+msgstr[0] "Για την προστασία αυτού του ιστότοπου από ανεπιθύμητα μηνύματα και κατάχρηση, τα στοιχεία που υποβάλλετε μέσω των φορμών του (το όνομά σας, τη διεύθυνση email, το μήνυμα και τη διεύθυνση IP, καθώς και λεπτομέρειες σχετικά με το πρόγραμμα περιήγησής σας) ελέγχονται από την υπηρεσία %2$s. Ένα αντίγραφο διατηρείται σε αυτόν τον ιστότοπο για %1$d ημέρα, ώστε ένα μήνυμα που έχει αποκλειστεί κατά λάθος να μπορεί να εντοπιστεί και να απαντηθεί, και στη συνέχεια διαγράφεται."
+msgstr[1] "Για την προστασία αυτού του ιστότοπου από ανεπιθύμητα μηνύματα και κατάχρηση, τα στοιχεία που υποβάλλετε μέσω των φορμών του (το όνομά σας, τη διεύθυνση email, το μήνυμα και τη διεύθυνση IP, καθώς και λεπτομέρειες σχετικά με το πρόγραμμα περιήγησής σας) ελέγχονται από την υπηρεσία %2$s. Ένα αντίγραφο διατηρείται σε αυτόν τον ιστότοπο για %1$d ημέρες, ώστε ένα μήνυμα που έχει αποκλειστεί κατά λάθος να μπορεί να εντοπιστεί και να απαντηθεί, και στη συνέχεια διαγράφεται."
+
+#. translators: %s is the plugin name, SpamShield
+#: includes/class-plugin.php:495
+#, php-format
+msgid "%s is paused."
+msgstr "Το %s έχει τεθεί σε παύση."
+
+#. translators: 1: the plugin name, SpamShield, 2: the older plugin's name, Spam Shield
+#: includes/class-plugin.php:497
+#, php-format
+msgid "The older %2$s plugin is still active, so %1$s is not checking anything. This stops every submission being checked twice."
+msgstr "Το παλαιότερο πρόσθετο %2$s εξακολουθεί να είναι ενεργό, οπότε το %1$s δεν ελέγχει τίποτα. Αυτό αποτρέπει τον διπλό έλεγχο κάθε υποβολής."
+
+#. translators: %s is the plugin name, SpamShield
+#: includes/class-plugin.php:503
+#, php-format
+msgid "%s cannot reach the API, so submissions are not being checked."
+msgstr "Το %s δεν μπορεί να συνδεθεί με το API, επομένως οι υποβολές δεν ελέγχονται."
+
+#: includes/class-plugin.php:505
+msgctxt "messages sent through website forms still arrive"
+msgid "Submissions are still delivered."
+msgstr "Οι υποβολές εξακολουθούν να παραδίδονται."
+
+#. translators: 1: a module id such as contact-form-7, 2: the plugin name, SpamShield
+#: includes/class-plugin.php:515
+#, php-format
+msgid "The %2$s %1$s module failed to start, so it is not checking anything."
+msgstr "Η ενότητα %2$s %1$s δεν μπόρεσε να ξεκινήσει, επομένως δεν πραγματοποιεί κανέναν έλεγχο."
+
+#. translators: 1: a number of settings, 2: the plugin name, SpamShield, 3: the older plugin's name, Spam Shield
+#: includes/class-plugin.php:528
+#, php-format
+msgid "%2$s copied %1$d setting from the older %3$s plugin."
+msgid_plural "%2$s copied %1$d settings from the older %3$s plugin."
+msgstr[0] "Το %2$s αντέγραψε %1$d ρύθμιση από το παλαιότερο πρόσθετο %3$s."
+msgstr[1] "Το %2$s αντέγραψε %1$d ρυθμίσεις από το παλαιότερο πρόσθετο %3$s."
+
+#: includes/class-plugin.php:534
+msgid "Settings you had already saved here were left alone."
+msgstr "Οι ρυθμίσεις που είχατε ήδη αποθηκεύσει εδώ παρέμειναν ως είχαν."
+
+#: includes/class-plugin.php:536
+msgid "Review them"
+msgstr "Ελέγξτε τα"
+
+#. translators: %s is the plugin name, SpamShield
+#: includes/class-plugin.php:547
+#, php-format
+msgid "%s cannot see visitors' real IP addresses."
+msgstr "Το %s δεν μπορεί να δει τις πραγματικές διευθύνσεις IP των επισκεπτών."
+
+#. translators: %s is the plugin name, SpamShield
+#: includes/class-settings-page.php:68
+#, php-format
+msgid "%s Settings"
+msgstr "Ρυθμίσεις %s"
+
+#: includes/class-settings-page.php:69
+msgctxt "admin menu item"
+msgid "Settings"
+msgstr "Ρυθμίσεις"
+
+#: includes/class-settings-page.php:86
+msgid "Settings"
+msgstr "Ρυθμίσεις"
+
+#: includes/class-settings-page.php:162
+msgid "The stored API key was deleted."
+msgstr "Το αποθηκευμένο κλειδί API διαγράφηκε."
+
+#: includes/class-settings-page.php:164
+msgid "There was no stored API key to delete."
+msgstr "Δεν υπήρχε αποθηκευμένο κλειδί API προς διαγραφή."
+
+#: includes/class-settings-page.php:183
+msgctxt "settings tab"
+msgid "General"
+msgstr "Γενικά"
+
+#: includes/class-settings-page.php:184
+msgctxt "settings tab; site-wide spam rules"
+msgid "Protection"
+msgstr "Προστασία"
+
+#: includes/class-settings-page.php:185
+msgctxt "settings tab; integrations with other plugins"
+msgid "Modules"
+msgstr "Ενότητες"
+
+#: includes/class-settings-page.php:186
+msgctxt "settings tab"
+msgid "Advanced"
+msgstr "Για προχωρημένους"
+
+#: includes/class-settings-page.php:225
+#: includes/class-settings-page.php:712
+msgid "API key"
+msgstr "Κλειδί API"
+
+#. translators: %s is the plugin name, SpamShield
+#: includes/class-settings-page.php:227
+#, php-format
+msgid "The key from your %s account. It starts with ss_."
+msgstr "Το κλειδί από τον λογαριασμό σας %s. Ξεκινά με ss_."
+
+#: includes/class-settings-page.php:232
+#: includes/class-settings-page.php:702
+msgctxt "setting; the address of the server that provides the API"
+msgid "API server"
+msgstr "Διακομιστής API"
+
+#. translators: %1$s is the plugin name, SpamShield
+#: includes/class-settings-page.php:234
+#, php-format
+msgid "Leave empty to use the %1$s service. A hosting provider running its own %1$s server gives you its address: an https address with no path. Changing it clears everything cached from the old server."
+msgstr "Αφήστε το κενό για να χρησιμοποιήσετε την υπηρεσία %1$s. Ένας πάροχος φιλοξενίας που διαχειρίζεται τον δικό του διακομιστή %1$s σας παρέχει τη διεύθυνσή του: μια διεύθυνση https χωρίς διαδρομή. Η αλλαγή της διαγράφει όλα τα στοιχεία που έχουν αποθηκευτεί στην προσωρινή μνήμη από τον παλιό διακομιστή."
+
+#. translators: %s is the plugin name, SpamShield
+#: includes/class-settings-page.php:240
+#, php-format
+msgid "Show the %s summary on the Dashboard"
+msgstr "Εμφάνιση της σύνοψης του %s στον Πίνακα Ελέγχου"
+
+#: includes/class-settings-page.php:241
+msgid "A summary of recent activity, for everyone who can see these settings."
+msgstr "Μια σύνοψη των πρόσφατων δραστηριοτήτων, για όλους όσους έχουν πρόσβαση σε αυτές τις ρυθμίσεις."
+
+#: includes/class-settings-page.php:248
+msgctxt "setting; accept or block messages by the sender's country"
+msgid "Country rule"
+msgstr "Κανόνας χώρας"
+
+#: includes/class-settings-page.php:250
+msgctxt "setting choice; messages are accepted from every country"
+msgid "No country rule"
+msgstr "Δεν ισχύει κανόνας για συγκεκριμένη χώρα"
+
+#: includes/class-settings-page.php:251
+msgid "Block messages from these countries"
+msgstr "Αποκλεισμός μηνυμάτων από αυτές τις χώρες"
+
+#: includes/class-settings-page.php:252
+msgid "Only accept messages from these countries"
+msgstr "Να δέχεσαι μόνο μηνύματα από αυτές τις χώρες"
+
+#: includes/class-settings-page.php:257
+#: includes/class-settings-page.php:499
+msgid "Countries"
+msgstr "Χώρες"
+
+#: includes/class-settings-page.php:258
+msgid "Two-letter country codes, separated by commas, such as GB, IE, FR. With no countries listed, the rule is off."
+msgstr "Κωδικοί χωρών δύο γραμμάτων, διαχωρισμένοι με κόμματα, όπως GB, IE, FR. Εάν δεν αναφέρονται χώρες, ο κανόνας δεν ισχύει."
+
+#: includes/class-settings-page.php:265
+msgid "Alphabet rule"
+msgstr "Κανόνας του αλφαβήτου"
+
+#: includes/class-settings-page.php:266
+msgid "For a site that only expects messages in languages written in the Latin alphabet, such as English, French or Spanish. A message counts once a fifth of its letters are in another alphabet, so a foreign name or word on its own is fine."
+msgstr "Για έναν ιστότοπο που δέχεται μόνο μηνύματα σε γλώσσες που γράφονται με το λατινικό αλφάβητο, όπως τα αγγλικά, τα γαλλικά ή τα ισπανικά. Ένα μήνυμα υπολογίζεται ως ξένο όταν το ένα πέμπτο των γραμμάτων του ανήκει σε άλλο αλφάβητο, οπότε ένα ξένο όνομα ή μια ξένη λέξη από μόνη της δεν αποτελεί πρόβλημα."
+
+#: includes/class-settings-page.php:268
+msgid "Accept any alphabet"
+msgstr "Αποδοχή οποιουδήποτε αλφαβήτου"
+
+#: includes/class-settings-page.php:269
+msgid "Refuse messages written mostly in other alphabets"
+msgstr "Απόρριψη μηνυμάτων που είναι γραμμένα κυρίως με άλλα αλφάβητα"
+
+#: includes/class-settings-page.php:270
+msgid "Refuse messages written mostly in Cyrillic"
+msgstr "Απόρριψη μηνυμάτων που είναι γραμμένα κυρίως με κυριλλικό αλφάβητο"
+
+#: includes/class-settings-page.php:275
+msgid "Block messages sent from data centres"
+msgstr "Αποκλεισμός μηνυμάτων που αποστέλλονται από κέντρα δεδομένων"
+
+#: includes/class-settings-page.php:276
+msgid "Most real messages come from home and mobile connections, and a lot of spam comes from servers. But corporate VPNs, Apple's iCloud Private Relay and some mobile networks look like data centres too, so this will block some real messages. Turn it on only if you get a lot of spam from VPNs and proxies."
+msgstr "Τα περισσότερα γνήσια μηνύματα προέρχονται από οικιακές και κινητές συνδέσεις, ενώ μεγάλο μέρος του spam προέρχεται από διακομιστές. Ωστόσο, τα εταιρικά VPN, το iCloud Private Relay της Apple και ορισμένα δίκτυα κινητής τηλεφωνίας εμφανίζονται επίσης ως κέντρα δεδομένων, οπότε αυτή η ρύθμιση θα μπλοκάρει και κάποια γνήσια μηνύματα. Ενεργοποιήστε την μόνο αν λαμβάνετε μεγάλο αριθμό spam από VPN και διακομιστές μεσολάβησης."
+
+#: includes/class-settings-page.php:280
+msgctxt "setting; text added to the start of an email's subject line"
+msgid "Subject prefix"
+msgstr "Πρόθεμα θέματος"
+
+#. translators: %s is the plugin name, SpamShield
+#: includes/class-settings-page.php:282
+#, php-format
+msgid "When %s is not sure about a message, it is still delivered, with this at the start of the email subject. The message may well be genuine, so read it before replying or clicking any links. Leave empty to mark nothing. A module can be set to refuse these messages instead."
+msgstr "Όταν το %s δεν είναι σίγουρο για ένα μήνυμα, αυτό παραδίδεται ούτως ή άλλως, με αυτή την ένδειξη στην αρχή του θέματος του email. Το μήνυμα μπορεί κάλλιστα να είναι γνήσιο, οπότε διαβάστε το πριν απαντήσετε ή κάνετε κλικ σε οποιονδήποτε σύνδεσμο. Αφήστε το κενό για να μην επισημάνετε τίποτα. Μια ενότητα μπορεί να ρυθμιστεί ώστε να απορρίπτει αυτά τα μηνύματα."
+
+#: includes/class-settings-page.php:288
+msgid "Proxy header"
+msgstr "Κεφαλίδα διακομιστή μεσολάβησης"
+
+#: includes/class-settings-page.php:289
+msgid "The header your proxy or load balancer writes the visitor's address into, usually X-Forwarded-For. Leave empty if the site is not behind a proxy. Cloudflare is recognised without this."
+msgstr "Η κεφαλίδα στην οποία ο διακομιστής μεσολάβησης ή ο εξισορροπητής φορτίου καταχωρεί τη διεύθυνση του επισκέπτη, συνήθως η X-Forwarded-For. Αφήστε το κενό αν ο ιστότοπος δεν βρίσκεται πίσω από διακομιστή μεσολάβησης. Το Cloudflare αναγνωρίζεται και χωρίς αυτό."
+
+#: includes/class-settings-page.php:294
+msgid "Proxy addresses"
+msgstr "Διευθύνσεις διακομιστών μεσολάβησης"
+
+#: includes/class-settings-page.php:295
+msgid "The addresses your proxies connect from, one per line, as single addresses or ranges such as 10.0.0.0/8. The proxy header is believed only from these."
+msgstr "Οι διευθύνσεις από τις οποίες συνδέονται οι διακομιστές μεσολάβησης σας, μία ανά γραμμή, ως μεμονωμένες διευθύνσεις ή εύρη όπως το 10.0.0.0/8. Η κεφαλίδα διακομιστή μεσολάβησης θεωρείται έγκυρη μόνο από αυτές."
+
+#: includes/class-settings-page.php:300
+msgid "Keep activity for (days)"
+msgstr "Διατήρηση δραστηριότητας για (ημέρες)"
+
+#: includes/class-settings-page.php:301
+msgid "Each entry holds what the visitor sent, including their message and IP address, so a message blocked by mistake can be found. Older entries are deleted once a day, and only the newest 10,000 are kept. Say how long in your privacy policy: WordPress suggests some wording in Settings, Privacy."
+msgstr "Κάθε εγγραφή περιέχει τα στοιχεία που έστειλε ο επισκέπτης, συμπεριλαμβανομένου του μηνύματός του και της διεύθυνσης IP του, ώστε να είναι δυνατή η ανεύρεση ενός μηνύματος που μπλοκαρίστηκε κατά λάθος. Οι παλαιότερες εγγραφές διαγράφονται μία φορά την ημέρα και διατηρούνται μόνο οι 10.000 πιο πρόσφατες. Αναφέρετε τη διάρκεια αποθήκευσης στην πολιτική απορρήτου σας: το WordPress προτείνει κάποια διατύπωση στην ενότητα «Ρυθμίσεις», «Απόρρητο»."
+
+#. translators: %s is the plugin name, SpamShield
+#: includes/class-settings-page.php:306
+#, php-format
+msgid "Delete all %s data when the plugin is deleted"
+msgstr "Διαγραφή όλων των δεδομένων %s κατά τη διαγραφή της προσθήκης"
+
+#: includes/class-settings-page.php:307
+msgid "Deleting the plugin from the Plugins screen then also deletes its settings, caches and activity. Deactivating it never deletes anything."
+msgstr "Η διαγραφή του πρόσθετου από την οθόνη «Πρόσθετα» διαγράφει επίσης τις ρυθμίσεις, τα προσωρινά αρχεία και τη δραστηριότητά του. Η απενεργοποίησή του δεν διαγράφει ποτέ τίποτα."
+
+#. translators: 1: number of countries, 2: their codes, such as BR, RU
+#: includes/class-settings-page.php:371
+#, php-format
+msgid "blocking %1$d country (%2$s)"
+msgid_plural "blocking %1$d countries (%2$s)"
+msgstr[0] "αποκλεισμός %1$d χώρας (%2$s)"
+msgstr[1] "αποκλεισμός %1$d χωρών (%2$s)"
+
+#. translators: 1: number of countries, 2: their codes, such as GB, IE
+#: includes/class-settings-page.php:374
+#, php-format
+msgid "only accepting %1$d country (%2$s)"
+msgid_plural "only accepting %1$d countries (%2$s)"
+msgstr[0] "δέχεται μόνο %1$d χώρα (%2$s)"
+msgstr[1] "δέχεται μόνο %1$d χώρες (%2$s)"
+
+#: includes/class-settings-page.php:381
+msgid "refusing messages written mostly in other alphabets"
+msgstr "απόρριψη μηνυμάτων που είναι γραμμένα κυρίως με άλλα αλφάβητα"
+
+#: includes/class-settings-page.php:382
+msgid "refusing messages written mostly in Cyrillic"
+msgstr "απόρριψη μηνυμάτων που είναι γραμμένα κυρίως με κυριλλικό αλφάβητο"
+
+#: includes/class-settings-page.php:391
+msgid "blocking data centres"
+msgstr "αποκλεισμός κέντρων δεδομένων"
+
+#: includes/class-settings-page.php:400
+msgid "Site-wide rules in force here: none."
+msgstr "Ισχύοντες κανόνες για ολόκληρο τον ιστότοπο: κανένας."
+
+#. translators: %s is a list of rules, such as "blocking 4 countries (BR, BY, IR, RU); blocking data centres"
+#: includes/class-settings-page.php:403
+#, php-format
+msgid "Site-wide rules in force here: %s."
+msgstr "Οι κανόνες που ισχύουν για ολόκληρο τον ιστότοπο βρίσκονται εδώ: %s."
+
+#: includes/class-settings-page.php:496
+msgid "Connection"
+msgstr "Σύνδεση"
+
+#: includes/class-settings-page.php:497
+msgctxt "settings section heading; the WordPress Dashboard"
+msgid "Dashboard"
+msgstr "Πίνακας ελέγχου"
+
+#: includes/class-settings-page.php:498
+msgctxt "settings section heading; the log of recent checks"
+msgid "Activity"
+msgstr "Δραστηριότητα"
+
+#: includes/class-settings-page.php:499
+msgid "The country is looked up from the visitor's address. When it can't be found, the rule doesn't apply."
+msgstr "Η χώρα προσδιορίζεται με βάση τη διεύθυνση του επισκέπτη. Όταν δεν είναι δυνατό να προσδιοριστεί, ο κανόνας δεν ισχύει."
+
+#: includes/class-settings-page.php:500
+msgid "Alphabets"
+msgstr "Αλφάβητα"
+
+#: includes/class-settings-page.php:501
+msgid "Data centres"
+msgstr "Κέντρα δεδομένων"
+
+#: includes/class-settings-page.php:502
+msgid "Uncertain messages"
+msgstr "Ασαφή μηνύματα"
+
+#: includes/class-settings-page.php:503
+msgid "Proxies"
+msgstr "Διαμεσολαβητές"
+
+#: includes/class-settings-page.php:503
+msgid "Only needed when the site sits behind a proxy or load balancer other than Cloudflare. Without it, every visitor appears to come from the proxy."
+msgstr "Απαιτείται μόνο όταν ο ιστότοπος βρίσκεται πίσω από διακομιστή μεσολάβησης ή διανομέα φορτίου διαφορετικό από το Cloudflare. Χωρίς αυτό, κάθε επισκέπτης εμφανίζεται να προέρχεται από τον διακομιστή μεσολάβησης."
+
+#: includes/class-settings-page.php:504
+msgctxt "settings section heading"
+msgid "Uninstall"
+msgstr "Απεγκατάσταση"
+
+#: includes/class-settings-page.php:559
+msgid "Not a valid ss_ key"
+msgstr "Μη έγκυρο κλειδί ss_"
+
+#: includes/class-settings-page.php:564
+msgid "A key is already saved. Leave this empty to keep it, or enter a new one to replace it."
+msgstr "Έχει ήδη αποθηκευτεί ένα κλειδί. Αφήστε το πεδίο κενό για να το διατηρήσετε ή εισάγετε ένα νέο για να το αντικαταστήσετε."
+
+#. translators: %s is the name of a wp-config.php constant
+#: includes/class-settings-page.php:582
+#, php-format
+msgid "Set by %s in wp-config.php."
+msgstr "Ορίζεται από το %s στο αρχείο wp-config.php."
+
+#. translators: %s is the plugin name, SpamShield
+#: includes/class-settings-page.php:619
+#, php-format
+msgid "These rules apply to every module. No module is in use yet: none of the plugins %s works with is installed."
+msgstr "Αυτοί οι κανόνες ισχύουν για κάθε ενότητα. Δεν χρησιμοποιείται ακόμη καμία ενότητα: δεν έχει εγκατασταθεί κανένα από τα πρόσθετα με τα οποία λειτουργεί το %s."
+
+#. translators: 1: a list of module names, such as "Contact Form 7", 2: the plugin name, SpamShield
+#: includes/class-settings-page.php:622
+#, php-format
+msgid "These rules apply to every module, and so to everything %2$s checks on this site. In use here: %1$s. Settings for one module only are on the Modules tab."
+msgstr "Αυτοί οι κανόνες ισχύουν για κάθε ενότητα και, συνεπώς, για όλα όσα ελέγχει το %2$s σε αυτόν τον ιστότοπο. Χρησιμοποιείται εδώ: %1$s. Οι ρυθμίσεις για μία μόνο ενότητα βρίσκονται στην καρτέλα «Ενότητες»."
+
+#. translators: %s is the plugin name, SpamShield
+#: includes/class-settings-page.php:625
+#, php-format
+msgid "Each module connects %s to one plugin. The settings here apply to that plugin only. The rules on the Protection tab apply to every module."
+msgstr "Κάθε ενότητα συνδέει το %s με ένα πρόσθετο. Οι ρυθμίσεις εδώ ισχύουν μόνο για αυτό το πρόσθετο. Οι κανόνες στην καρτέλα «Προστασία» ισχύουν για κάθε ενότητα."
+
+#: includes/class-settings-page.php:642
+msgid "the default"
+msgstr "η προεπιλογή"
+
+#. translators: %s is the name of a wp-config.php constant
+#: includes/class-settings-page.php:646
+#: includes/class-settings-page.php:667
+#, php-format
+msgid "%s in wp-config.php"
+msgstr "%s στο αρχείο wp-config.php"
+
+#: includes/class-settings-page.php:648
+#: includes/class-settings-page.php:667
+msgid "the setting below"
+msgstr "η παρακάτω ρύθμιση"
+
+#: includes/class-settings-page.php:655
+msgctxt "status of a server"
+msgid "Not reachable just now"
+msgstr "Δεν είναι προσβάσιμο αυτή τη στιγμή"
+
+#. translators: %s is an API kind such as contact-message
+#: includes/class-settings-page.php:662
+#, php-format
+msgid "%s (switched off)"
+msgstr "%s (απενεργοποιημένο)"
+
+#. translators: 1: an API server URL or a shortened API key, 2: where it came from, such as "the setting below"
+#: includes/class-settings-page.php:671
+#: includes/class-settings-page.php:694
+#, php-format
+msgid "%1$s (from %2$s)"
+msgstr "%1$s (από %2$s)"
+
+#. translators: %s is the name of a wp-config.php constant
+#: includes/class-settings-page.php:674
+#, php-format
+msgid "%s in wp-config.php is not a valid ss_ key."
+msgstr "Το %s στο αρχείο wp-config.php δεν είναι έγκυρο κλειδί ss_."
+
+#: includes/class-settings-page.php:676
+msgid "The stored key is not a valid ss_ key. Enter it again below."
+msgstr "Το αποθηκευμένο κλειδί δεν είναι έγκυρο κλειδί ss_. Εισάγετέ το ξανά παρακάτω."
+
+#: includes/class-settings-page.php:678
+msgid "Not set. Enter it below."
+msgstr "Δεν έχει οριστεί. Εισάγετέ το παρακάτω."
+
+#: includes/class-settings-page.php:681
+#: includes/class-settings-page.php:733
+msgid "Not known yet"
+msgstr "Δεν είναι ακόμη γνωστό"
+
+#. translators: 1: a number of API calls, 2: a date and time
+#: includes/class-settings-page.php:685
+#, php-format
+msgid "%1$s (checked %2$s)"
+msgstr "%1$s (ελέγχθηκε %2$s)"
+
+#. translators: %s is where the API server URL came from, such as "the setting below"
+#: includes/class-settings-page.php:697
+#, php-format
+msgid "Not valid (from %s), so nothing is being checked"
+msgstr "Δεν είναι έγκυρο (από το %s), οπότε δεν ελέγχεται τίποτα"
+
+#: includes/class-settings-page.php:707
+msgid "Server software"
+msgstr "Λογισμικό διακομιστή"
+
+#: includes/class-settings-page.php:717
+msgctxt "status label; an API request, not a phone call"
+msgid "Last successful call"
+msgstr "Τελευταία επιτυχημένη κλήση API"
+
+#: includes/class-settings-page.php:722
+msgctxt "status label; an API request that failed"
+msgid "Last failure"
+msgstr "Τελευταία αποτυχία"
+
+#: includes/class-settings-page.php:723
+msgid "None"
+msgstr "Κανένα"
+
+#: includes/class-settings-page.php:727
+msgid "API calls available at last check"
+msgstr "Κλήσεις API που ήταν διαθέσιμες κατά τον τελευταίο έλεγχο"
+
+#: includes/class-settings-page.php:732
+msgctxt "status label; the kinds of spam check that the server can do"
+msgid "Checks the server offers"
+msgstr "Οι έλεγχοι που προσφέρει ο διακομιστής"
+
+#: includes/class-settings-page.php:762
+msgid "the connection itself (REMOTE_ADDR)"
+msgstr "η ίδια η σύνδεση (REMOTE_ADDR)"
+
+#: includes/class-settings-page.php:763
+msgid "Cloudflare's CF-Connecting-IP header"
+msgstr "Η κεφαλίδα CF-Connecting-IP της Cloudflare"
+
+#: includes/class-settings-page.php:764
+msgid "the trusted proxy's header"
+msgstr "η κεφαλίδα του αξιόπιστου διακομιστή μεσολάβησης"
+
+#: includes/class-settings-page.php:765
+msgid "nowhere: no trustworthy address"
+msgstr "πουθενά: δεν υπάρχει αξιόπιστη διεύθυνση"
+
+#. translators: %s is the plugin name, SpamShield
+#: includes/class-settings-page.php:772
+#, php-format
+msgid "Your address, as %s sees it"
+msgstr "Η διεύθυνσή σας, όπως την βλέπει το %s"
+
+#: includes/class-settings-page.php:773
+msgid "Unknown"
+msgstr "Άγνωστο"
+
+#: includes/class-settings-page.php:777
+msgctxt "status label; where the visitor's IP address was read from"
+msgid "Found from"
+msgstr "Προέρχεται από"
+
+#: includes/class-settings-page.php:782
+msgid "Connection address (REMOTE_ADDR)"
+msgstr "Διεύθυνση σύνδεσης (REMOTE_ADDR)"
+
+#: includes/class-settings-page.php:783
+msgid "Missing or invalid"
+msgstr "Λείπει ή είναι άκυρο"
+
+#: includes/class-settings-page.php:787
+msgid "Problem"
+msgstr "Πρόβλημα"
+
+#: includes/class-settings-page.php:788
+msgid "None found"
+msgstr "Δεν βρέθηκαν αποτελέσματα"
+
+#: includes/class-settings-page.php:827
+msgctxt "status; the plugin is scanning submitted forms for spam"
+msgid "Checking submissions"
+msgstr "Έλεγχος των υποβολών"
+
+#. translators: %s is the older plugin's name, Spam Shield
+#: includes/class-settings-page.php:829
+#, php-format
+msgid "Paused while the older %s plugin is active"
+msgstr "Η λειτουργία έχει τεθεί σε παύση, καθώς το παλαιότερο πρόσθετο %s είναι ενεργό"
+
+#: includes/class-settings-page.php:830
+msgctxt "status of a feature; disabled"
+msgid "Switched off"
+msgstr "Απενεργοποιημένο"
+
+#: includes/class-settings-page.php:831
+msgid "Standing down: the API server does not offer this check"
+msgstr "Αποχώρηση: ο διακομιστής API δεν παρέχει αυτόν τον έλεγχο"
+
+#: includes/class-settings-page.php:832
+msgid "Failed to start; see the notice above"
+msgstr "Δεν κατέστη δυνατή η εκκίνηση· ανατρέξτε στην παραπάνω ειδοποίηση"
+
+#: includes/class-settings-page.php:855
+msgid "Never"
+msgstr "Ποτέ"
+
+#: includes/class-settings.php:165
+msgid "That is not one of the choices."
+msgstr "Αυτή δεν είναι μία από τις επιλογές."
+
+#: includes/class-settings.php:186
+msgid "An API key is ss_ followed by 40 letters and digits. Check it was copied in full."
+msgstr "Ένα κλειδί API αποτελείται από το «ss_» ακολουθούμενο από 40 γράμματα και ψηφία. Βεβαιωθείτε ότι το αντιγράψατε ολόκληρο."
+
+#. translators: %1$s is the plugin name, SpamShield
+#: includes/class-settings.php:194
+#, php-format
+msgid "That is an old-style key, which this version of %1$s cannot use. Create a new key in your %1$s account."
+msgstr "Πρόκειται για ένα κλειδί παλαιού τύπου, το οποίο δεν μπορεί να χρησιμοποιήσει αυτή η έκδοση του %1$s. Δημιουργήστε ένα νέο κλειδί στον λογαριασμό σας στο %1$s."
+
+#: includes/class-settings.php:210
+msgid "The API server must be an https address with no path, such as https://api.example.com."
+msgstr "Ο διακομιστής API πρέπει να είναι μια διεύθυνση https χωρίς διαδρομή, όπως για παράδειγμα https://api.example.com."
+
+#. translators: %s is a list of entries that are not country codes
+#: includes/class-settings.php:235
+#, php-format
+msgid "These are not two-letter country codes: %s"
+msgstr "Αυτά δεν είναι διψήφιοι κωδικοί χωρών: %s"
+
+#: includes/class-settings.php:257
+msgid "A header name is letters, digits and hyphens only, such as X-Forwarded-For."
+msgstr "Το όνομα μιας κεφαλίδας αποτελείται αποκλειστικά από γράμματα, ψηφία και παύλες, όπως για παράδειγμα το «X-Forwarded-For»."
+
+#. translators: %s is a list of entries that are not IP addresses or ranges
+#: includes/class-settings.php:278
+#, php-format
+msgid "These are not IP addresses or ranges: %s"
+msgstr "Αυτά δεν είναι διευθύνσεις IP ή εύρη: %s"
+
+#. translators: 1: lowest allowed number, 2: highest allowed number
+#: includes/class-settings.php:418
+#, php-format
+msgid "Enter a whole number from %1$d to %2$d."
+msgstr "Εισάγετε έναν ακέραιο αριθμό από %1$d έως %2$d."
+
+#: includes/class-settings.php:439
+msgid "That is not a valid email address."
+msgstr "Αυτή η διεύθυνση ηλεκτρονικού ταχυδρομείου δεν είναι έγκυρη."
+
+#. translators: %s is why the check didn't run, e.g. "The SpamShield API server could not be reached."
+#: includes/class-verdict.php:259
+#, php-format
+msgid "Delivered without a check. %s"
+msgstr "Παραδόθηκε χωρίς έλεγχο. %s"
+
+#. translators: %s is a country name
+#: includes/class-verdict.php:267
+#, php-format
+msgid "Sent from %s, which this site's country rule does not allow"
+msgstr "Αποστέλλεται από το %s, κάτι που δεν επιτρέπεται από τους κανόνες αυτής της ιστοσελίδας σχετικά με τις χώρες"
+
+#: includes/class-verdict.php:273
+msgid "Too many submissions from the same address in a short time, so it was refused without being checked"
+msgstr "Υπήρξαν πάρα πολλές υποβολές από την ίδια διεύθυνση σε σύντομο χρονικό διάστημα, οπότε η αίτηση απορρίφθηκε χωρίς να εξεταστεί"
+
+#: includes/class-verdict.php:277
+msgid "Too many failed orders from the same address in a short time, so the checkout was refused without being checked"
+msgstr "Υπήρξαν πάρα πολλές αποτυχημένες παραγγελίες από την ίδια διεύθυνση σε σύντομο χρονικό διάστημα, οπότε η ολοκλήρωση της παραγγελίας απορρίφθηκε χωρίς να εξεταστεί"
+
+#: includes/class-verdict.php:281
+msgid "Sent from a data-centre address (a VPN, proxy or hosting provider), which this site blocks"
+msgstr "Αποστέλλεται από διεύθυνση κέντρου δεδομένων (VPN, διακομιστής μεσολάβησης ή πάροχος φιλοξενίας), την οποία αποκλείει αυτός ο ιστότοπος"
+
+#. translators: %s is the plugin name, SpamShield
+#: includes/class-verdict.php:303
+#, php-format
+msgid "The %s server is not checking this kind of submission."
+msgstr "Ο διακομιστής %s δεν ελέγχει αυτού του είδους τις υποβολές."
+
+#. translators: %s is the plugin name, SpamShield
+#: includes/class-verdict.php:306
+#, php-format
+msgid "The %s API answered without a usable verdict."
+msgstr "Το API %s απάντησε χωρίς να δώσει ένα χρήσιμο αποτέλεσμα."
+
+#. translators: 1: the plugin name, SpamShield, 2: the older plugin's name, Spam Shield
+#: includes/class-verdict.php:309
+#, php-format
+msgid "%1$s was paused while the older %2$s plugin was active."
+msgstr "Το %1$s τέθηκε σε παύση ενώ το παλαιότερο πρόσθετο %2$s ήταν ενεργό."
+
+#: includes/class-verdict.php:311
+msgid "The form had no text to check, only choices or links."
+msgstr "Η φόρμα δεν περιείχε κείμενο προς έλεγχο, αλλά μόνο επιλογές ή συνδέσμους."
+
+#: includes/class-verdict.php:313
+msgid "The visitor's address could not be worked out, so there was nothing to check."
+msgstr "Δεν ήταν δυνατό να προσδιοριστεί η διεύθυνση του επισκέπτη, οπότε δεν υπήρχε τίποτα να ελεγχθεί."
+
+#: includes/class-verdict.php:315
+msgid "Code on this site, through the spamshield_verdict filter, said not to check it."
+msgstr "Ο κώδικας σε αυτόν τον ιστότοπο, μέσω του φίλτρου spamshield_verdict, ανέφερε να μην τον ελέγξω."
+
+#: modules/asgaros-forum/class-asgaros-forum-module.php:70
+msgctxt "setting switch; scan them for spam"
+msgid "Check new topics, replies and edits"
+msgstr "Ελέγξτε τα νέα θέματα, τις απαντήσεις και τις τροποποιήσεις"
+
+#: modules/asgaros-forum/class-asgaros-forum-module.php:79
+msgid "Checks every member's new topics, replies and edits before they are saved, so a refused post is never published and sends no notifications. Forum moderators and administrators are not checked."
+msgstr "Ελέγχει τα νέα θέματα, τις απαντήσεις και τις τροποποιήσεις κάθε μέλους πριν αποθηκευτούν, έτσι ώστε μια ανάρτηση που απορρίπτεται να μην δημοσιεύεται ποτέ και να μην αποστέλλονται ειδοποιήσεις. Οι συντονιστές και οι διαχειριστές του φόρουμ δεν υπόκεινται σε έλεγχο."
+
+#. translators: %s is the plugin name, SpamShield
+#: modules/asgaros-forum/class-asgaros-forum-module.php:120
+#, php-format
+msgid "Also refuse posts %s is unsure about"
+msgstr "Επίσης, απορρίψτε τις αναρτήσεις για τις οποίες το %s δεν είναι σίγουρο"
+
+#: modules/asgaros-forum/class-asgaros-forum-module.php:121
+msgid "Off: they are published, and listed as uncertain under Activity. On: they are refused like spam, so some real posts will be lost."
+msgstr "Απενεργοποιημένη: δημοσιεύονται και εμφανίζονται ως αβέβαιες στην ενότητα «Δραστηριότητα». Ενεργοποιημένη: απορρίπτονται ως ανεπιθύμητα μηνύματα, οπότε ορισμένες πραγματικές αναρτήσεις θα χαθούν."
+
+#: modules/asgaros-forum/class-asgaros-forum-module.php:126
+msgid "Limit how many topics one member can start in a short time"
+msgstr "Περιορισμός του αριθμού των θεμάτων που μπορεί να ανοίξει ένα μέλος σε σύντομο χρονικό διάστημα"
+
+#. translators: %s is the plugin name, SpamShield
+#: modules/asgaros-forum/class-asgaros-forum-module.php:128
+#, php-format
+msgid "The limit applies even to topics that %s would allow, and uses none of your quota. Replies are not counted, and moderators are never limited. If the forum allows guests, they are counted by IP address."
+msgstr "Το όριο ισχύει ακόμη και για θέματα που θα επέτρεπε το %s και δεν καταναλώνει καθόλου από το όριό σας. Οι απαντήσεις δεν υπολογίζονται, ενώ οι συντονιστές δεν υπόκεινται ποτέ σε περιορισμούς. Εάν το φόρουμ επιτρέπει την πρόσβαση σε επισκέπτες, αυτοί υπολογίζονται βάσει της διεύθυνσης IP."
+
+#: modules/asgaros-forum/class-asgaros-forum-module.php:135
+msgctxt "setting; the maximum number of topics allowed"
+msgid "Most new topics per member"
+msgstr "Μέγιστος αριθμός νέων θεμάτων ανά μέλος"
+
+#: modules/asgaros-forum/class-asgaros-forum-module.php:136
+msgid "The recommended limit is 5. To switch the limit off, enter 0."
+msgstr "Το συνιστώμενο όριο είναι 5. Για να απενεργοποιήσετε το όριο, πληκτρολογήστε 0."
+
+#: modules/asgaros-forum/class-asgaros-forum-module.php:144
+#: modules/woocommerce/class-woocommerce-module.php:185
+msgid "Within (minutes)"
+msgstr "Εντός (λεπτών)"
+
+#: modules/asgaros-forum/class-asgaros-forum-module.php:145
+msgid "Recommended: 60. A member who reaches the limit can start topics again this many minutes later. 0 switches the limit off."
+msgstr "Συνιστάται: 60. Ένα μέλος που φτάνει το όριο μπορεί να ξεκινήσει ξανά θέματα μετά από τόσα λεπτά. Η τιμή 0 απενεργοποιεί το όριο."
+
+#: modules/asgaros-forum/class-asgaros-forum-module.php:209
+msgid "You have started too many topics in a short time. Please wait a while before starting another."
+msgstr "Έχετε ανοίξει πάρα πολλά θέματα σε σύντομο χρονικό διάστημα. Παρακαλώ περιμένετε λίγο πριν ανοίξετε ένα άλλο."
+
+#: modules/asgaros-forum/class-asgaros-forum-module.php:453
+msgid "Sorry, your post was refused by our spam filter."
+msgstr "Λυπούμαστε, η ανάρτησή σας απορρίφθηκε από το φίλτρο ανεπιθύμητων μηνυμάτων μας."
+
+#: modules/beaver-builder/class-beaver-builder-module.php:67
+msgid "Checks messages sent through the Contact Form modules in Beaver Builder and Ultimate Addons for Beaver Builder, before any email is sent. The visitor is told a refused message was not sent."
+msgstr "Ελέγχει τα μηνύματα που αποστέλλονται μέσω των ενοτήτων «Φόρμα επικοινωνίας» στο Beaver Builder και στο Ultimate Addons for Beaver Builder, πριν από την αποστολή οποιουδήποτε email. Ο επισκέπτης ενημερώνεται ότι το μήνυμα δεν αποστάλη λόγω απόρριψης."
+
+#: modules/beaver-builder/class-beaver-builder-module.php:104
+msgid "Leave empty to use the address the form sends to. The Ultimate Addons form shows its own message, without this link."
+msgstr "Αφήστε το κενό για να χρησιμοποιήσετε τη διεύθυνση στην οποία αποστέλλεται η φόρμα. Η φόρμα του Ultimate Addons εμφανίζει το δικό της μήνυμα, χωρίς αυτόν τον σύνδεσμο."
+
+#. translators: %s is the plugin name, SpamShield
+#: modules/beaver-builder/class-beaver-builder-module.php:147
+#, php-format
+msgid "Refused by %s."
+msgstr "Απορρίφθηκε από το %s."
+
+#: modules/contact-form-7/class-contact-form-7-module.php:104
+msgid "Checks every Contact Form 7 message before it is sent. Spam is refused with the form's own spam message."
+msgstr "Ελέγχει κάθε μήνυμα του Contact Form 7 πριν από την αποστολή του. Τα ανεπιθύμητα μηνύματα απορρίπτονται με το δικό του μήνυμα για ανεπιθύμητα μηνύματα της φόρμας."
+
+#: modules/contact-form-7/class-contact-form-7-module.php:142
+msgid "Leave empty to use the first address in the form's own To field (on its Mail tab)."
+msgstr "Αφήστε το κενό για να χρησιμοποιήσετε την πρώτη διεύθυνση που βρίσκεται στο πεδίο «Προς» της ίδιας της φόρμας (στην καρτέλα «Αλληλογραφία»)."
+
+#: modules/elementor-pro/class-elementor-pro-module.php:75
+msgid "Checks every message sent through an Elementor Pro form before it is stored or sent. The visitor is told a refused message was not sent."
+msgstr "Ελέγχει κάθε μήνυμα που αποστέλλεται μέσω μιας φόρμας του Elementor Pro πριν αποθηκευτεί ή αποσταλεί. Ο επισκέπτης ενημερώνεται ότι το μήνυμα που απορρίφθηκε δεν αποστάλη."
+
+#: modules/elementor-pro/class-elementor-pro-module.php:115
+msgid "Leave empty to use the address in the form's Email action. Elementor 4's new form element shows its own message, without this link."
+msgstr "Αφήστε το κενό για να χρησιμοποιήσετε τη διεύθυνση που αναφέρεται στη δράση «Email» της φόρμας. Το νέο στοιχείο φόρμας του Elementor 4 εμφανίζει το δικό του μήνυμα, χωρίς αυτόν τον σύνδεσμο."
+
+#: modules/fluent-forms/class-fluent-forms-module.php:96
+msgid "Checks every Fluent Forms message before it is stored or sent. The visitor is told a refused message was not sent. Payment forms are not checked."
+msgstr "Ελέγχει κάθε μήνυμα του Fluent Forms πριν αποθηκευτεί ή αποσταλεί. Ο επισκέπτης ενημερώνεται ότι ένα μήνυμα που απορρίφθηκε δεν αποστάλη. Οι φόρμες πληρωμής δεν ελέγχονται."
+
+#: modules/fluent-forms/class-fluent-forms-module.php:134
+#: modules/forminator/class-forminator-module.php:131
+#: modules/gravity-forms/class-gravity-forms-module.php:121
+#: modules/wpforms/class-wpforms-module.php:101
+msgid "Leave empty to use the first fixed address in the form's email notifications."
+msgstr "Αφήστε το κενό για να χρησιμοποιηθεί η πρώτη σταθερή διεύθυνση στις ειδοποιήσεις μέσω email της φόρμας."
+
+#: modules/fluent-forms/class-fluent-forms-module.php:265
+#: modules/ninja-forms/class-ninja-forms-module.php:290
+msgctxt "SpamShield verdict"
+msgid "not spam"
+msgstr "δεν είναι spam"
+
+#: modules/fluent-forms/class-fluent-forms-module.php:266
+#: modules/ninja-forms/class-ninja-forms-module.php:291
+msgctxt "SpamShield verdict"
+msgid "uncertain"
+msgstr "αβέβαιη"
+
+#. translators: 1: SpamShield's verdict, such as "not spam" or "uncertain", 2: the plugin name, SpamShield
+#: modules/fluent-forms/class-fluent-forms-module.php:269
+#, php-format
+msgid "Checked by %2$s: %1$s."
+msgstr "Ελέγχθηκε από %2$s: %1$s."
+
+#: modules/fluent-forms/class-fluent-forms-module.php:272
+#: modules/ninja-forms/class-ninja-forms-module.php:301
+msgctxt "link; view the details of this spam check"
+msgid "See the check"
+msgstr "Δείτε τον έλεγχο"
+
+#: modules/forminator/class-forminator-module.php:86
+msgid "Checks every message sent through a Forminator form before it is stored or sent. The visitor is told a refused message was not sent. Payment forms, polls and quizzes are not checked."
+msgstr "Ελέγχει κάθε μήνυμα που αποστέλλεται μέσω μιας φόρμας του Forminator πριν αποθηκευτεί ή αποσταλεί. Ο επισκέπτης ενημερώνεται ότι το μήνυμα που απορρίφθηκε δεν αποστάλη. Οι φόρμες πληρωμής, οι δημοσκοπήσεις και τα κουίζ δεν ελέγχονται."
+
+#: modules/generateblocks-forms/class-generateblocks-forms-module.php:123
+msgid "Checks every GenerateBlocks Pro form message before it is stored or sent. The visitor is told a refused message was not sent."
+msgstr "Ελέγχει κάθε μήνυμα της φόρμας του GenerateBlocks Pro πριν αποθηκευτεί ή αποσταλεί. Ο επισκέπτης ενημερώνεται ότι το μήνυμα που απορρίφθηκε δεν αποστάλη."
+
+#: modules/generateblocks-forms/class-generateblocks-forms-module.php:165
+msgid "Leave empty to use the first address in the form's own Send To setting."
+msgstr "Αφήστε το πεδίο κενό για να χρησιμοποιηθεί η πρώτη διεύθυνση που αναγράφεται στη ρύθμιση «Αποστολή προς» της ίδιας της φόρμας."
+
+#: modules/generateblocks-forms/class-generateblocks-forms-module.php:170
+msgid "Add the sender's details to notification emails"
+msgstr "Προσθήκη των στοιχείων του αποστολέα στα email ειδοποίησης"
+
+#. translators: %s is the plugin name, SpamShield
+#: modules/generateblocks-forms/class-generateblocks-forms-module.php:172
+#, php-format
+msgid "Adds the sender's IP address, country and %s's verdict to the foot of the email you receive. The confirmation email to the visitor is never changed."
+msgstr "Προσθέτει τη διεύθυνση IP του αποστολέα, τη χώρα και την αξιολόγηση του %s στο τέλος του email που λαμβάνετε. Το email επιβεβαίωσης προς τον επισκέπτη δεν αλλάζει ποτέ."
+
+#: modules/generateblocks-forms/class-generateblocks-forms-module.php:488
+msgctxt "email footer label; the sender's IP address"
+msgid "Sender IP"
+msgstr "IP αποστολέα"
+
+#. translators: 1: country name, 2: two-letter country code
+#: modules/generateblocks-forms/class-generateblocks-forms-module.php:490
+msgctxt "email footer label; the sender's country"
+msgid "Country"
+msgstr "Χώρα"
+
+#. translators: 1: country name, 2: two-letter country code
+#: modules/generateblocks-forms/class-generateblocks-forms-module.php:490
+#, php-format
+msgid "%1$s (%2$s)"
+msgstr "%1$s (%2$s)"
+
+#: modules/generateblocks-forms/class-generateblocks-forms-module.php:491
+msgctxt "email footer label; the sender's continent"
+msgid "Continent"
+msgstr "Ήπειρος"
+
+#: modules/gravity-forms/class-gravity-forms-module.php:82
+msgid "Checks every Gravity Forms message before it is stored or sent. The visitor is told a refused message was not sent. Forms with product fields are not checked."
+msgstr "Ελέγχει κάθε μήνυμα του Gravity Forms πριν αποθηκευτεί ή αποσταλεί. Ο επισκέπτης ενημερώνεται ότι ένα μήνυμα που απορρίφθηκε δεν αποστάλη. Οι φόρμες που περιέχουν πεδία προϊόντων δεν ελέγχονται."
+
+#: modules/kadence-blocks/class-kadence-blocks-module.php:116
+msgid "Checks messages sent through Kadence's Advanced Form and Form blocks, before any email is sent. The visitor is told a refused message was not sent."
+msgstr "Ελέγχει τα μηνύματα που αποστέλλονται μέσω των μπλοκ «Advanced Form» και «Form» του Kadence, πριν από την αποστολή οποιουδήποτε email. Ο επισκέπτης ενημερώνεται ότι το μήνυμα απορρίφθηκε και δεν αποστάλη."
+
+#: modules/kadence-blocks/class-kadence-blocks-module.php:154
+msgid "Leave empty to use the address in the form's email settings, or the site's admin address when that is empty."
+msgstr "Αφήστε το πεδίο κενό για να χρησιμοποιηθεί η διεύθυνση που έχει οριστεί στις ρυθμίσεις email της φόρμας ή, αν αυτή είναι κενή, η διεύθυνση διαχειριστή του ιστότοπου."
+
+#: modules/ninja-forms/class-ninja-forms-module.php:119
+msgid "Checks every Ninja Forms message after the form's own checks, before it is saved or emailed. The visitor is told a refused message was not sent. Payment forms are not checked."
+msgstr "Ελέγχει κάθε μήνυμα του Ninja Forms μετά τους δικούς του ελέγχους της φόρμας, πριν αυτή αποθηκευτεί ή αποσταλεί μέσω email. Ο επισκέπτης ενημερώνεται ότι ένα μήνυμα που απορρίφθηκε δεν αποστάλη. Οι φόρμες πληρωμής δεν ελέγχονται."
+
+#: modules/ninja-forms/class-ninja-forms-module.php:157
+msgid "Leave empty to use the first fixed address in the form's email actions."
+msgstr "Αφήστε το πεδίο κενό για να χρησιμοποιήσετε την πρώτη σταθερή διεύθυνση στις ενέργειες ηλεκτρονικού ταχυδρομείου της φόρμας."
+
+#: modules/ninja-forms/class-ninja-forms-module.php:292
+msgctxt "SpamShield verdict; the check could not be made"
+msgid "not checked"
+msgstr "δεν ελέγχθηκε"
+
+#. translators: 1: SpamShield's verdict, such as "not spam" or "uncertain", 2: the plugin name, SpamShield
+#: modules/ninja-forms/class-ninja-forms-module.php:298
+#, php-format
+msgid "%2$s: %1$s"
+msgstr "%2$s: %1$s"
+
+#: modules/registration/class-registration-module.php:74
+msgctxt "settings section heading; new user sign-ups"
+msgid "Account registration"
+msgstr "Δημιουργία λογαριασμού"
+
+#: modules/registration/class-registration-module.php:83
+msgid "Check new account sign-ups"
+msgstr "Έλεγχος των νέων εγγραφών λογαριασμών"
+
+#. translators: %s is the plugin name, SpamShield
+#: modules/registration/class-registration-module.php:93
+#, php-format
+msgid "Checks the address of everyone who signs up through the WordPress registration form, multisite sign-up or the WooCommerce My Account form, before the account is created. Addresses %s knows as spam sources are refused. Accounts created at the WooCommerce checkout, or by a logged-in administrator, are not checked."
+msgstr "Ελέγχει τη διεύθυνση κάθε χρήστη που εγγράφεται μέσω της φόρμας εγγραφής του WordPress, της εγγραφής σε πολυιστότοπους ή της φόρμας «Ο λογαριασμός μου» του WooCommerce, πριν από τη δημιουργία του λογαριασμού. Οι διευθύνσεις που το %s αναγνωρίζει ως πηγές spam απορρίπτονται. Οι λογαριασμοί που δημιουργούνται κατά την ολοκλήρωση της αγοράς στο WooCommerce ή από συνδεδεμένο διαχειριστή δεν ελέγχονται."
+
+#: modules/registration/class-registration-module.php:133
+msgid "Also refuse sign-ups from addresses that have sent spam recently"
+msgstr "Επίσης, απορρίψτε τις εγγραφές από διευθύνσεις που έχουν στείλει πρόσφατα ανεπιθύμητα μηνύματα"
+
+#. translators: %s is the plugin name, SpamShield
+#: modules/registration/class-registration-module.php:135
+#, php-format
+msgid "Off: only addresses %s is sure about are refused, and the rest are listed as uncertain under Activity. On: these are refused too, so some real people sharing an address with a spammer will be turned away."
+msgstr "Απενεργοποιημένο: απορρίπτονται μόνο οι διευθύνσεις για τις οποίες το %s είναι σίγουρο, ενώ οι υπόλοιπες καταχωρίζονται ως αβέβαιες στην ενότητα «Δραστηριότητα». Ενεργοποιημένο: απορρίπτονται και αυτές, οπότε ορισμένοι πραγματικοί χρήστες που μοιράζονται τη διεύθυνση με κάποιον αποστολέα ανεπιθύμητων μηνυμάτων θα απορριφθούν."
+
+#: modules/registration/class-registration-module.php:140
+msgctxt "setting switch; the rule accepts or blocks people by country"
+msgid "Apply the country rule to new accounts"
+msgstr "Εφαρμόστε τον κανόνα βάσει χώρας στους νέους λογαριασμούς"
+
+#: modules/registration/class-registration-module.php:141
+msgid "Uses the country rule on the Protection tab. An address whose country is unknown is allowed."
+msgstr "Χρησιμοποιεί τον κανόνα για τη χώρα στην καρτέλα «Προστασία». Επιτρέπεται η χρήση διεύθυνσης για την οποία η χώρα είναι άγνωστη."
+
+#: modules/registration/class-registration-module.php:146
+msgid "Refuse new accounts from data centres (VPNs, proxies and hosting providers)"
+msgstr "Απόρριψη νέων λογαριασμών που προέρχονται από κέντρα δεδομένων (VPN, διακομιστές μεσολάβησης και πάροχοι φιλοξενίας)"
+
+#: modules/registration/class-registration-module.php:147
+msgid "This is separate from the data-centre rule on the Protection tab, which covers messages. Real people using a VPN will be asked to switch it off."
+msgstr "Αυτό είναι ξεχωριστό από τον κανόνα για τα κέντρα δεδομένων στην καρτέλα «Προστασία», ο οποίος αφορά τα μηνύματα. Οι πραγματικοί χρήστες που χρησιμοποιούν VPN θα κληθούν να το απενεργοποιήσουν."
+
+#: modules/registration/class-registration-module.php:322
+msgid "We could not create your account from your current network. If you are using a VPN or proxy, please switch it off and try again."
+msgstr "Δεν καταφέραμε να δημιουργήσουμε τον λογαριασμό σας από το τρέχον δίκτυό σας. Εάν χρησιμοποιείτε VPN ή διακομιστή μεσολάβησης, απενεργοποιήστε τον και δοκιμάστε ξανά."
+
+#: modules/registration/class-registration-module.php:323
+msgid "Sorry, we are not able to accept new accounts from your network or location."
+msgstr "Λυπούμαστε, αλλά δεν μπορούμε να δεχτούμε νέους λογαριασμούς από το δίκτυό σας ή την περιοχή σας."
+
+#: modules/spectra/class-spectra-module.php:68
+msgid "Checks messages sent through Spectra's Form block, before any email is sent. The visitor sees the form's own error message when a message is refused."
+msgstr "Ελέγχει τα μηνύματα που αποστέλλονται μέσω του στοιχείου «Φόρμα» της Spectra, πριν από την αποστολή οποιουδήποτε email. Όταν ένα μήνυμα απορρίπτεται, ο επισκέπτης βλέπει το δικό του μήνυμα σφάλματος της φόρμας."
+
+#: modules/woocommerce/class-woocommerce-module.php:107
+msgid "Protect the WooCommerce checkout"
+msgstr "Προστατέψτε τη διαδικασία ολοκλήρωσης αγοράς στο WooCommerce"
+
+#: modules/woocommerce/class-woocommerce-module.php:116
+msgid "Refuses checkouts from addresses with too many recent failed orders, and, when switched on below, checkouts and saved payment methods from data centres (VPNs, proxies and hosting providers), where card-testing bots run. Shop managers are never refused. If an address can't be checked, the order goes through."
+msgstr "Απορρίπτει τις παραγγελίες από διευθύνσεις με υπερβολικά πολλές πρόσφατες αποτυχημένες παραγγελίες και, όταν η παρακάτω ρύθμιση είναι ενεργοποιημένη, τις παραγγελίες και τους αποθηκευμένους τρόπους πληρωμής που προέρχονται από κέντρα δεδομένων (VPN, διακομιστές μεσολάβησης και παρόχους φιλοξενίας), όπου εκτελούνται bots δοκιμής καρτών. Οι διαχειριστές καταστημάτων δεν απορρίπτονται ποτέ. Εάν μια διεύθυνση δεν μπορεί να ελεγχθεί, η παραγγελία ολοκληρώνεται."
+
+#: modules/woocommerce/class-woocommerce-module.php:119
+msgid "This site's checkout page uses the block checkout, so the Store API switch is the one that applies to it."
+msgstr "Η σελίδα ολοκλήρωσης αγοράς αυτού του ιστότοπου χρησιμοποιεί το «block checkout», οπότε ισχύει η επιλογή «Store API»."
+
+#: modules/woocommerce/class-woocommerce-module.php:121
+msgid "This site's checkout page uses the classic checkout, so the classic checkout switch is the one that applies to it."
+msgstr "Η σελίδα ολοκλήρωσης αγοράς αυτού του ιστότοπου χρησιμοποιεί την κλασική διαδικασία ολοκλήρωσης αγοράς, οπότε η επιλογή «κλασική διαδικασία ολοκλήρωσης αγοράς» είναι αυτή που ισχύει σε αυτήν την περίπτωση."
+
+#: modules/woocommerce/class-woocommerce-module.php:177
+msgid "Refuse checkout after this many failed orders from one address"
+msgstr "Απόρριψη ολοκλήρωσης αγοράς μετά από τόσες αποτυχημένες παραγγελίες από μία διεύθυνση"
+
+#: modules/woocommerce/class-woocommerce-module.php:178
+msgid "Recommended: 5. Counts orders whose payment failed, from the same address, within the time below. 0 switches the limit off."
+msgstr "Συνιστάται: 5. Μετρά τις παραγγελίες από την ίδια διεύθυνση, για τις οποίες η πληρωμή απέτυχε, εντός του παρακάτω χρονικού διαστήματος. Η τιμή 0 απενεργοποιεί το όριο."
+
+#: modules/woocommerce/class-woocommerce-module.php:186
+msgid "The recommended time is 20 minutes. To switch the limit off, enter 0."
+msgstr "Ο συνιστώμενος χρόνος είναι 20 λεπτά. Για να απενεργοποιήσετε το όριο, πληκτρολογήστε 0."
+
+#: modules/woocommerce/class-woocommerce-module.php:191
+msgctxt "setting; the text shown to a shopper whose order was refused"
+msgid "Message for a refused checkout"
+msgstr "Μήνυμα για απόρριψη ολοκλήρωσης αγοράς"
+
+#: modules/woocommerce/class-woocommerce-module.php:192
+msgid "Shown at the checkout when the failed-order limit refuses it. Leave empty for the standard message."
+msgstr "Εμφανίζεται στο ταμείο όταν το όριο αποτυχημένων παραγγελιών την απορρίπτει. Αφήστε το κενό για το τυπικό μήνυμα."
+
+#: modules/woocommerce/class-woocommerce-module.php:198
+msgctxt "setting switch; block orders from shoppers who connect from a data centre"
+msgid "Refuse the classic checkout and PayPal payments from data centres"
+msgstr "Απόρριψη των κλασικών πληρωμών στο ταμείο και μέσω PayPal από κέντρα δεδομένων"
+
+#: modules/woocommerce/class-woocommerce-module.php:199
+msgid "Covers the classic (shortcode) checkout, whatever the payment method, and PayPal Payments' own order requests, which card-testing bots use. A real shopper using a VPN is asked to switch it off."
+msgstr "Καλύπτει τη κλασική διαδικασία ολοκλήρωσης αγοράς (με shortcode), ανεξάρτητα από τον τρόπο πληρωμής, καθώς και τα δικά της αιτήματα παραγγελίας της υπηρεσίας PayPal Payments, τα οποία χρησιμοποιούν τα bots που δοκιμάζουν πιστωτικές κάρτες. Ζητείται από έναν πραγματικό αγοραστή που χρησιμοποιεί VPN να το απενεργοποιήσει."
+
+#: modules/woocommerce/class-woocommerce-module.php:204
+msgctxt "setting switch; refuse orders placed with the WooCommerce Checkout block by shoppers who connect from a data centre"
+msgid "Refuse the block checkout (Store API) from data centres"
+msgstr "Απόρριψη της ολοκλήρωσης αγοράς μέσω του μπλοκ (Store API) από κέντρα δεδομένων"
+
+#: modules/woocommerce/class-woocommerce-module.php:205
+msgid "Covers the Checkout block and anything else that places orders through the Store API. A real shopper using a VPN is asked to switch it off."
+msgstr "Αφορά το τμήμα «Ολοκλήρωση αγοράς» και οτιδήποτε άλλο πραγματοποιεί παραγγελίες μέσω του API του καταστήματος. Ζητείται από τους πραγματικούς αγοραστές που χρησιμοποιούν VPN να το απενεργοποιήσουν."
+
+#: modules/woocommerce/class-woocommerce-module.php:210
+msgctxt "setting switch; block shoppers who connect from a data centre from saving a payment card"
+msgid "Refuse saving payment methods from data centres"
+msgstr "Απόρριψη της αποθήκευσης μεθόδων πληρωμής από κέντρα δεδομένων"
+
+#: modules/woocommerce/class-woocommerce-module.php:211
+msgid "Covers My Account's Add payment method page, and the Stripe and PayPal Payments requests that check a card while saving it, which card-testing bots use without placing an order. To refuse new accounts from data centres too, use the Account registration module's switch."
+msgstr "Αφορά τη σελίδα «Προσθήκη μεθόδου πληρωμής» του «Λογαριασμού μου», καθώς και τα αιτήματα πληρωμής μέσω Stripe και PayPal που ελέγχουν μια κάρτα κατά την αποθήκευσή της, τα οποία χρησιμοποιούν τα bots ελέγχου καρτών χωρίς να πραγματοποιούν παραγγελία. Για να απορρίψετε επίσης νέους λογαριασμούς από κέντρα δεδομένων, χρησιμοποιήστε το διακόπτη της ενότητας «Εγγραφή λογαριασμού»."
+
+#: modules/woocommerce/class-woocommerce-module.php:617
+msgid "We could not add a payment method from your current network. If you are using a VPN or proxy, please switch it off and try again."
+msgstr "Δεν καταφέραμε να προσθέσουμε έναν τρόπο πληρωμής από το τρέχον δίκτυό σας. Εάν χρησιμοποιείτε VPN ή διακομιστή μεσολάβησης, απενεργοποιήστε τον και δοκιμάστε ξανά."
+
+#: modules/woocommerce/class-woocommerce-module.php:618
+msgid "We could not take your order from your current network. If you are using a VPN or proxy, please switch it off and try again."
+msgstr "Δεν καταφέραμε να επεξεργαστούμε την παραγγελία σας από το τρέχον δίκτυό σας. Εάν χρησιμοποιείτε VPN ή διακομιστή μεσολάβησης, απενεργοποιήστε τον και δοκιμάστε ξανά."
+
+#: modules/woocommerce/class-woocommerce-module.php:642
+msgid "Sorry, we could not take your order: there have been too many failed payments from your connection. Please try again later, or contact us."
+msgstr "Λυπούμαστε, αλλά δεν καταφέραμε να επεξεργαστούμε την παραγγελία σας: έχουν σημειωθεί πάρα πολλές αποτυχημένες πληρωμές από τη σύνδεσή σας. Παρακαλούμε δοκιμάστε ξανά αργότερα ή επικοινωνήστε μαζί μας."
+
+#: modules/wp-comments/class-wp-comments-module.php:74
+msgctxt "settings section heading; readers' comments under blog posts"
+msgid "Comments"
+msgstr "Σχόλια"
+
+#: modules/wp-comments/class-wp-comments-module.php:83
+msgctxt "setting switch; scan them for spam"
+msgid "Check comments from visitors"
+msgstr "Ελέγξτε τα σχόλια των επισκεπτών"
+
+#. translators: %s is the plugin name, SpamShield
+#: modules/wp-comments/class-wp-comments-module.php:93
+#, php-format
+msgid "Checks comments, and WooCommerce product reviews, from visitors who are not logged in. Spam goes to the Spam list under Comments, and comments %s is unsure about wait for your approval."
+msgstr "Ελέγχει τα σχόλια και τις κριτικές προϊόντων του WooCommerce από επισκέπτες που δεν έχουν συνδεθεί. Το ανεπιθύμητο περιεχόμενο μεταφέρεται στη λίστα «Ανεπιθύμητα» στην ενότητα «Σχόλια», ενώ τα σχόλια για τα οποία το %s δεν είναι σίγουρο, περιμένουν την έγκρισή σας."
+
+#: modules/wp-comments/class-wp-comments-module.php:133
+msgctxt "setting switch; comments whose author entered a website address"
+msgid "Treat comments that fill in the website field as spam"
+msgstr "Αντιμετώπιση των σχολίων που συμπληρώνουν το πεδίο της ιστοσελίδας ως ανεπιθύμητα"
+
+#. translators: %s is the plugin name, SpamShield
+#: modules/wp-comments/class-wp-comments-module.php:135
+#, php-format
+msgid "Real commenters rarely give a website, and spammers nearly always do. A comment with one goes straight to the Spam list, and its sender's address is reported to %s as a spammer."
+msgstr "Οι πραγματικοί σχολιαστές σπάνια αναφέρουν ιστότοπο, ενώ οι σπαμέρ το κάνουν σχεδόν πάντα. Ένα σχόλιο που περιέχει ιστότοπο μεταφέρεται απευθείας στη λίστα spam, και η διεύθυνση του αποστολέα αναφέρεται στο %s ως σπαμέρ."
+
+#: modules/wpforms/class-wpforms-module.php:64
+msgid "Checks every WPForms message before it is stored or sent. The visitor is told a refused message was not sent. Payment forms are not checked."
+msgstr "Ελέγχει κάθε μήνυμα του WPForms πριν αποθηκευτεί ή αποσταλεί. Ο επισκέπτης ενημερώνεται ότι ένα μήνυμα που απορρίφθηκε δεν αποστάλη. Οι φόρμες πληρωμής δεν ελέγχονται."
+
+#: views/activity-entry.php:18
+msgid "All activity"
+msgstr "Όλες οι δραστηριότητες"
+
+#: views/activity-entry.php:21
+msgid "Entry not found"
+msgstr "Δεν βρέθηκε η καταχώριση"
+
+#: views/activity-entry.php:21
+msgid "It may have been deleted, or removed when it passed the retention period."
+msgstr "Ίσως να έχει διαγραφεί ή να έχει αφαιρεθεί όταν έληξε η περίοδος διατήρησής του."
+
+#: views/activity-entry.php:39
+msgid "Why"
+msgstr "Γιατί"
+
+#: views/activity-entry.php:51
+msgctxt "activity detail"
+msgid "When"
+msgstr "Πότε"
+
+#: views/activity-entry.php:52
+msgctxt "activity detail; which form or plugin"
+msgid "Source"
+msgstr "Πηγή"
+
+#: views/activity-entry.php:53
+msgctxt "activity detail; sender's name"
+msgid "Name"
+msgstr "Όνομα"
+
+#: views/activity-entry.php:54
+msgctxt "activity detail; sender's email address"
+msgid "Email"
+msgstr "Ηλεκτρονικό ταχυδρομείο"
+
+#: views/activity-entry.php:55
+msgctxt "activity detail; sender's website"
+msgid "Website"
+msgstr "Ιστοσελίδα"
+
+#: views/activity-entry.php:56
+msgctxt "activity detail"
+msgid "IP address"
+msgstr "Διεύθυνση IP"
+
+#: views/activity-entry.php:57
+msgctxt "activity detail; country and continent"
+msgid "Location"
+msgstr "Τοποθεσία"
+
+#: views/activity-entry.php:58
+msgctxt "activity detail; kind of internet connection"
+msgid "Network"
+msgstr "Δίκτυο"
+
+#: views/activity-entry.php:58
+msgid "Data centre, VPN or proxy"
+msgstr "Κέντρο δεδομένων, VPN ή διακομιστής μεσολάβησης"
+
+#: views/activity-entry.php:59
+msgctxt "activity detail; the user agent"
+msgid "Browser"
+msgstr "Πρόγραμμα περιήγησης"
+
+#: views/activity-entry.php:60
+msgctxt "activity detail; spam score"
+msgid "Score"
+msgstr "Βαθμολογία"
+
+#: views/activity-entry.php:61
+msgctxt "activity detail; the form's id for the submission"
+msgid "Reference"
+msgstr "Αναφορά"
+
+#: views/activity-entry.php:62
+msgctxt "activity detail; SpamShield's id for the check"
+msgid "Classification"
+msgstr "Ταξινόμηση"
+
+#: views/activity-entry.php:75
+msgctxt "activity detail heading"
+msgid "Message"
+msgstr "Μήνυμα"
+
+#: views/activity-entry.php:81
+msgctxt "heading; the other fields of a web form"
+msgid "Other fields"
+msgstr "Άλλα πεδία"
+
+#: views/activity-entry.php:101
+msgid "Reply by email"
+msgstr "Απάντηση μέσω email"
+
+#: views/activity-entry.php:105
+msgctxt "verb; button label"
+msgid "Delete"
+msgstr "Διαγραφή"
+
+#. translators: 1: the plugin name, SpamShield, 2: the older plugin's name, Spam Shield
+#: views/activity-page.php:27
+#, php-format
+msgid "The older %2$s plugin is still active, so %1$s is paused and records nothing new."
+msgstr "Το παλαιότερο πρόσθετο %2$s εξακολουθεί να είναι ενεργό, οπότε το %1$s έχει τεθεί σε παύση και δεν καταγράφει τίποτα νέο."
+
+#. translators: %d is a number of activity entries
+#: views/activity-page.php:35
+#, php-format
+msgid "%d entry deleted."
+msgid_plural "%d entries deleted."
+msgstr[0] "Διαγράφηκε %d καταχώριση."
+msgstr[1] "Διαγράφηκαν %d καταχωρήσεις."
+
+#. translators: 1: a number of days, 2: the plugin name, SpamShield
+#: views/activity-page.php:44
+#, php-format
+msgid "This list shows what %2$s has checked, and what was sent. Entries are kept for %1$d day."
+msgid_plural "This list shows what %2$s has checked, and what was sent. Entries are kept for %1$d days."
+msgstr[0] "Αυτή η λίστα δείχνει τι έχει ελέγξει το %2$s και τι έχει σταλεί. Οι εγγραφές διατηρούνται για %1$d ημέρα."
+msgstr[1] "Αυτή η λίστα δείχνει τι έχει ελέγξει το %2$s και τι έχει σταλεί. Οι εγγραφές διατηρούνται για %1$d ημέρες."
+
+#: views/activity-page.php:50
+msgid "Change how long"
+msgstr "Αλλαγή της διάρκειας"
+
+#: views/activity-page.php:64
+msgctxt "verb; button that searches the activity log"
+msgid "Search activity"
+msgstr "Αναζήτηση δραστηριότητας"
+
+#. translators: %s is the older plugin's name, Spam Shield
+#: views/dashboard-widget.php:23
+#, php-format
+msgid "Paused: the older %s plugin is still active."
+msgstr "Σε αναστολή: το παλαιότερο πρόσθετο %s εξακολουθεί να είναι ενεργό."
+
+#: views/dashboard-widget.php:25
+msgctxt "status; the plugin is not scanning for spam at the moment, followed by the reason"
+msgid "Not checking:"
+msgstr "Δεν πραγματοποιείται έλεγχος:"
+
+#: views/dashboard-widget.php:31
+msgid "blocked as spam"
+msgstr "αποκλείστηκε ως ανεπιθύμητο μήνυμα"
+
+#: views/dashboard-widget.php:32
+msgid "delivered, marked uncertain"
+msgstr "παραδόθηκε, σημειώθηκε ως αβέβαιο"
+
+#: views/dashboard-widget.php:33
+msgid "delivered"
+msgstr "παραδόθηκε"
+
+#: views/dashboard-widget.php:36
+msgid "Last 7 days"
+msgstr "Τελευταίες 7 ημέρες"
+
+#. translators: %s is a number of submissions
+#: views/dashboard-widget.php:58
+#, php-format
+msgid "Also refused %s repeat submission without using any API calls."
+msgid_plural "Also refused %s repeat submissions without using any API calls."
+msgstr[0] "Επίσης απορρίφθηκε %s επαναληπτική υποβολή χωρίς τη χρήση κλήσεων API."
+msgstr[1] "Επίσης απορρίφθηκαν %s επαναλαμβανόμενες υποβολές χωρίς τη χρήση κλήσεων API."
+
+#. translators: %s is the busiest day's number of checks
+#: views/dashboard-widget.php:75
+#, php-format
+msgid "Last 14 days. Most checks in one day: %s"
+msgstr "Τελευταίες 14 ημέρες. Ο μεγαλύτερος αριθμός ελέγχων σε μία ημέρα: %s"
+
+#: views/dashboard-widget.php:83
+msgid "Checks per day for the last 14 days, by result"
+msgstr "Έλεγχοι ανά ημέρα για τις τελευταίες 14 ημέρες, ανά αποτέλεσμα"
+
+#: views/dashboard-widget.php:103
+msgid "No submissions were checked in the last 14 days."
+msgstr "Δεν ελέγχθηκαν υποβολές τις τελευταίες 14 ημέρες."
+
+#: views/dashboard-widget.php:109
+msgctxt "heading; the most recent spam checks"
+msgid "Latest"
+msgstr "Πιο πρόσφατα"
+
+#: views/dashboard-widget.php:137
+msgid "View all activity"
+msgstr "Προβολή όλων των δραστηριοτήτων"
+
+#: views/dashboard-widget.php:139
+msgctxt "link to the settings page"
+msgid "Settings"
+msgstr "Ρυθμίσεις"
+
+#. translators: %s is the plugin name, SpamShield
+#: views/plugin-description.php:21
+#, php-format
+msgid "%s checks contact-form messages, comments, forum posts and new accounts for spam, without a CAPTCHA. Each one is sent to the SpamShield API, and the plugin acts on the answer: spam is refused, and a message it is not sure about is still delivered, marked so you read it carefully."
+msgstr "Το %s ελέγχει τα μηνύματα της φόρμας επικοινωνίας, τα σχόλια, τις αναρτήσεις στο φόρουμ και τους νέους λογαριασμούς για spam, χωρίς CAPTCHA. Κάθε ένα αποστέλλεται στο API του SpamShield και το πρόσθετο ενεργεί ανάλογα με την απάντηση: το spam απορρίπτεται, ενώ ένα μήνυμα για το οποίο δεν υπάρχει βεβαιότητα παραδίδεται κανονικά, με σχετική επισήμανση ώστε να το διαβάσετε προσεκτικά."
+
+#: views/plugin-description.php:24
+msgid "What it does"
+msgstr "Τι κάνει"
+
+#: views/plugin-description.php:27
+msgid "Works with Contact Form 7, GenerateBlocks Forms, Fluent Forms, Ninja Forms, Kadence Blocks, WPForms, Gravity Forms, Forminator, Elementor Pro, Beaver Builder, Spectra, Asgaros Forum, WordPress comments and account sign-ups."
+msgstr "Λειτουργεί με τα Contact Form 7, GenerateBlocks Forms, Fluent Forms, Ninja Forms, Kadence Blocks, WPForms, Gravity Forms, Forminator, Elementor Pro, Beaver Builder, Spectra, Asgaros Forum, καθώς και με τα σχόλια και τις εγγραφές λογαριασμών του WordPress."
+
+#: views/plugin-description.php:28
+msgid "Limits failed orders at the WooCommerce checkout, and can refuse checkouts from data centres, where card-testing bots run. This is off until you switch it on."
+msgstr "Περιορίζει τις αποτυχημένες παραγγελίες κατά την ολοκλήρωση της αγοράς στο WooCommerce και μπορεί να απορρίψει συναλλαγές που προέρχονται από κέντρα δεδομένων, όπου λειτουργούν bots που δοκιμάζουν κάρτες. Αυτή η λειτουργία είναι απενεργοποιημένη έως ότου την ενεργοποιήσετε."
+
+#: views/plugin-description.php:29
+msgid "Adds site-wide rules for countries, alphabets and data centres, all off until you choose them."
+msgstr "Προσθέτει κανόνες που ισχύουν σε ολόκληρο τον ιστότοπο για χώρες, αλφάβητα και κέντρα δεδομένων, οι οποίοι είναι απενεργοποιημένοι έως ότου τους επιλέξετε."
+
+#: views/plugin-description.php:30
+msgid "Keeps a list of what it checked and why, so a genuine message refused by mistake can be found and answered."
+msgstr "Διατηρεί κατάλογο με τα στοιχεία που έχει ελέγξει και τους λόγους, ώστε να είναι δυνατή η εύρεση και η απάντηση σε ένα γνήσιο μήνυμα που απορρίφθηκε κατά λάθος."
+
+#: views/plugin-description.php:39
+msgid "Before you start"
+msgstr "Πριν ξεκινήσετε"
+
+#: views/plugin-description.php:43
+msgid "You need a SpamShield API key, which starts with ss_. If the API cannot be reached, messages are delivered without being checked."
+msgstr "Χρειάζεστε ένα κλειδί API SpamShield, το οποίο ξεκινά με ss_. Εάν δεν είναι δυνατή η πρόσβαση στο API, τα μηνύματα παραδίδονται χωρίς να ελέγχονται."
+
+#: views/plugin-description.php:48
+msgid "What a visitor submits, and their IP address, is sent to the API to be checked. Mention this in your privacy policy."
+msgstr "Τα στοιχεία που υποβάλλει ένας επισκέπτης, καθώς και η διεύθυνση IP του, αποστέλλονται στο API για έλεγχο. Αναφέρετε αυτό το στοιχείο στην πολιτική απορρήτου σας."
+
+#: views/plugin-description.php:51
+msgid "Read the documentation"
+msgstr "Διαβάστε την τεκμηρίωση"
+
+#: views/settings-field.php:116
+msgid "This key is stored in the WordPress database. That works, but wp-config.php is a more robust place for it: every copy and backup of the database carries the key with it, so a staging site copied from this one would use it too."
+msgstr "Αυτό το κλειδί αποθηκεύεται στη βάση δεδομένων του WordPress. Αυτό λειτουργεί, αλλά το αρχείο wp-config.php αποτελεί πιο αξιόπιστη θέση για την αποθήκευσή του: κάθε αντίγραφο και αντίγραφο ασφαλείας της βάσης δεδομένων περιλαμβάνει το κλειδί, οπότε και ένας δοκιμαστικός ιστότοπος που θα αντιγραφεί από αυτόν εδώ θα το χρησιμοποιούσε επίσης."
+
+#. translators: %s is the plugin name, SpamShield
+#: views/settings-field.php:118
+#, php-format
+msgid "To move it, create a new key in your %s account and add it to wp-config.php like this. This page then offers to delete the stored key."
+msgstr "Για να το μετακινήσετε, δημιουργήστε ένα νέο κλειδί στον λογαριασμό σας %s και προσθέστε το στο αρχείο wp-config.php όπως φαίνεται εδώ. Στη συνέχεια, αυτή η σελίδα σας προσφέρει τη δυνατότητα να διαγράψετε το αποθηκευμένο κλειδί."
+
+#. translators: %s is the name of a wp-config.php constant
+#: views/settings-field.php:125
+#, php-format
+msgid "A key is also stored in the WordPress database, but %s in wp-config.php is the one in use. The stored key can, and should, be deleted: it stays in every copy and backup of the database."
+msgstr "Ένα κλειδί αποθηκεύεται επίσης στη βάση δεδομένων του WordPress, αλλά το %s στο αρχείο wp-config.php είναι αυτό που χρησιμοποιείται. Το αποθηκευμένο κλειδί μπορεί, και πρέπει, να διαγραφεί: παραμένει σε κάθε αντίγραφο και αντίγραφο ασφαλείας της βάσης δεδομένων."
+
+#: views/settings-field.php:126
+msgid "Delete the stored key"
+msgstr "Διαγραφή του αποθηκευμένου κλειδιού"
+
+#. translators: %s is the plugin name, SpamShield
+#: views/settings-field.php:138
+#, php-format
+msgid "You can save the key here now, and %s will use it. wp-config.php is a more robust place for it, though: every copy and backup of the database carries a stored key with it."
+msgstr "Μπορείτε να αποθηκεύσετε το κλειδί εδώ τώρα, και το %s θα το χρησιμοποιήσει. Ωστόσο, το wp-config.php είναι μια πιο αξιόπιστη θέση για αυτό: κάθε αντίγραφο και αντίγραφο ασφαλείας της βάσης δεδομένων περιλαμβάνει το αποθηκευμένο κλειδί."
+
+#: views/settings-field.php:139
+msgid "To use wp-config.php instead, add this line to it, above the line that says \"That's all, stop editing!\", and leave this field empty. If you save the key here, you can still move it later, but you will need to create a new key to do so."
+msgstr "Για να χρησιμοποιήσετε το αρχείο wp-config.php, προσθέστε αυτή τη γραμμή σε αυτό, πάνω από τη γραμμή που λέει «That's all, stop editing!», και αφήστε αυτό το πεδίο κενό. Αν αποθηκεύσετε το κλειδί εδώ, μπορείτε να το μετακινήσετε αργότερα, αλλά θα χρειαστεί να δημιουργήσετε ένα νέο κλειδί για να το κάνετε αυτό."
+
+#: views/settings-field.php:140
+msgctxt "button label; text was copied to the clipboard"
+msgid "Copied"
+msgstr "Αντιγράφηκε"
+
+#: views/settings-field.php:141
+msgctxt "verb; button label"
+msgid "Copy"
+msgstr "Αντιγραφή"
+
+#. translators: 1: the plugin name, SpamShield, 2: the older plugin's name, Spam Shield
+#: views/settings-page.php:39
+#, php-format
+msgid "The older %2$s plugin is still active, so %1$s is paused and checks nothing. Settings saved here take effect once it is deactivated."
+msgstr "Το παλαιότερο πρόσθετο %2$s εξακολουθεί να είναι ενεργό, οπότε το %1$s έχει τεθεί σε αναστολή και δεν ελέγχει τίποτα. Οι ρυθμίσεις που αποθηκεύονται εδώ θα τεθούν σε ισχύ μόλις απενεργοποιηθεί."
+
+#: views/settings-page.php:63
+msgid "Status"
+msgstr "Κατάσταση"
+
+#: views/settings-page.php:64
+msgid "Visitor addresses"
+msgstr "Διευθύνσεις επισκεπτών"
+
+#: views/settings-page.php:91
+msgid "Test connection"
+msgstr "Έλεγχος σύνδεσης"
+
+#: views/settings-page.php:99
+msgid "Connected."
+msgstr "Συνδεδεμένοι."
+
+#. translators: %s is the SpamShield account's name
+#: views/settings-page.php:101
+#, php-format
+msgid "Account: %s"
+msgstr "Λογαριασμός: %s"
+
+#. translators: 1: calls used today, 2: the daily allowance, 3: calls left
+#: views/settings-page.php:105
+#, php-format
+msgid "Quota: %1$s of %2$s used today, %3$s left."
+msgstr "Όριο: %1$s από %2$s χρησιμοποιήθηκαν σήμερα, %3$s απομένουν."
+
+#: views/settings-page.php:107
+msgid "Quota: no daily limit."
+msgstr "Όριο: χωρίς ημερήσιο όριο."
+
+#. translators: %s is a domain name
+#: views/settings-page.php:112
+#, php-format
+msgid "This site is recognised as %s."
+msgstr "Αυτός ο ιστότοπος αναγνωρίζεται ως %s."
+
+#. translators: %s is a domain name
+#: views/settings-page.php:115
+#, php-format
+msgid "This site (%s) is not attributed to a site in the account. Checks still work."
+msgstr "Αυτός ο ιστότοπος (%s) δεν αντιστοιχεί σε κανέναν ιστότοπο του λογαριασμού. Οι έλεγχοι εξακολουθούν να λειτουργούν κανονικά."
+
+#: views/settings-page.php:122
+msgid "The connection test failed."
+msgstr "Η δοκιμή σύνδεσης απέτυχε."
+
+#: views/settings-page.php:145
+msgid "Change them on the Protection tab"
+msgstr "Αλλάξτε τις ρυθμίσεις στην καρτέλα «Προστασία»"
+
+#. translators: %s is the plugin name, SpamShield
+#: views/settings-page.php:166
+#, php-format
+msgid "None of the plugins %s works with is installed."
+msgstr "Δεν είναι εγκατεστημένο κανένα από τα πρόσθετα με τα οποία λειτουργεί το %s."
+
+#: views/settings-page.php:182
+msgid "Not detected on this site"
+msgstr "Δεν εντοπίστηκε σε αυτόν τον ιστότοπο"

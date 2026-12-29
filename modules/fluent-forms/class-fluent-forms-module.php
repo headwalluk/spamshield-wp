@@ -269,7 +269,7 @@ class Fluent_Forms_Module extends Module {
 		$description = esc_html( sprintf( __( 'Checked by %2$s: %1$s.', 'spamshield-wp' ), $verdict_labels[ $verdict->get_verdict() ] ?? $verdict->get_verdict(), PLUGIN_NAME ) );
 
 		if ( $verdict->get_activity_id() > 0 ) {
-			$description .= sprintf( ' <a href="%s">%s</a>', esc_url( get_activity_entry_url( $verdict->get_activity_id() ) ), esc_html__( 'See the check', 'spamshield-wp' ) );
+			$description .= sprintf( ' <a href="%s">%s</a>', esc_url( get_activity_entry_url( $verdict->get_activity_id() ) ), esc_html_x( 'See the check', 'link; view the details of this spam check', 'spamshield-wp' ) );
 		}
 
 		return $description;

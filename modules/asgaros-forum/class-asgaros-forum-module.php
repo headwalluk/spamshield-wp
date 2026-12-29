@@ -67,7 +67,7 @@ class Asgaros_Forum_Module extends Module {
 	 * @return string The label.
 	 */
 	public function get_enabled_label(): string {
-		return __( 'Check new topics, replies and edits', 'spamshield-wp' );
+		return _x( 'Check new topics, replies and edits', 'setting switch; scan them for spam', 'spamshield-wp' );
 	}
 
 	/**
@@ -125,15 +125,15 @@ class Asgaros_Forum_Module extends Module {
 				'default' => false,
 				'label'   => __( 'Limit how many topics one member can start in a short time', 'spamshield-wp' ),
 				/* translators: %s is the plugin name, SpamShield */
-				'help'    => sprintf( __( 'Applies whatever %s thinks of the content, and uses none of your quota. Replies are not counted, and moderators are never limited. A guest, where the forum allows guests, is counted by address.', 'spamshield-wp' ), PLUGIN_NAME ),
+				'help'    => sprintf( __( 'The limit applies even to topics that %s would allow, and uses none of your quota. Replies are not counted, and moderators are never limited. If the forum allows guests, they are counted by IP address.', 'spamshield-wp' ), PLUGIN_NAME ),
 			),
 			'topic_limit_count'   => array(
 				'type'       => Option_Schema::TYPE_INT,
 				'default'    => 5,
 				'min'        => 0,
 				'max'        => 100,
-				'label'      => __( 'Most new topics per member', 'spamshield-wp' ),
-				'help'       => __( 'Recommended: 5. 0 switches the limit off.', 'spamshield-wp' ),
+				'label'      => _x( 'Most new topics per member', 'setting; the maximum number of topics allowed', 'spamshield-wp' ),
+				'help'       => __( 'The recommended limit is 5. To switch the limit off, enter 0.', 'spamshield-wp' ),
 				'depends_on' => 'topic_limit',
 			),
 			'topic_limit_minutes' => array(

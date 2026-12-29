@@ -71,7 +71,7 @@ class Wp_Comments_Module extends Module {
 	 * @return string The label.
 	 */
 	public function get_label(): string {
-		return _x( 'Comments', 'settings section heading; WordPress comments', 'spamshield-wp' );
+		return _x( 'Comments', 'settings section heading; readers\' comments under blog posts', 'spamshield-wp' );
 	}
 
 	/**
@@ -80,7 +80,7 @@ class Wp_Comments_Module extends Module {
 	 * @return string The label.
 	 */
 	public function get_enabled_label(): string {
-		return __( 'Check comments from visitors', 'spamshield-wp' );
+		return _x( 'Check comments from visitors', 'setting switch; scan them for spam', 'spamshield-wp' );
 	}
 
 	/**
@@ -130,7 +130,7 @@ class Wp_Comments_Module extends Module {
 			'block_url_field' => array(
 				'type'    => Option_Schema::TYPE_BOOL,
 				'default' => false,
-				'label'   => __( 'Treat comments that fill in the website field as spam', 'spamshield-wp' ),
+				'label'   => _x( 'Treat comments that fill in the website field as spam', 'setting switch; comments whose author entered a website address', 'spamshield-wp' ),
 				/* translators: %s is the plugin name, SpamShield */
 				'help'    => sprintf( __( 'Real commenters rarely give a website, and spammers nearly always do. A comment with one goes straight to the Spam list, and its sender\'s address is reported to %s as a spammer.', 'spamshield-wp' ), PLUGIN_NAME ),
 			),

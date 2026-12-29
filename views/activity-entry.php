@@ -78,7 +78,7 @@ printf( '<div class="spamshield-message">%s</div>', '' !== $entry['body'] ? esc_
 $spamshield_fields = is_array( $spamshield_details['fields'] ?? null ) ? $spamshield_details['fields'] : array();
 
 if ( ! empty( $spamshield_fields ) ) {
-	printf( '<h2>%s</h2>', esc_html__( 'Other fields', 'spamshield-wp' ) );
+	printf( '<h2>%s</h2>', esc_html_x( 'Other fields', 'heading; the other fields of a web form', 'spamshield-wp' ) );
 	echo '<table class="widefat striped spamshield-detail" role="presentation"><tbody>';
 
 	foreach ( $spamshield_fields as $spamshield_field_name => $spamshield_field_value ) {

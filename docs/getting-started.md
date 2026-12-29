@@ -65,7 +65,7 @@ Then press **Test connection** on the General tab. When it works, it shows:
 > - Quota: 12 of 1,000 used today, 988 left.
 > - This site is recognised as example.com.
 
-The quota line reads "Quota: unmetered." on an account with no daily limit. The last line may say the
+The quota line reads "Quota: no daily limit." on an account with no daily limit. The last line may say the
 site "is not attributed to a site in the account. Checks still work." That only affects how the
 account groups its checks, so there is nothing to fix.
 

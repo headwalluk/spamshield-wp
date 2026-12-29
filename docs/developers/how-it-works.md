@@ -67,7 +67,10 @@ server's configuration before relying on any address-based rule.
 - **Comment meta:** the classification id and Activity entry on a checked comment
 - **Order meta:** `_spamshield_ip`, the address SpamShield resolved, on WooCommerce checkout
   orders. WooCommerce's own record of the customer's address believes forwarding headers, so
-  the failed-order limit counts this instead. Erased with the order's personal data
+  the failed-order limit counts this instead. Erased with the order's personal data, even while the
+  WooCommerce module is off
+- **Form entries:** the verdict on a Ninja Forms submission (`spamshield_check`), and on a Gravity
+  Forms entry SpamShield wasn't sure about (`spamshield_verdict`)
 
 Deleting the plugin removes all of it, on every site of a network that asked for it, only when
 **Delete all SpamShield data** is ticked on the Advanced tab.

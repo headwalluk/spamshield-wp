@@ -24,7 +24,7 @@ printf(
 printf( '<h4>%s</h4>', esc_html__( 'What it does', 'spamshield-wp' ) );
 
 $spamshield_features = array(
-	__( 'Works with Contact Form 7, GenerateBlocks Forms, Fluent Forms, Ninja Forms, Kadence Blocks, Asgaros Forum, WordPress comments and account sign-ups.', 'spamshield-wp' ),
+	__( 'Works with Contact Form 7, GenerateBlocks Forms, Fluent Forms, Ninja Forms, Kadence Blocks, WPForms, Gravity Forms, Forminator, Elementor Pro, Beaver Builder, Spectra, Asgaros Forum, WordPress comments and account sign-ups.', 'spamshield-wp' ),
 	__( 'Limits failed orders at the WooCommerce checkout, and can refuse checkouts from data centres, where card-testing bots run. This is off until you switch it on.', 'spamshield-wp' ),
 	__( 'Adds site-wide rules for countries, alphabets and data centres, all off until you choose them.', 'spamshield-wp' ),
 	__( 'Keeps a list of what it checked and why, so a genuine message refused by mistake can be found and answered.', 'spamshield-wp' ),

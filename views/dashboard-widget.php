@@ -22,7 +22,7 @@ if ( $is_passive ) {
 	/* translators: %s is the older plugin's name, Spam Shield */
 	printf( '<p class="spamshield-widget-notice is-warning">%s</p>', esc_html( sprintf( __( 'Paused: the older %s plugin is still active.', 'spamshield-wp' ), SpamShield_WP\LEGACY_PLUGIN_NAME ) ) );
 } elseif ( '' !== $health_problem ) {
-	printf( '<p class="spamshield-widget-notice is-error"><strong>%s</strong> %s</p>', esc_html__( 'Not checking:', 'spamshield-wp' ), esc_html( $health_problem ) );
+	printf( '<p class="spamshield-widget-notice is-error"><strong>%s</strong> %s</p>', esc_html_x( 'Not checking:', 'status; the plugin is not scanning for spam at the moment, followed by the reason', 'spamshield-wp' ), esc_html( $health_problem ) );
 } else {
 	// Working normally.
 }
@@ -72,7 +72,7 @@ foreach ( array( SpamShield_WP\Activity_Log::VIEW_BLOCKED, SpamShield_WP\Activit
 printf(
 	'<li class="spamshield-legend-title">%s</li>',
 	/* translators: %s is the busiest day's number of checks */
-	esc_html( sprintf( __( 'Last 14 days, busiest day %s', 'spamshield-wp' ), number_format_i18n( (int) $chart['peak'] ) ) )
+	esc_html( sprintf( __( 'Last 14 days. Most checks in one day: %s', 'spamshield-wp' ), number_format_i18n( (int) $chart['peak'] ) ) )
 );
 echo '</ul>';
 
@@ -100,13 +100,13 @@ printf( '<text class="spamshield-axis" x="%d" y="%d" text-anchor="end">%s</text>
 echo '</svg>';
 
 if ( $chart['is_empty'] ) {
-	printf( '<p class="spamshield-chart-empty">%s</p>', esc_html__( 'Nothing checked in the last 14 days.', 'spamshield-wp' ) );
+	printf( '<p class="spamshield-chart-empty">%s</p>', esc_html__( 'No submissions were checked in the last 14 days.', 'spamshield-wp' ) );
 }
 
 echo '</div>';
 
 if ( ! empty( $recent_entries ) ) {
-	printf( '<h3 class="spamshield-widget-heading">%s</h3>', esc_html__( 'Latest', 'spamshield-wp' ) );
+	printf( '<h3 class="spamshield-widget-heading">%s</h3>', esc_html_x( 'Latest', 'heading; the most recent spam checks', 'spamshield-wp' ) );
 	echo '<ul class="spamshield-recent">';
 
 	foreach ( $recent_entries as $spamshield_entry ) {

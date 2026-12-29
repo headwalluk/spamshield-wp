@@ -11,11 +11,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Messages SpamShield is not sure about now arrive with `[Please check]` at the start of the subject, not `[Possible spam]`. They may well be genuine, and the old wording invited people to skip them. A prefix saved on the General tab is kept. If you have a mail filter that looks for `[Possible spam]`, update it, or enter the old prefix on the General tab
 - **The module API is fixed from 3.1.0.** It gains `register_clean_up_hooks()`, for erasing what a module has stored even while it is switched off
 - A contact form with no text to check, only choices such as tick boxes, is let through without a check. It was sent to the API as an empty message, which counts against the sender
+- "Visit plugin site" on the Plugins screen goes to the plugin's guide at spamshield.cloud
 - Activity and the Dashboard widget use SpamShield's own colours: pink for blocked, yellow for uncertain, blue for allowed. Red is kept for faults
 
 ### Added
 
 - **Modules for six more form plugins:** WPForms, Gravity Forms, Forminator, Elementor Pro, Beaver Builder (with Ultimate Addons for Beaver Builder) and Spectra. With these, every form plugin the older Spam Shield worked with is covered, except Multi Contact Bubble. Each is on by default, and starts checking as soon as you update if its plugin is active. Elementor 4's new form element is checked too, which the older plugin didn't do
+- **Translations** into French, German, Spanish, Dutch, Italian, Polish and Greek, with British English. Machine-translated, then checked for mistranslated terms
 - **View details** on the Plugins screen shows a description, a banner and the changelog, and the Updates screen shows an icon
 - An update that needs a newer WordPress or PHP than the site has is no longer installed automatically
 - Documentation for site owners: every setting, what each module checks, and troubleshooting. A security policy says how to report a vulnerability
