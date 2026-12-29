@@ -272,13 +272,21 @@ class Woocommerce_Module extends Module {
 
 		add_action( 'woocommerce_checkout_create_order', array( $this, 'record_order_ip' ) );
 		add_action( 'woocommerce_store_api_checkout_update_order_meta', array( $this, 'record_order_ip' ) );
-		add_action( 'woocommerce_privacy_remove_order_personal_data', array( $this, 'erase_order_ip' ) );
 
 		add_action( 'template_redirect', array( $this, 'check_payment_method_page' ) );
 		add_filter( 'woocommerce_add_payment_method_form_is_valid', array( $this, 'filter_payment_method_form' ), 20 );
 
 		// On init, so a theme's spamshield_woocommerce_payment_method_actions callback is in place.
 		add_action( 'init', array( $this, 'add_payment_method_action_hooks' ), 20 );
+	}
+
+	/**
+	 * Erase the address kept on an order with the order's personal data, whether or not the module is on.
+	 *
+	 * @since 3.1.0
+	 */
+	public function register_clean_up_hooks(): void {
+		add_action( 'woocommerce_privacy_remove_order_personal_data', array( $this, 'erase_order_ip' ) );
 	}
 
 	/**

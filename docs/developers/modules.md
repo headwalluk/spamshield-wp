@@ -1,11 +1,10 @@
 # Writing a module
 
-> **Provisional until 3.1.** The hooks and public functions in
-> [hooks-and-filters.md](hooks-and-filters.md) are fixed from 3.0.0. The module API described
-> here (the `Module` base class, `Submission`, `Verdict` and the registration action) may still
-> change before 3.1. A breaking change raises `MODULE_API_VERSION`, and core then ignores a
-> module written against a version it no longer supports, with a warning in the PHP error log,
-> rather than running it half-working.
+> **Fixed from 3.1.0.** The module API described here is the `Module` base class, `Submission`,
+> `Verdict` and the registration action. Anything a module written for 3.1 relies on keeps
+> working; new methods come with a default. If a breaking change is ever needed it raises
+> `MODULE_API_VERSION`, and core then ignores a module written against a version it no longer
+> supports, with a warning in the PHP error log, rather than running it half-working.
 
 A **module** connects one plugin (a form plugin, a forum, a shop) to SpamShield's core. The
 module knows its plugin's hooks and data; core does everything else: the API, the visitor's
@@ -46,6 +45,10 @@ passes them all:
 | It is switched on in SpamShield's settings | Only its switch is shown; no hooks |
 | Every API kind it sends is served by the API server | Stands down with a notice; your plugin works unprotected, never blocked |
 | SpamShield isn't paused for the older plugin | No hooks for any module |
+
+`register_clean_up_hooks()` is the exception: it is called whenever the module's plugin is
+available, even while the module is switched off or SpamShield is paused. See
+[Cleaning up stored data](#cleaning-up-stored-data).
 
 ## The module class
 
@@ -120,6 +123,7 @@ class Acme_Forms_SpamShield_Module extends \SpamShield_WP\Module {
 | `get_option_schema()` | Its settings, below |
 | `get_flood( Submission )` | The flood counter for a submission, or null to count nothing. Default: the kind's limit |
 | `register_hooks()` | Adds its plugin's hooks. Called only when every check above passes |
+| `register_clean_up_hooks()` | Adds the hooks that erase what it has stored. Called even while the module is off. Default: none |
 
 ### What core gives a module
 
@@ -134,6 +138,22 @@ class Acme_Forms_SpamShield_Module extends \SpamShield_WP\Module {
 
 A module never reads its settings with `get_option()`, never calls the API and never works out
 the visitor's address itself.
+
+A contact message with no text in its body, subject or fields (a form of only choices, say) isn't
+sent to the API: `check()` returns an unchecked verdict with the reason `no-text`, and the message
+goes through.
+
+### Cleaning up stored data
+
+If a module stores anything about a visitor with its plugin's data, a request to erase that person's
+data has to work whether or not the module is still switched on. Add those hooks in
+`register_clean_up_hooks()`, and nothing else: it must not check, refuse or change a submission.
+
+```php
+public function register_clean_up_hooks(): void {
+	add_action( 'acme_forms_erase_entry', array( $this, 'erase_stored_address' ) );
+}
+```
 
 ## Settings
 

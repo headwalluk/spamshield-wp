@@ -42,6 +42,13 @@ class Elementor_Pro_Module extends Contact_Message_Module {
 	private const EMAIL_ACTION_SUFFIXES = array( '', '_2' );
 
 	/**
+	 * The reference stem of the atomic form last checked. Its email filter isn't told the form.
+	 *
+	 * @var string
+	 */
+	private string $atomic_stem = '';
+
+	/**
 	 * Get the module id.
 	 *
 	 * @return string The id.
@@ -96,7 +103,7 @@ class Elementor_Pro_Module extends Contact_Message_Module {
 		add_action( 'elementor_pro/forms/validation', array( $this, 'check_form_submission' ), 20, 2 );
 		add_filter( 'elementor_pro/forms/record/actions_before', array( $this, 'prefix_email_actions' ), 20 );
 		add_filter( 'elementor_pro/atomic_forms/spam_check', array( $this, 'filter_atomic_spam_check' ), 20, 4 );
-		add_filter( 'elementor_pro/atomic_forms/email_headers', array( $this, 'prefix_atomic_email' ), 20 );
+		add_filter( 'elementor_pro/atomic_forms/email_headers', array( $this, 'prefix_atomic_email' ), PHP_INT_MAX );
 	}
 
 	/**
@@ -115,6 +122,8 @@ class Elementor_Pro_Module extends Contact_Message_Module {
 	 * @param mixed $ajax_handler The Ajax_Handler; its errors are the ones found so far.
 	 */
 	public function check_form_submission( mixed $form_record, mixed $ajax_handler ): void {
+		$this->begin_submission();
+
 		if ( ! is_object( $form_record ) || ! is_object( $ajax_handler ) || ! empty( $ajax_handler->errors ) ) {
 			return;
 		}
@@ -136,13 +145,16 @@ class Elementor_Pro_Module extends Contact_Message_Module {
 	 * @return mixed The record.
 	 */
 	public function prefix_email_actions( mixed $form_record ): mixed {
-		if ( $this->is_neutral_delivery() && is_object( $form_record ) ) {
+		if ( is_object( $form_record ) && $this->is_neutral_delivery( sprintf( 'el-%s', sanitize_key( (string) $form_record->get_form_settings( 'id' ) ) ) ) ) {
 			$form_settings = (array) $form_record->get( 'form_settings' );
 
 			foreach ( self::EMAIL_ACTION_SUFFIXES as $action_suffix ) {
 				$subject_key = 'email_subject' . $action_suffix;
 
-				if ( is_string( $form_settings[ $subject_key ] ?? null ) && '' !== $this->get_first_valid_email( $this->get_email_recipients( $form_record, $action_suffix ) ) ) {
+				$copies     = array_filter( array( $form_settings[ 'email_to_cc' . $action_suffix ] ?? '', $form_settings[ 'email_to_bcc' . $action_suffix ] ?? '' ), 'is_string' );
+				$recipients = $this->get_email_recipients( $form_record, $action_suffix ) . ',' . implode( ',', $copies );
+
+				if ( is_string( $form_settings[ $subject_key ] ?? null ) && $this->is_site_only( $recipients, $form_record->replace_setting_shortcodes( $recipients ) ) ) {
 					$form_settings[ $subject_key ] = $this->add_neutral_prefix( $form_settings[ $subject_key ] );
 				}
 			}
@@ -163,6 +175,8 @@ class Elementor_Pro_Module extends Contact_Message_Module {
 	 * @return mixed True to refuse it.
 	 */
 	public function filter_atomic_spam_check( mixed $is_spam, mixed $form_fields, mixed $widget_settings, mixed $post_id ): mixed {
+		$this->begin_submission();
+
 		if ( true === $is_spam || ! is_array( $form_fields ) || ! is_numeric( $post_id ) ) {
 			return $is_spam;
 		}
@@ -177,7 +191,9 @@ class Elementor_Pro_Module extends Contact_Message_Module {
 			);
 		}
 
-		return $this->check_message( $checked_fields, sprintf( 'el-atomic-%d', (int) $post_id ), array( 'post' => (int) $post_id ) );
+		$this->atomic_stem = sprintf( 'el-atomic-%d', (int) $post_id );
+
+		return $this->check_message( $checked_fields, $this->atomic_stem, array( 'post' => (int) $post_id ) );
 	}
 
 	/**
@@ -187,8 +203,9 @@ class Elementor_Pro_Module extends Contact_Message_Module {
 	 * @return mixed The headers, unchanged.
 	 */
 	public function prefix_atomic_email( mixed $email_headers ): mixed {
-		if ( $this->is_neutral_delivery() ) {
-			$this->prefix_next_mail();
+		if ( $this->is_neutral_delivery( $this->atomic_stem ) ) {
+			// Elementor passes these headers straight to wp_mail().
+			$this->prefix_form_mail( fn( $mail_atts ) => ( $mail_atts['headers'] ?? null ) === $email_headers );
 		}
 
 		return $email_headers;

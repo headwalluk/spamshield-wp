@@ -243,6 +243,7 @@ const VERDICT_REASON_DATA_CENTRE      = 'data-centre';
 const VERDICT_REASON_FLOOD            = 'flood';
 const VERDICT_REASON_COUNTRY          = 'country';
 const VERDICT_REASON_NO_ADDRESS       = 'no-address';
+const VERDICT_REASON_NO_TEXT          = 'no-text';
 const VERDICT_REASON_FAILED_ORDERS    = 'failed-orders';
 
 /**

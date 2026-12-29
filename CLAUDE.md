@@ -12,8 +12,8 @@ Public on github.com (`headwalluk/spamshield-wp`) from 3.0.0 (first published as
 earlier history. `dev-notes/` and `code-analysis/` are untracked here; `dev-notes/` is its own
 private repository. Releases are a `v*.*.*` tag push, which builds the zip and the GitHub
 release (`.github/workflows/release.yml`); sites update through the in-plugin GitHub updater.
-The module API (`docs/developers/modules.md`) is provisional until 3.1; the hooks and public
-functions are fixed from 3.0.0. Versions follow the API generation: 2.x was the older
+The module API (`docs/developers/modules.md`) is fixed from 3.1.0; the hooks and public
+functions from 3.0.0. Versions follow the API generation: 2.x was the older
 `spam-shield` plugin, so this one starts at 3.0.0 and reads as the newer on the Plugins screen.
 
 ## Project tracking

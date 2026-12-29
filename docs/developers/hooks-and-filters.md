@@ -1,8 +1,7 @@
 # Hooks, filters and functions
 
 Everything here is a public contract from 3.0.0: it is added to, never changed or renamed
-without a deprecation period. The module API, in [modules.md](modules.md), is provisional
-until 3.1.
+without a deprecation period. The module API, in [modules.md](modules.md), is fixed from 3.1.0.
 
 ## Public functions
 

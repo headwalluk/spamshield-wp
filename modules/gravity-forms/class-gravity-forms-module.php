@@ -129,16 +129,20 @@ class Gravity_Forms_Module extends Contact_Message_Module {
 	 * @return mixed The result.
 	 */
 	public function filter_validation( mixed $validation_result, mixed $context = '' ): mixed {
-		$form = is_array( $validation_result ) && is_array( $validation_result['form'] ?? null ) ? $validation_result['form'] : array();
+		$form    = is_array( $validation_result ) && is_array( $validation_result['form'] ?? null ) ? $validation_result['form'] : array();
+		$form_id = (int) ( $form['id'] ?? 0 );
+
+		if ( self::CONTEXT_VALIDATE_ONLY !== $context ) {
+			$this->begin_submission();
+			unset( $this->refusals[ $form_id ] );
+		}
 
 		if ( empty( $form['id'] ) || empty( $validation_result['is_valid'] ) || self::CONTEXT_VALIDATE_ONLY === $context || ! \GFFormDisplay::is_last_page( $form ) || ! empty( \GFCommon::get_fields_by_type( $form, array( 'product' ) ) ) ) {
 			return $validation_result;
 		}
 
-		$form_id        = (int) $form['id'];
 		$checked_fields = $this->read_fields( $form );
 		$updated_result = $validation_result;
-		unset( $this->refusals[ $form_id ] );
 
 		if ( $this->check_message( $checked_fields, sprintf( 'gf-%d', $form_id ), array( 'form' => $form_id ) ) ) {
 			$recipients                 = array_map( fn( $notification ) => is_array( $notification ) ? $this->get_recipient_setting( $notification ) : '', is_array( $form['notifications'] ?? null ) ? $form['notifications'] : array() );
@@ -168,8 +172,11 @@ class Gravity_Forms_Module extends Contact_Message_Module {
 	 * @param mixed $entry The entry.
 	 */
 	public function record_neutral_verdict( mixed $entry ): void {
-		if ( $this->is_neutral_delivery() && is_array( $entry ) && ! empty( $entry['id'] ) ) {
-			gform_update_meta( (int) $entry['id'], META_GRAVITY_FORMS_VERDICT, VERDICT_NEUTRAL );
+		if ( is_array( $entry ) && ! empty( $entry['id'] ) && $this->is_neutral_delivery( sprintf( 'gf-%d', (int) ( $entry['form_id'] ?? 0 ) ) ) ) {
+			gform_update_meta( (int) $entry['id'], META_GRAVITY_FORMS_VERDICT, VERDICT_NEUTRAL, (int) $entry['form_id'] );
+
+			// Used once: another entry for the form needs its own check.
+			$this->begin_submission();
 		}
 	}
 
@@ -184,13 +191,32 @@ class Gravity_Forms_Module extends Contact_Message_Module {
 	public function filter_notification( mixed $notification, mixed $form, mixed $entry ): mixed {
 		$updated_notification = $notification;
 
-		if ( is_array( $notification ) && is_string( $notification['subject'] ?? null ) && is_array( $entry ) && ! empty( $entry['id'] ) && '' !== $this->get_first_valid_email( $this->get_recipient_setting( $notification ) ) ) {
-			$is_neutral = VERDICT_NEUTRAL === gform_get_meta( (int) $entry['id'], META_GRAVITY_FORMS_VERDICT );
+		if ( is_array( $notification ) && is_string( $notification['subject'] ?? null ) && is_array( $form ) && is_array( $entry ) && ! empty( $entry['id'] ) && VERDICT_NEUTRAL === gform_get_meta( (int) $entry['id'], META_GRAVITY_FORMS_VERDICT ) ) {
+			$recipients = implode( ',', array_filter( array( $this->get_recipient_setting( $notification ), (string) ( $notification['cc'] ?? '' ), (string) ( $notification['bcc'] ?? '' ) ) ) );
 
-			$updated_notification['subject'] = $is_neutral ? $this->add_neutral_prefix( $notification['subject'] ) : $notification['subject'];
+			// A notification to an email field names the field; the rest may hold merge tags.
+			$to_field = 'field' === ( $notification['toType'] ?? '' ) ? (string) ( ! empty( $notification['toField'] ) ? $notification['toField'] : ( $notification['to'] ?? '' ) ) : '';
+			$resolved = \GFCommon::replace_variables( $recipients, $form, $entry, false, false, false, 'text' ) . ',' . ( '' !== $to_field ? (string) rgar( $entry, $to_field ) : '' );
+
+			if ( $this->is_site_only( $recipients, $resolved, $this->get_entry_addresses( $form, $entry ) ) ) {
+				$updated_notification['subject'] = $this->add_neutral_prefix( $notification['subject'] );
+			}
 		}
 
 		return $updated_notification;
+	}
+
+	/**
+	 * Get the addresses the visitor typed, from the entry: the notification may be sent in a later request.
+	 *
+	 * @param array<string,mixed>     $form  The form.
+	 * @param array<int|string,mixed> $entry The entry.
+	 * @return array<int,string> The addresses.
+	 */
+	private function get_entry_addresses( array $form, array $entry ): array {
+		$email_fields = \GFCommon::get_fields_by_type( $form, array( 'email' ) );
+
+		return $this->parse_addresses( array_map( fn( $email_field ) => (string) rgar( $entry, (string) $email_field->id ), $email_fields ) );
 	}
 
 	/**

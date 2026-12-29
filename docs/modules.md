@@ -32,6 +32,9 @@ Messages are checked before any email is sent. Spam is refused and the visitor i
 wasn't sent. If SpamShield isn't sure, the message is delivered
 [with a subject prefix](configuration.md#messages-spamshield-isnt-sure-about).
 
+A form with no text in it, only choices such as tick boxes, has nothing to check, so it is let
+through.
+
 Each has the same settings:
 
 | Setting | Default | What it does |

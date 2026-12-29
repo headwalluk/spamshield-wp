@@ -307,6 +307,8 @@ class Verdict {
 		} elseif ( VERDICT_REASON_INACTIVE === $this->reason ) {
 			/* translators: 1: the plugin name, SpamShield, 2: the older plugin's name, Spam Shield */
 			$explanation = sprintf( __( '%1$s was paused while the older %2$s plugin was active.', 'spamshield-wp' ), PLUGIN_NAME, LEGACY_PLUGIN_NAME );
+		} elseif ( VERDICT_REASON_NO_TEXT === $this->reason ) {
+			$explanation = __( 'The form had no text to check, only choices or links.', 'spamshield-wp' );
 		} elseif ( VERDICT_REASON_NO_ADDRESS === $this->reason ) {
 			$explanation = __( 'The visitor\'s address could not be worked out, so there was nothing to check.', 'spamshield-wp' );
 		} elseif ( VERDICT_REASON_FILTERED === $this->reason ) {

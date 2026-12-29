@@ -62,6 +62,16 @@ class Api_Client {
 	}
 
 	/**
+	 * Get a one-way fingerprint of the API key, to tell which key a cached answer came from.
+	 *
+	 * @since 3.1.0
+	 * @return string The fingerprint, or an empty string without a key.
+	 */
+	public function get_key_fingerprint(): string {
+		return null === $this->api_key ? '' : substr( wp_hash( 'spamshield-key|' . $this->api_key ), 0, 16 );
+	}
+
+	/**
 	 * Check that the server is up. No key needed.
 	 *
 	 * @return Api_Result The result.

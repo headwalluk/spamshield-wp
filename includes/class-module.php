@@ -85,6 +85,16 @@ abstract class Module {
 	abstract public function register_hooks(): void;
 
 	/**
+	 * Add the hooks that clean up what the module has stored, such as erasing personal data on request.
+	 *
+	 * Called whenever the host is available, even while the module is switched off or paused.
+	 *
+	 * @since 3.1.0
+	 */
+	public function register_clean_up_hooks(): void {
+	}
+
+	/**
 	 * Check whether the module is on until the site switches it off.
 	 *
 	 * @return bool True for message-checking modules; anything that can block a sale says false.

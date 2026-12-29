@@ -91,7 +91,7 @@ class Beaver_Builder_Module extends Contact_Message_Module {
 	 * Add the Beaver Builder hooks.
 	 */
 	public function register_hooks(): void {
-		add_action( 'fl_module_contact_form_before_send', array( $this, 'check_contact_form' ) );
+		add_action( 'fl_module_contact_form_before_send', array( $this, 'check_contact_form' ), PHP_INT_MAX, 3 );
 		add_filter( 'uabb_from_email', array( $this, 'check_uabb_contact_form' ) );
 	}
 
@@ -108,19 +108,23 @@ class Beaver_Builder_Module extends Contact_Message_Module {
 	 * Check Beaver Builder's contact form as it is about to be emailed.
 	 *
 	 * @param mixed $mail_recipient The address the form sends to.
+	 * @param mixed $mail_subject   The email's subject.
+	 * @param mixed $mail_message   The email's text.
 	 */
-	public function check_contact_form( mixed $mail_recipient ): void {
+	public function check_contact_form( mixed $mail_recipient, mixed $mail_subject = '', mixed $mail_message = '' ): void {
 		$checked_fields = $this->read_fields();
+		$reference_stem = 'bb-' . $this->get_node_id();
 
-		if ( $this->check_message( $checked_fields, 'bb-' . $this->get_node_id(), array( 'form' => $this->get_node_id() ) ) ) {
+		if ( $this->check_message( $checked_fields, $reference_stem, array( 'form' => $this->get_node_id() ) ) ) {
 			wp_send_json_error(
 				array(
 					'error'   => true,
 					'message' => $this->build_message_refusal( $checked_fields, (string) $mail_recipient ),
 				)
 			);
-		} elseif ( $this->is_neutral_delivery() ) {
-			$this->prefix_next_mail();
+		} elseif ( $this->is_neutral_delivery( $reference_stem ) ) {
+			// Beaver Builder passes these straight to wp_mail().
+			$this->prefix_form_mail( fn( $mail_atts ) => array( $mail_recipient, $mail_subject, $mail_message ) === array( $mail_atts['to'] ?? null, $mail_atts['subject'] ?? null, $mail_atts['message'] ?? null ) );
 		} else {
 			// Delivered as it is.
 		}
@@ -133,7 +137,9 @@ class Beaver_Builder_Module extends Contact_Message_Module {
 	 * @return mixed The address, unchanged.
 	 */
 	public function check_uabb_contact_form( mixed $from_email ): mixed {
-		if ( $this->check_message( $this->read_fields(), 'uabb-' . $this->get_node_id(), array( 'form' => $this->get_node_id() ) ) ) {
+		$reference_stem = 'uabb-' . $this->get_node_id();
+
+		if ( $this->check_message( $this->read_fields(), $reference_stem, array( 'form' => $this->get_node_id() ) ) ) {
 			wp_send_json(
 				array(
 					'error'   => true,
@@ -141,13 +147,28 @@ class Beaver_Builder_Module extends Contact_Message_Module {
 					'message' => sprintf( __( 'Refused by %s.', 'spamshield-wp' ), PLUGIN_NAME ),
 				)
 			);
-		} elseif ( $this->is_neutral_delivery() ) {
-			$this->prefix_next_mail();
+		} elseif ( $this->is_neutral_delivery( $reference_stem ) ) {
+			$reply_to = $this->get_uabb_reply_to();
+			$this->prefix_form_mail( fn( $mail_atts ) => is_array( $mail_atts['headers'] ?? null ) && in_array( $reply_to, $mail_atts['headers'], true ) );
 		} else {
 			// Delivered as it is.
 		}
 
 		return $from_email;
+	}
+
+	/**
+	 * Get the Reply-To header UABB is about to put on the form's email, written as UABB writes it.
+	 *
+	 * @return string The header.
+	 */
+	private function get_uabb_reply_to(): string {
+		// phpcs:disable WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.MissingUnslash -- The host verified its nonce, and doesn't unslash these.
+		$sender_name  = isset( $_POST['name'] ) ? sanitize_text_field( $_POST['name'] ) : '';
+		$sender_email = isset( $_POST['email'] ) ? sanitize_text_field( $_POST['email'] ) : '';
+		// phpcs:enable WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.MissingUnslash
+
+		return 'Reply-To:' . $sender_name . ' <' . $sender_email . '>';
 	}
 
 	/**

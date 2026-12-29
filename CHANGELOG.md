@@ -9,6 +9,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ### Changed
 
 - Messages SpamShield is not sure about now arrive with `[Please check]` at the start of the subject, not `[Possible spam]`. They may well be genuine, and the old wording invited people to skip them. A prefix saved on the General tab is kept. If you have a mail filter that looks for `[Possible spam]`, update it, or enter the old prefix on the General tab
+- **The module API is fixed from 3.1.0.** It gains `register_clean_up_hooks()`, for erasing what a module has stored even while it is switched off
+- A contact form with no text to check, only choices such as tick boxes, is let through without a check. It was sent to the API as an empty message, which counts against the sender
 - Activity and the Dashboard widget use SpamShield's own colours: pink for blocked, yellow for uncertain, blue for allowed. Red is kept for faults
 
 ### Added
@@ -22,6 +24,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - WordPress comments, Asgaros Forum posts and Kadence Advanced Form messages were checked and kept in Activity with a backslash before every quote mark (`I\'m`), because those plugins hand their text over still slashed. They are now sent and stored as written. Entries already in Activity keep their backslashes until they are pruned
 - On multisite, checks on a site were missing from its Activity until someone opened that site's admin area
+- WooCommerce's personal-data erasure left the visitor's address, kept by the checkout module, on an order if the module had since been switched off. It is now erased either way
+- Submissions counted towards the flood limit while the API had their kind of check switched off, so visitors could be refused as a flood when it came back
+- An IP lookup answer is matched to its address, not to its place in the list, so a short or reordered answer can't be given to the wrong visitor
+- On sites with a persistent object cache, IP lookups made with an old API key were still used for a few minutes after the key changed
 - The two warnings about a proxy hiding visitors' addresses pointed to the wrong menu. The trusted proxy is under SpamShield → Settings → Advanced
 
 ## [3.0.0] - 2026-11-29

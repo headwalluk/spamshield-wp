@@ -106,6 +106,10 @@ class Module_Registry {
 		foreach ( $this->modules as $module_id => $module ) {
 			$this->statuses[ $module_id ] = $this->evaluate( $module, $is_passive );
 
+			if ( MODULE_STATUS_HOST_MISSING !== $this->statuses[ $module_id ] ) {
+				$this->add_clean_up_hooks( $module );
+			}
+
 			if ( MODULE_STATUS_ACTIVE === $this->statuses[ $module_id ] ) {
 				$this->start( $module );
 			}
@@ -254,6 +258,20 @@ class Module_Registry {
 		}
 
 		return ! empty( $unavailable_kinds );
+	}
+
+	/**
+	 * Call a module's register_clean_up_hooks(), logging a failure instead of taking the site down.
+	 *
+	 * @since 3.1.0
+	 * @param Module $module The module.
+	 */
+	private function add_clean_up_hooks( Module $module ): void {
+		try {
+			$module->register_clean_up_hooks();
+		} catch ( \Throwable $thrown_error ) {
+			write_log( LOG_LEVEL_ERROR, sprintf( 'Module %s could not add its clean-up hooks: %s in %s:%d', $module->get_id(), $thrown_error->getMessage(), $thrown_error->getFile(), $thrown_error->getLine() ) );
+		}
 	}
 
 	/**

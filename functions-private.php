@@ -222,8 +222,8 @@ function delete_transients_with_prefix( string $transient_prefix ): void {
  * Forget everything learned from the API server: its caches and the health record.
  *
  * Called when the API server or the stored key changes, so no answer, back-off or failure
- * from the old one carries over. IP reputation entries also carry their server, so ones a
- * sweep can't reach are ignored.
+ * from the old one carries over. IP reputation entries also carry their server and a fingerprint
+ * of their key, so ones a sweep can't reach are ignored.
  *
  * @since 0.3.0
  * @param string $change_description What changed, for the log, such as "API server".

@@ -40,18 +40,25 @@ abstract class Contact_Message_Module extends Module {
 	private const RESERVED_FIELD_KEYS = array( 'name', 'email', 'subject', 'url', 'title' );
 
 	/**
-	 * Whether the message last checked is being delivered with a neutral verdict.
+	 * The reference stem of the current submission, when it is being delivered with a neutral verdict; else empty.
 	 *
-	 * @var bool
+	 * @var string
 	 */
-	private bool $is_neutral_delivery = false;
+	private string $neutral_stem = '';
 
 	/**
-	 * The email addresses typed into the message last checked, in lower case.
+	 * The email addresses typed into the current submission, in lower case.
 	 *
 	 * @var array<int,string>
 	 */
 	private array $typed_addresses = array();
+
+	/**
+	 * Recognises the form's own email from its wp_mail() arguments; null when none is waited for.
+	 *
+	 * @var \Closure|null
+	 */
+	private ?\Closure $form_mail_matcher = null;
 
 	/**
 	 * Get the help for the direct-email address setting: what an empty one falls back to.
@@ -93,6 +100,17 @@ abstract class Contact_Message_Module extends Module {
 	}
 
 	/**
+	 * Forget the submission before this one. Called before anything can skip the check, since one request can carry several.
+	 */
+	final protected function begin_submission(): void {
+		$this->neutral_stem      = '';
+		$this->typed_addresses   = array();
+		$this->form_mail_matcher = null;
+
+		remove_filter( 'wp_mail', array( $this, 'filter_form_mail' ), 1 );
+	}
+
+	/**
 	 * Check a form's fields, and log the block when the message is refused.
 	 *
 	 * @param array<int,array{type:string,label:string,value:string}> $checked_fields The fields, in form order.
@@ -101,12 +119,14 @@ abstract class Contact_Message_Module extends Module {
 	 * @return bool True when the message must be refused.
 	 */
 	final protected function check_message( array $checked_fields, string $reference_stem, array $log_fields = array() ): bool {
+		$this->begin_submission();
+
 		$verdict    = $this->check( $this->build_contact_submission( $checked_fields, $reference_stem ) );
 		$is_refused = $verdict->is_spam() || ( $verdict->is_neutral() && true === $this->get_option( 'reject_neutral' ) );
 
-		$email_fields              = array_filter( $checked_fields, fn( $checked_field ) => 'email' === $checked_field['type'] );
-		$this->typed_addresses     = array_values( array_map( fn( $email_field ) => strtolower( $email_field['value'] ), $email_fields ) );
-		$this->is_neutral_delivery = $verdict->is_neutral() && ! $is_refused;
+		$email_fields          = array_filter( $checked_fields, fn( $checked_field ) => 'email' === $checked_field['type'] );
+		$this->typed_addresses = $this->parse_addresses( array_column( $email_fields, 'value' ) );
+		$this->neutral_stem    = $verdict->is_neutral() && ! $is_refused ? $reference_stem : '';
 
 		if ( $is_refused ) {
 			$this->log_block( $verdict, $log_fields );
@@ -116,12 +136,45 @@ abstract class Contact_Message_Module extends Module {
 	}
 
 	/**
-	 * Check whether the message last checked is being delivered with a neutral verdict.
+	 * Check whether the current submission is this form's, and is being delivered with a neutral verdict.
 	 *
+	 * @param string $reference_stem The stem the form is checked under, such as wpf-12.
 	 * @return bool True when it is.
 	 */
-	final protected function is_neutral_delivery(): bool {
-		return $this->is_neutral_delivery;
+	final protected function is_neutral_delivery( string $reference_stem ): bool {
+		return '' !== $reference_stem && $reference_stem === $this->neutral_stem;
+	}
+
+	/**
+	 * Check whether an email goes to the site and not to the visitor, so its subject can carry the prefix.
+	 *
+	 * Recipients that are all fixed addresses are the site's. When any comes from the form, the
+	 * resolved addresses decide: one the visitor typed keeps the subject clean for everyone.
+	 *
+	 * @param string                 $recipients_setting  The recipients as the form's settings hold them, comma-separated.
+	 * @param mixed                  $resolved_recipients The addresses the email goes to: a list, or comma-separated.
+	 * @param array<int,string>|null $typed_addresses     The visitor's addresses; null for the current submission's.
+	 * @return bool True when it goes only to the site.
+	 */
+	final protected function is_site_only( string $recipients_setting, mixed $resolved_recipients, ?array $typed_addresses = null ): bool {
+		$setting_entries    = array_filter( array_map( 'trim', explode( ',', $this->fill_admin_email( $recipients_setting ) ) ) );
+		$is_all_fixed       = ! empty( $setting_entries ) && count( $setting_entries ) === count( $this->parse_addresses( $setting_entries ) );
+		$resolved_addresses = $this->parse_addresses( $resolved_recipients );
+
+		return $is_all_fixed || ( ! empty( $resolved_addresses ) && empty( array_intersect( $resolved_addresses, $typed_addresses ?? $this->typed_addresses ) ) );
+	}
+
+	/**
+	 * Get the bare addresses in a recipient list, in lower case. "Ann <ann@example.org>" gives ann@example.org.
+	 *
+	 * @param mixed $recipients A list, or a comma-separated string.
+	 * @return array<int,string> The valid addresses.
+	 */
+	final protected function parse_addresses( mixed $recipients ): array {
+		$recipient_list = is_array( $recipients ) ? implode( ',', array_filter( $recipients, 'is_scalar' ) ) : ( is_scalar( $recipients ) ? (string) $recipients : '' );
+		$bare_addresses = array_map( fn( $recipient ) => strtolower( trim( (string) preg_replace( '/^.*<([^<>]*)>\s*$/s', '$1', $recipient ) ) ), explode( ',', $recipient_list ) );
+
+		return array_values( array_filter( $bare_addresses, 'is_email' ) );
 	}
 
 	/**
@@ -149,8 +202,7 @@ abstract class Contact_Message_Module extends Module {
 	 * @return string The address, or an empty string when there is none.
 	 */
 	final protected function get_first_valid_email( string $recipients ): string {
-		$resolved_recipients = str_replace( '{admin_email}', (string) get_option( 'admin_email' ), $recipients );
-		$valid_emails        = array_values( array_filter( array_map( 'trim', explode( ',', $resolved_recipients ) ), 'is_email' ) );
+		$valid_emails = array_values( array_filter( array_map( 'trim', explode( ',', $this->fill_admin_email( $recipients ) ) ), 'is_email' ) );
 
 		return $valid_emails[0] ?? '';
 	}
@@ -168,33 +220,65 @@ abstract class Contact_Message_Module extends Module {
 	}
 
 	/**
-	 * Prefix the next email WordPress sends, for hosts with no filter on the subject.
+	 * Prefix the form's own email when WordPress sends it, for hosts with no filter on the subject.
+	 *
+	 * @param \Closure $is_form_mail Takes the wp_mail() arguments, and returns true for the form's email.
 	 */
-	final protected function prefix_next_mail(): void {
-		add_filter( 'wp_mail', array( $this, 'filter_next_mail' ) );
+	final protected function prefix_form_mail( \Closure $is_form_mail ): void {
+		$this->form_mail_matcher = $is_form_mail;
+
+		// Before other wp_mail callbacks, which may change what the match reads.
+		add_filter( 'wp_mail', array( $this, 'filter_form_mail' ), 1 );
 	}
 
 	/**
-	 * Prefix one email's subject, unless it goes only to an address the visitor typed.
+	 * Prefix the form's email, once, unless it goes to the visitor. Any other email is left alone.
 	 *
 	 * @param mixed $mail_atts The wp_mail() arguments: to, subject, message, headers, attachments.
 	 * @return mixed The arguments.
 	 */
-	final public function filter_next_mail( mixed $mail_atts ): mixed {
-		remove_filter( 'wp_mail', array( $this, 'filter_next_mail' ) );
-
+	final public function filter_form_mail( mixed $mail_atts ): mixed {
 		$updated_atts = $mail_atts;
 
-		if ( is_array( $mail_atts ) && is_string( $mail_atts['subject'] ?? null ) ) {
-			$recipient_list  = is_array( $mail_atts['to'] ?? null ) ? $mail_atts['to'] : explode( ',', (string) ( $mail_atts['to'] ?? '' ) );
-			$site_recipients = array_diff( array_map( fn( $recipient ) => strtolower( trim( (string) $recipient ) ), $recipient_list ), $this->typed_addresses );
+		if ( null !== $this->form_mail_matcher && is_array( $mail_atts ) && is_string( $mail_atts['subject'] ?? null ) && ( $this->form_mail_matcher )( $mail_atts ) ) {
+			$this->form_mail_matcher = null;
+			remove_filter( 'wp_mail', array( $this, 'filter_form_mail' ), 1 );
 
-			if ( ! empty( $site_recipients ) ) {
+			if ( $this->is_site_only( '', array_merge( $this->parse_addresses( $mail_atts['to'] ?? '' ), $this->get_copy_addresses( $mail_atts['headers'] ?? '' ) ) ) ) {
 				$updated_atts['subject'] = $this->add_neutral_prefix( $mail_atts['subject'] );
 			}
 		}
 
 		return $updated_atts;
+	}
+
+	/**
+	 * Get the Cc and Bcc addresses from an email's headers.
+	 *
+	 * @param mixed $mail_headers The headers: a list, or one string with line breaks.
+	 * @return array<int,string> The addresses.
+	 */
+	private function get_copy_addresses( mixed $mail_headers ): array {
+		$header_lines   = is_array( $mail_headers ) ? $mail_headers : preg_split( '/\r?\n/', is_string( $mail_headers ) ? $mail_headers : '' );
+		$copy_addresses = array();
+
+		foreach ( (array) $header_lines as $header_line ) {
+			if ( is_string( $header_line ) && 1 === preg_match( '/^\s*b?cc\s*:(.*)$/i', $header_line, $header_match ) ) {
+				$copy_addresses = array_merge( $copy_addresses, $this->parse_addresses( $header_match[1] ) );
+			}
+		}
+
+		return $copy_addresses;
+	}
+
+	/**
+	 * Fill in the {admin_email} tag in a recipient list.
+	 *
+	 * @param string $recipients The list.
+	 * @return string The list, with the site's admin address in place of the tag.
+	 */
+	private function fill_admin_email( string $recipients ): string {
+		return str_replace( '{admin_email}', (string) get_option( 'admin_email' ), $recipients );
 	}
 
 	/**
@@ -257,7 +341,7 @@ abstract class Contact_Message_Module extends Module {
 		$content['body'] = implode( "\n\n", $this->collect_message_values( $checked_fields ) );
 
 		// The API scores an empty body as malformed (content.sanity), so a form with no message
-		// field sends its text values as the body instead.
+		// field sends its text values as the body instead. With none, the checker sends nothing.
 		if ( '' === $content['body'] ) {
 			$content['body'] = implode( ' ', array_column( $text_fields, 'value' ) );
 			$other_fields    = array();

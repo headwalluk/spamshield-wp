@@ -53,6 +53,13 @@ class Forminator_Module extends Contact_Message_Module {
 	private bool $is_site_notification = false;
 
 	/**
+	 * Whether Forminator is saving a draft or an abandoned form, neither of which is sent to the site.
+	 *
+	 * @var bool
+	 */
+	private bool $is_unfinished = false;
+
+	/**
 	 * Get the module id.
 	 *
 	 * @return string The id.
@@ -103,10 +110,16 @@ class Forminator_Module extends Contact_Message_Module {
 	 * Add the Forminator hooks.
 	 */
 	public function register_hooks(): void {
+		// Forminator fires one of the first three just before it handles a submission.
+		add_action( 'forminator_form_before_save_entry', array( $this, 'begin_form' ), 1 );
+		add_action( 'forminator_form_draft_before_save_entry', array( $this, 'begin_unfinished_form' ), 1 );
+		add_action( 'forminator_form_abandoned_before_save_entry', array( $this, 'begin_unfinished_form' ), 1 );
+		add_action( 'forminator_form_draft_after_save_entry', array( $this, 'begin_form' ) );
+		add_action( 'forminator_form_abandoned_after_save_entry', array( $this, 'begin_form' ) );
 		add_filter( 'forminator_spam_protection', array( $this, 'filter_spam_protection' ), 20, 4 );
 		add_filter( 'forminator_submission_error', array( $this, 'filter_submission_error' ), 20 );
 		add_filter( 'forminator_form_get_admin_email_recipients', array( $this, 'note_notification_recipients' ), 20, 2 );
-		add_filter( 'forminator_custom_form_mail_admin_subject', array( $this, 'filter_mail_subject' ), 20 );
+		add_filter( 'forminator_custom_form_mail_admin_subject', array( $this, 'filter_mail_subject' ), 20, 2 );
 	}
 
 	/**
@@ -119,6 +132,24 @@ class Forminator_Module extends Contact_Message_Module {
 	}
 
 	/**
+	 * Forget the last submission, as Forminator starts on a new one or finishes with a draft.
+	 */
+	public function begin_form(): void {
+		$this->begin_submission();
+		$this->refusal_html         = '';
+		$this->is_site_notification = false;
+		$this->is_unfinished        = false;
+	}
+
+	/**
+	 * Note that the submission Forminator is starting on is a draft or an abandoned form.
+	 */
+	public function begin_unfinished_form(): void {
+		$this->begin_form();
+		$this->is_unfinished = true;
+	}
+
+	/**
 	 * Check a submission that passed Forminator's own checks.
 	 *
 	 * @param mixed $is_spam     Whether another check has already called it spam.
@@ -128,10 +159,10 @@ class Forminator_Module extends Contact_Message_Module {
 	 * @return mixed True when it is spam.
 	 */
 	public function filter_spam_protection( mixed $is_spam, mixed $entry_items, mixed $form_id, mixed $form_type ): mixed {
-		// Forminator fires these just before saving a draft or an abandoned form; neither is sent to the site.
-		$is_unfinished = did_action( 'forminator_form_draft_before_save_entry' ) > 0 || did_action( 'forminator_form_abandoned_before_save_entry' ) > 0;
+		$this->begin_submission();
+		$this->refusal_html = '';
 
-		if ( true === $is_spam || 'form' !== $form_type || ! is_array( $entry_items ) || ! is_numeric( $form_id ) || $is_unfinished || $this->is_payment_form() ) {
+		if ( true === $is_spam || 'form' !== $form_type || ! is_array( $entry_items ) || ! is_numeric( $form_id ) || $this->is_unfinished || $this->is_payment_form() ) {
 			return $is_spam;
 		}
 
@@ -166,7 +197,10 @@ class Forminator_Module extends Contact_Message_Module {
 	 * @return mixed The addresses, unchanged.
 	 */
 	public function note_notification_recipients( mixed $recipients, mixed $notification ): mixed {
-		$this->is_site_notification = is_array( $notification ) && '' !== $this->get_first_valid_email( $this->get_recipient_setting( $notification ) );
+		// $recipients is resolved; Cc and Bcc are still settings here, with tags such as {email-1}.
+		$this->is_site_notification = is_array( $notification )
+			&& $this->is_site_only( $this->get_recipient_setting( $notification ), $recipients )
+			&& ! str_contains( (string) wp_json_encode( array( $notification['cc-email'] ?? '', $notification['bcc-email'] ?? '' ) ), '{email-' );
 
 		return $recipients;
 	}
@@ -175,10 +209,13 @@ class Forminator_Module extends Contact_Message_Module {
 	 * Prefix the subject of a neutral message's notification to the site, not one to the visitor.
 	 *
 	 * @param mixed $subject The subject.
+	 * @param mixed $form    The form.
 	 * @return mixed The subject.
 	 */
-	public function filter_mail_subject( mixed $subject ): mixed {
-		return $this->is_neutral_delivery() && $this->is_site_notification && is_string( $subject ) ? $this->add_neutral_prefix( $subject ) : $subject;
+	public function filter_mail_subject( mixed $subject, mixed $form = null ): mixed {
+		$form_id = is_object( $form ) && is_numeric( $form->id ?? null ) ? (int) $form->id : 0;
+
+		return is_string( $subject ) && $this->is_site_notification && $this->is_neutral_delivery( sprintf( 'fmt-%d', $form_id ) ) ? $this->add_neutral_prefix( $subject ) : $subject;
 	}
 
 	/**

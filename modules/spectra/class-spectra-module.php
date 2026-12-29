@@ -122,16 +122,33 @@ class Spectra_Module extends Contact_Message_Module {
 		$form_items = json_decode( $form_json, true );
 		// phpcs:enable WordPress.Security.NonceVerification.Missing
 
+		$reference_stem = sprintf( 'spectra-%s', sanitize_key( $block_id ) );
+
 		// Spectra refuses a form without a post and block itself.
 		if ( '' !== $block_id && $post_id > 0 && is_array( $form_items ) && ! empty( $form_items ) ) {
-			if ( $this->check_message( $this->read_fields( $form_items ), sprintf( 'spectra-%s', sanitize_key( $block_id ) ), array( 'form' => $block_id ) ) ) {
+			if ( $this->check_message( $this->read_fields( $form_items ), $reference_stem, array( 'form' => $block_id ) ) ) {
 				wp_send_json_error( self::ERROR_ANSWER );
-			} elseif ( $this->is_neutral_delivery() ) {
-				$this->prefix_next_mail();
+			} elseif ( $this->is_neutral_delivery( $reference_stem ) ) {
+				$this->prefix_form_mail( fn( $mail_atts ) => $this->is_form_mail( $mail_atts, $form_items ) );
 			} else {
 				// Delivered as it is.
 			}
 		}
+	}
+
+	/**
+	 * Check whether an email is the form's: Spectra lists every value in it, escaped.
+	 *
+	 * @param array<string,mixed>     $mail_atts  The wp_mail() arguments.
+	 * @param array<int|string,mixed> $form_items The form's values, by label.
+	 * @return bool True when the email holds them all.
+	 */
+	private function is_form_mail( array $mail_atts, array $form_items ): bool {
+		$mail_message   = is_string( $mail_atts['message'] ?? null ) ? $mail_atts['message'] : '';
+		$text_values    = array_filter( $form_items, fn( $form_item ) => is_scalar( $form_item ) && '' !== trim( (string) $form_item ) );
+		$missing_values = array_filter( $text_values, fn( $text_value ) => ! str_contains( $mail_message, esc_html( (string) $text_value ) ) );
+
+		return ! empty( $text_values ) && empty( $missing_values );
 	}
 
 	/**
@@ -172,11 +189,13 @@ class Spectra_Module extends Contact_Message_Module {
 	private function guess_field_type( string $field_label, string $field_value ): string {
 		$field_type = 'text';
 
-		if ( is_email( $field_value ) ) {
+		if ( str_contains( $field_label, 'message' ) ) {
+			$field_type = 'textarea';
+		} elseif ( is_email( $field_value ) ) {
 			$field_type = 'email';
-		} elseif ( 1 === preg_match( '#^https?://\S+$#i', $field_value ) ) {
+		} elseif ( 1 === preg_match( '#^https?://\S+$#i', $field_value ) && 1 === preg_match( '/web|url|site|link/', $field_label ) ) {
 			$field_type = 'url';
-		} elseif ( str_contains( $field_label, 'message' ) || str_contains( $field_value, "\n" ) || mb_strlen( $field_value ) >= self::MESSAGE_MIN_CHARS ) {
+		} elseif ( str_contains( $field_value, "\n" ) || mb_strlen( $field_value ) >= self::MESSAGE_MIN_CHARS ) {
 			$field_type = 'textarea';
 		} elseif ( str_contains( $field_label, 'phone' ) ) {
 			$field_type = 'tel';

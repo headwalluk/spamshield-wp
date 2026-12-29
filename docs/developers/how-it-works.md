@@ -20,11 +20,13 @@ runs, in order, stopping at the first that decides:
 3. **The flood limit.** The attempt is counted and checked against the limit in one locked step
    (a database lock per site and address), so a burst of simultaneous requests can't all get
    through. Over the limit: refused, without an API call
-4. **The API.** The submission goes to `POST /v3/classify/<kind>` with the site's rules attached
+4. **Nothing to read.** A contact message with no text at all, such as a form of only choices:
+   not checked
+5. **The API.** The submission goes to `POST /v3/classify/<kind>` with the site's rules attached
    (country, script). No answer, or an error: not checked
-5. **The data-centre rule**, when the site has it on: an address from a data centre is spam
-6. **The `spamshield_verdict` filter**: the last word
-7. **Recorded:** one Activity entry, and the address's profile cached for later checks
+6. **The data-centre rule**, when the site has it on: an address from a data centre is spam
+7. **The `spamshield_verdict` filter**: the last word
+8. **Recorded:** one Activity entry, and the address's profile cached for later checks
 
 The module then acts on the verdict in the way that suits its plugin: refuse the message, send
 the comment to Spam, turn the sign-up away.

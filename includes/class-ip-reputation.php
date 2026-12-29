@@ -171,17 +171,19 @@ class Ip_Reputation {
 		}
 
 		foreach ( is_array( $batch_results ) ? array_values( $batch_results ) : array() as $result_index => $batch_result ) {
-			$requested_ip   = $ip_batch[ $result_index ] ?? null;
 			$classification = is_array( $batch_result['classification'] ?? null ) ? $batch_result['classification'] : array();
 			$verdict        = is_string( $classification['verdict'] ?? null ) ? $classification['verdict'] : null;
 			$profile        = is_array( $batch_result['ip'] ?? null ) ? $batch_result['ip'] : array();
 
-			if ( null === $requested_ip || null === $verdict ) {
-				write_log( LOG_LEVEL_WARNING, sprintf( 'classify/ip result %d had no verdict or no matching request; skipped.', $result_index ) );
+			// Matched on the address in the answer, never on its position in the list.
+			$answered_ip = normalise_ip( $profile['ip'] ?? null );
+
+			if ( null === $answered_ip || null === $verdict || ! in_array( $answered_ip, $ip_batch, true ) ) {
+				write_log( LOG_LEVEL_WARNING, sprintf( 'classify/ip result %d had no verdict, or was not for an address that was asked about; skipped.', $result_index ) );
 				continue;
 			}
 
-			$fetched_entries[ $requested_ip ] = $this->store_entry( $requested_ip, $verdict, is_array( $classification['reasons'] ?? null ) ? $classification['reasons'] : array(), $profile );
+			$fetched_entries[ $answered_ip ] = $this->store_entry( $answered_ip, $verdict, is_array( $classification['reasons'] ?? null ) ? $classification['reasons'] : array(), $profile );
 		}
 
 		return $fetched_entries;
@@ -204,6 +206,7 @@ class Ip_Reputation {
 			'profile'    => $profile,
 			'checked_at' => time(),
 			'base_url'   => $this->api_client->get_base_url(),
+			'key_id'     => $this->api_client->get_key_fingerprint(),
 		);
 
 		set_transient( $this->get_transient_name( $normalised_ip ), $cache_entry, IP_REPUTATION_CACHE_SECS );
@@ -223,6 +226,7 @@ class Ip_Reputation {
 		$is_usable = is_array( $cached_entry )
 			&& ( $cached_entry['ip'] ?? null ) === $normalised_ip
 			&& ( $cached_entry['base_url'] ?? null ) === $this->api_client->get_base_url()
+			&& ( $cached_entry['key_id'] ?? null ) === $this->api_client->get_key_fingerprint()
 			&& is_array( $cached_entry['profile'] ?? null );
 
 		return $is_usable ? $cached_entry : null;

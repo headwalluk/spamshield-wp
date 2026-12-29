@@ -109,6 +109,8 @@ class Wpforms_Module extends Contact_Message_Module {
 	 * @param mixed $form_data    The form: id, fields, settings.
 	 */
 	public function check_submission( mixed $entry_fields, mixed $raw_entry, mixed $form_data ): void {
+		$this->begin_submission();
+
 		$form_process = wpforms()->obj( 'process' );
 
 		if ( ! is_array( $entry_fields ) || ! is_array( $form_data ) || ! is_object( $form_process ) || ! isset( $form_data['id'] ) ) {
@@ -142,10 +144,13 @@ class Wpforms_Module extends Contact_Message_Module {
 	public function filter_email_atts( mixed $email_atts, mixed $entry_fields, mixed $raw_entry, mixed $form_data, mixed $notification_id ): mixed {
 		$updated_atts = $email_atts;
 
-		if ( $this->is_neutral_delivery() && is_array( $email_atts ) && is_string( $email_atts['subject'] ?? null ) && is_array( $form_data ) && is_scalar( $notification_id ) ) {
-			$recipients = $this->get_notification_recipients( $form_data );
+		if ( is_array( $email_atts ) && is_string( $email_atts['subject'] ?? null ) && is_array( $form_data ) && is_scalar( $notification_id ) && $this->is_neutral_delivery( sprintf( 'wpf-%d', (int) ( $form_data['id'] ?? 0 ) ) ) ) {
+			$recipients  = $this->get_notification_recipients( $form_data );
+			$copies      = $form_data['settings']['notifications'][ $notification_id ]['carboncopy'] ?? '';
+			$copies      = isset( $email_atts['carboncopy'] ) && is_string( $copies ) ? $copies : '';
+			$resolved_to = array_merge( $this->parse_addresses( $email_atts['address'] ?? '' ), $this->parse_addresses( $email_atts['carboncopy'] ?? '' ) );
 
-			if ( '' !== $this->get_first_valid_email( $recipients[ $notification_id ] ?? '' ) ) {
+			if ( $this->is_site_only( ( $recipients[ $notification_id ] ?? '' ) . ',' . $copies, $resolved_to ) ) {
 				$updated_atts['subject'] = $this->add_neutral_prefix( $email_atts['subject'] );
 			}
 		}

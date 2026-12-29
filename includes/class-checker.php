@@ -61,16 +61,19 @@ class Checker {
 		$client_block = $this->build_client_block( $submission );
 		$client_ip    = $client_block['ip'] ?? null;
 		$is_active    = Plugin::instance()->is_active();
-		$flood        = $is_active ? $this->apply_flood_filter( $flood, $submission ) : null;
+		$is_served    = $is_active && false !== $this->api_client->is_kind_enabled( $object_type );
+		$flood        = $is_served ? $this->apply_flood_filter( $flood, $submission ) : null;
 		$is_flooding  = null !== $flood && null !== $client_ip && ! $flood->admit( $client_ip );
 		$verdict      = null;
 
 		if ( ! $is_active ) {
 			$verdict = new Verdict( VERDICT_NONE, VERDICT_REASON_INACTIVE );
-		} elseif ( false === $this->api_client->is_kind_enabled( $object_type ) ) {
+		} elseif ( ! $is_served ) {
 			$verdict = new Verdict( VERDICT_NONE, VERDICT_REASON_KIND_UNAVAILABLE );
 		} elseif ( $is_flooding ) {
 			$verdict = new Verdict( VERDICT_SPAM, VERDICT_REASON_FLOOD );
+		} elseif ( API_KIND_CONTACT_MESSAGE === $object_type && ! $this->has_text( $submission ) ) {
+			$verdict = new Verdict( VERDICT_NONE, VERDICT_REASON_NO_TEXT );
 		} elseif ( API_KIND_IP === $object_type ) {
 			$verdict = $this->check_address( $client_ip );
 		} else {
@@ -94,7 +97,7 @@ class Checker {
 		}
 
 		write_log(
-			$verdict->is_checked() ? LOG_LEVEL_INFO : LOG_LEVEL_WARNING,
+			$verdict->is_checked() || VERDICT_REASON_NO_TEXT === $verdict->get_reason() ? LOG_LEVEL_INFO : LOG_LEVEL_WARNING,
 			sprintf(
 				'check module=%s object=%s reference=%s ip=%s %s',
 				'' !== $submission->get_module_id() ? $submission->get_module_id() : '-',
@@ -106,6 +109,20 @@ class Checker {
 		);
 
 		return $verdict;
+	}
+
+	/**
+	 * Check whether a contact message has any text to score. The API marks an empty one down as malformed.
+	 *
+	 * @since 3.1.0
+	 * @param Submission $submission The submission.
+	 * @return bool True when its body, subject or fields hold any.
+	 */
+	private function has_text( Submission $submission ): bool {
+		$content     = $submission->get_content();
+		$text_values = array_merge( array( $content['body'] ?? '', $content['subject'] ?? '' ), array_values( $submission->get_fields() ) );
+
+		return ! empty( array_filter( $text_values, fn( $text_value ) => ! is_scalar( $text_value ) || '' !== trim( (string) $text_value ) ) );
 	}
 
 	/**
