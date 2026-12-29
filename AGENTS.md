@@ -8,7 +8,7 @@ a report. Claude Code does the development work and follows `CLAUDE.md`.
 
 - **Only inside `code-analysis/`.** Do not change any other file, including to fix what you
   find. Fixes are made separately, from your report
-- `dev-notes/` belongs to Claude Code. Read it if useful (`dev-notes/02-snagging-list.md`, if
+- `dev-notes/` belongs to Claude Code. Read it if useful (a snagging or snag list there, if
   present, lists known issues already agreed), but never write to it
 - If `code-analysis/` doesn't exist, create it and copy `dev-notes/.htaccess` into it, changing
   only the first comment line to `# External code-analysis results. Block all remote access.`
