@@ -16,6 +16,15 @@ The module API (`docs/developers/modules.md`) is provisional until 3.1; the hook
 functions are fixed from 3.0.0. Versions follow the API generation: 2.x was the older
 `spam-shield` plugin, so this one starts at 3.0.0 and reads as the newer on the Plugins screen.
 
+## Project tracking
+
+This repo is tracked in HISP Projects, project 58 ("SpamShield WordPress Plugin"; the API is a
+separate project). Use the `hisp-projects` skill: read the bundle at the start of a session, keep
+items ticked as work lands, and edit planning pages in HISP rather than in files. The pages
+`01-architecture` and `02-module-contract` are the design: correct them when the code teaches
+otherwise. `api-handoffs` is the contract with the API project. In `dev-notes/`, only `testing/`
+is still maintained.
+
 ## Project overview
 
 SpamShield is a modular WordPress client for the SpamShield API (`/v3/` routes). Core owns the
@@ -39,10 +48,6 @@ and stays passive while that plugin is active.
   `log_error()`. Errors and warnings are logged without `WP_DEBUG`
 
 ## Where things are
-
-`dev-notes/00-project-tracker.md` holds the milestones, decisions and open questions.
-`dev-notes/01-architecture.md` and `dev-notes/02-module-contract.md` are the design; correct them
-when the code teaches otherwise. `dev-notes/api-handoffs/` is the contract with the API project.
 
 | File | Purpose |
 |------|---------|
