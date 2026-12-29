@@ -213,29 +213,30 @@ class Api_Client {
 		$encoded_body = null;
 
 		if ( null !== $request_body ) {
-			$encoded_body = wp_json_encode( $request_body, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE );
-
-			if ( false === $encoded_body ) {
-				return Api_Result::not_sent( 'The request body could not be encoded as JSON: ' . json_last_error_msg() );
-			}
-
+			$encoded_body            = wp_json_encode( $request_body, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE );
 			$headers['Content-Type'] = 'application/json';
 		}
 
-		$response = wp_remote_request(
-			$this->base_url . API_PATH_PREFIX . $path,
-			array(
-				'method'      => $method,
-				'timeout'     => $timeout_seconds,
-				'sslverify'   => true,
-				// A redirect could carry the Bearer key to another host.
-				'redirection' => 0,
-				'headers'     => $headers,
-				'body'        => $encoded_body,
-			)
-		);
+		if ( false === $encoded_body ) {
+			$api_result = Api_Result::not_sent( 'The request body could not be encoded as JSON: ' . json_last_error_msg() );
+		} else {
+			$response = wp_remote_request(
+				$this->base_url . API_PATH_PREFIX . $path,
+				array(
+					'method'      => $method,
+					'timeout'     => $timeout_seconds,
+					'sslverify'   => true,
+					// A redirect could carry the Bearer key to another host.
+					'redirection' => 0,
+					'headers'     => $headers,
+					'body'        => $encoded_body,
+				)
+			);
 
-		return $this->parse_response( $response );
+			$api_result = $this->parse_response( $response );
+		}
+
+		return $api_result;
 	}
 
 	/**

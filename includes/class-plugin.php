@@ -215,9 +215,25 @@ class Plugin {
 		add_action( 'delete_option_' . OPTION_API_KEY, array( $this, 'on_stored_api_key_change' ) );
 
 		if ( is_admin() ) {
-			( new Activity_Page() )->run();
-			( new Settings() )->run();
-			( new Dashboard_Widget() )->run();
+			$activity_page    = new Activity_Page();
+			$settings         = new Settings();
+			$dashboard_widget = new Dashboard_Widget();
+
+			// The SpamShield menu and Activity screen. Before the Settings submenu, which hangs from it.
+			add_action( 'admin_menu', array( $activity_page, 'add_menu' ), 9 );
+			add_action( 'admin_enqueue_scripts', array( $activity_page, 'enqueue_styles' ) );
+			add_filter( 'set_screen_option_' . ACTIVITY_PER_PAGE_OPTION, array( $activity_page, 'save_per_page' ), 10, 3 );
+
+			// The settings page, its two buttons, and its link on the Plugins screen.
+			add_action( 'admin_menu', array( $settings, 'add_settings_page' ) );
+			add_action( 'admin_init', array( $settings, 'register_settings' ) );
+			add_action( 'admin_enqueue_scripts', array( $settings, 'enqueue_scripts' ) );
+			add_action( 'admin_post_' . ACTION_TEST_CONNECTION, array( $settings, 'handle_test_connection' ) );
+			add_action( 'admin_post_' . ACTION_DELETE_STORED_KEY, array( $settings, 'handle_delete_stored_key' ) );
+			add_filter( 'plugin_action_links_' . SPAMSHIELD_WP_BASENAME, array( $settings, 'add_action_links' ) );
+
+			// The Dashboard summary.
+			add_action( 'wp_dashboard_setup', array( $dashboard_widget, 'add_widget' ) );
 
 			// Plugins screen: the older plugin's row and this one's point at each other.
 			add_action( 'after_plugin_row_' . LEGACY_PLUGIN_BASENAME, array( $this, 'render_legacy_plugin_row_note' ) );

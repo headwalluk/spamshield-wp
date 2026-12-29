@@ -36,13 +36,6 @@ class Dashboard_Widget {
 	private const CHART_SERIES = array( Activity_Log::VIEW_BLOCKED, Activity_Log::VIEW_UNCERTAIN, Activity_Log::VIEW_ALLOWED );
 
 	/**
-	 * Add the hook.
-	 */
-	public function run(): void {
-		add_action( 'wp_dashboard_setup', array( $this, 'add_widget' ) );
-	}
-
-	/**
 	 * Add the widget when it is enabled and the user can see the settings.
 	 */
 	public function add_widget(): void {

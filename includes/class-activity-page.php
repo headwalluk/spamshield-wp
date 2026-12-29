@@ -19,15 +19,6 @@ defined( 'ABSPATH' ) || die();
 class Activity_Page {
 
 	/**
-	 * Add the admin hooks. The menu goes in before Settings adds its submenu.
-	 */
-	public function run(): void {
-		add_action( 'admin_menu', array( $this, 'add_menu' ), 9 );
-		add_action( 'admin_enqueue_scripts', array( self::class, 'enqueue_styles' ) );
-		add_filter( 'set_screen_option_' . ACTIVITY_PER_PAGE_OPTION, array( $this, 'save_per_page' ), 10, 3 );
-	}
-
-	/**
 	 * Add the SpamShield menu and its Activity page.
 	 */
 	public function add_menu(): void {
@@ -62,7 +53,7 @@ class Activity_Page {
 	 *
 	 * @param mixed $hook_suffix The current admin page.
 	 */
-	public static function enqueue_styles( mixed $hook_suffix ): void {
+	public function enqueue_styles( mixed $hook_suffix ): void {
 		if ( is_string( $hook_suffix ) && ( 'index.php' === $hook_suffix || str_contains( $hook_suffix, 'page_' . ADMIN_MENU_SLUG ) ) ) {
 			wp_enqueue_style( 'spamshield-admin', SPAMSHIELD_WP_URL . 'assets/admin/admin.css', array(), SPAMSHIELD_WP_VERSION );
 		}

@@ -41,18 +41,6 @@ class Settings {
 	private string $hook_suffix = '';
 
 	/**
-	 * Add the admin hooks.
-	 */
-	public function run(): void {
-		add_action( 'admin_menu', array( $this, 'add_settings_page' ) );
-		add_action( 'admin_init', array( $this, 'register_settings' ) );
-		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_scripts' ) );
-		add_action( 'admin_post_' . ACTION_TEST_CONNECTION, array( $this, 'handle_test_connection' ) );
-		add_action( 'admin_post_' . ACTION_DELETE_STORED_KEY, array( $this, 'handle_delete_stored_key' ) );
-		add_filter( 'plugin_action_links_' . SPAMSHIELD_WP_BASENAME, array( $this, 'add_action_links' ) );
-	}
-
-	/**
 	 * Add SpamShield, Settings, under the menu Activity_Page adds.
 	 */
 	public function add_settings_page(): void {

@@ -29,6 +29,15 @@ and stays passive while that plugin is active.
 - **PHP:** 8.2+ · **WordPress:** 6.9+
 - **No build system, no Composer runtime dependencies, no autoloader**
 
+## Differences from the skill
+
+- **WordPress floor 6.9**, not the skill's current default. It is the floor 3.0.0 was released with,
+  and raising it is a breaking change for sites below the new one
+- **Modules add their own hooks** in `register_hooks()`, not in `Plugin::run()`. It is part of the
+  module contract: a module can ship inside its host plugin, where core can't list its hooks
+- **`write_log( level, message )`** with `SPAMSHIELD_LOG_LEVEL`, instead of `log()` and
+  `log_error()`. Errors and warnings are logged without `WP_DEBUG`
+
 ## Where things are
 
 `dev-notes/00-project-tracker.md` holds the milestones, decisions and open questions.
