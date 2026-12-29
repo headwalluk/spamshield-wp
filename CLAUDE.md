@@ -46,6 +46,9 @@ and stays passive while that plugin is active.
   module contract: a module can ship inside its host plugin, where core can't list its hooks
 - **`write_log( level, message )`** with `SPAMSHIELD_LOG_LEVEL`, instead of `log()` and
   `log_error()`. Errors and warnings are logged without `WP_DEBUG`
+- **Icon and banner use the SpamShield brand**, not the purple Headwall plugin style.
+  `assets/icon.svg` is the brand kit's icon unchanged, and `assets/banner.svg` is drawn by hand
+  from its lanes. Don't run `make-banner.py` here
 
 ## Where things are
 
