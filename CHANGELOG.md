@@ -4,6 +4,14 @@ All notable changes to SpamShield will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.2.0] - 2026-12-31
+
+### Added
+
+- **AI agents can set SpamShield up**, through the WordPress Abilities API, over the REST API or MCP. An agent connected as an administrator can check that SpamShield is working, read and change its settings, set the API key, and test the connection and a sample message. It can't see Activity or read the API key, and can't change the API server. This is on by default: untick **Let AI agents set up SpamShield** on the Advanced tab to switch it off. See [AI agents](docs/ai-agents.md)
+- `spamshield_abilities_enabled` filter: switches the abilities off or on in code, whatever the setting says
+- `spamshield_abilities_capability` filter: the capability the abilities need, `manage_options` by default
+
 ## [3.1.0] - 2026-12-29
 
 ### Changed

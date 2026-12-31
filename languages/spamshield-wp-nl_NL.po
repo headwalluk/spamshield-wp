@@ -6,7 +6,7 @@ msgstr ""
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-29T20:23:50+00:00\n"
+"PO-Revision-Date: 2026-12-31T18:26:43+00:00\n"
 "POT-Creation-Date: 2026-12-29T19:53:24+00:00\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Project-Id-Version: SpamShield 3.0.0\n"
@@ -127,6 +127,107 @@ msgstr "De %1$s-header van de vertrouwde proxy bevatte geen bruikbaar bezoekersa
 msgid "The web server did not pass PHP a valid client address (REMOTE_ADDR), so visitors cannot be identified."
 msgstr "De webserver heeft geen geldig clientadres (REMOTE_ADDR) aan PHP doorgegeven, waardoor bezoekers niet kunnen worden geïdentificeerd."
 
+#: includes/class-abilities.php:73
+msgid "Set up and test spam protection for this site's forms, comments, sign-ups and checkout."
+msgstr "Stel de spambeveiliging in en test deze voor de formulieren, reacties, aanmeldingen en het afrekenproces op deze website."
+
+#: includes/class-abilities.php:88
+msgid "Get the spam protection status"
+msgstr "Bekijk de status van de spambescherming"
+
+#: includes/class-abilities.php:89
+msgid "Start here. Reports whether spam protection is working: anything that needs fixing, the API server and key in use, the calls left today, each module (the connection to one form, comment or shop plugin) and whether it is checking submissions, and how this request's IP address was found."
+msgstr "Begin hier. Geeft aan of de spambescherming werkt: eventuele problemen die moeten worden opgelost, de API-server en de gebruikte sleutel, het aantal resterende verzoeken voor vandaag, elke module (de koppeling met een formulier, reactie- of winkelplugin) en of deze de inzendingen controleert, en hoe het IP-adres van dit verzoek is vastgesteld."
+
+#: includes/class-abilities.php:98
+msgid "Get the spam protection settings"
+msgstr "Bekijk de instellingen voor spambescherming"
+
+#: includes/class-abilities.php:99
+msgid "Lists every setting with its value, default, allowed values and what it does. The site-wide settings apply to every module; each module whose plugin is active also has its own. The API key is not included."
+msgstr "Geeft een overzicht van alle instellingen, met de bijbehorende waarde, standaardwaarde, toegestane waarden en wat ze doen. De instellingen voor de hele site gelden voor elke module; elke module waarvan de plug-in actief is, heeft ook zijn eigen instellingen. De API-sleutel is niet opgenomen."
+
+#: includes/class-abilities.php:108
+msgid "Change the spam protection settings"
+msgstr "De instellingen voor spambescherming wijzigen"
+
+#: includes/class-abilities.php:109
+msgid "Changes the settings given and leaves the rest alone. If any value is refused, nothing is changed. Returns each changed setting's previous value, so a change can be undone. A module switched on or off starts or stops with the next request. The country, alphabet and data-centre rules, and refusing messages that might be spam, can stop genuine messages: ask the site's owner before turning them on."
+msgstr "Wijzigt de opgegeven instellingen en laat de rest ongewijzigd. Als een waarde wordt geweigerd, wordt er niets gewijzigd. Geeft de vorige waarde van elke gewijzigde instelling terug, zodat een wijziging ongedaan kan worden gemaakt. Een module die is in- of uitgeschakeld, wordt bij het volgende verzoek gestart of gestopt. De regels voor land, alfabet en datacenter, en het weigeren van berichten die mogelijk spam zijn, kunnen legitieme berichten tegenhouden: vraag de eigenaar van de site om toestemming voordat u deze inschakelt."
+
+#: includes/class-abilities.php:118
+msgid "Set the API key"
+msgstr "Stel de API-sleutel in"
+
+#: includes/class-abilities.php:119
+msgid "Stores the API key, replacing any stored one. Refused when the key is set in wp-config.php. The key is never returned, only its first and last characters. Run test-connection next, to check that it works."
+msgstr "Slaat de API-sleutel op en vervangt daarmee eventuele eerder opgeslagen sleutels. Wordt geweigerd als de sleutel al in wp-config.php is ingesteld. De sleutel wordt nooit teruggegeven, alleen het eerste en laatste teken ervan. Voer vervolgens test-connection uit om te controleren of het werkt."
+
+#: includes/class-abilities.php:144
+msgid "Test the API connection"
+msgstr "Controleer de API-verbinding"
+
+#: includes/class-abilities.php:145
+msgid "Calls the API with the configured key, and reports whether it was accepted, the daily quota, and why it failed if it did. Uses none of the quota."
+msgstr "Roept de API aan met de geconfigureerde sleutel en geeft aan of deze is geaccepteerd, wat de dagelijkse quota is en, indien de aanroep is mislukt, de reden daarvoor. Er wordt geen gebruik gemaakt van de quota."
+
+#: includes/class-abilities.php:154
+msgid "Test a contact message"
+msgstr "Een contactbericht testen"
+
+#: includes/class-abilities.php:155
+msgid "Sends a made-up contact message to the API for a verdict, with this site's country and alphabet rules. Uses one call of the daily quota. Nothing is delivered, or kept in Activity. The message is sent from a reserved test address with no country, so it can't show the effect of the country or data-centre rule. It doesn't go through a form: to test a form plugin's module, submit the form itself. Use made-up details, never a real person's."
+msgstr "Verzendt een verzonnen contactbericht naar de API voor een beoordeling, op basis van de land- en alfabetregels van deze site. Hiermee wordt één oproep van het dagelijkse quotum gebruikt. Er wordt niets afgeleverd en er wordt niets bijgehouden in Activiteit. Het bericht wordt verzonden vanaf een gereserveerd testadres zonder land, zodat het effect van de land- of datacenterregel niet kan worden getoond. Het wordt niet via een formulier verzonden: om de module van een formulierplugin te testen, dient u het formulier zelf in te dienen. Gebruik verzonnen gegevens, nooit die van een echte persoon."
+
+#: includes/class-abilities.php:195
+#: includes/class-activity-page.php:87
+#: includes/class-settings-page.php:128
+#: includes/class-settings-page.php:155
+msgid "You are not allowed to do that."
+msgstr "Dat mag je niet doen."
+
+#. translators: %s is the name of a wp-config.php constant
+#: includes/class-abilities.php:307
+#, php-format
+msgid "The API key is set by %s in wp-config.php, so it can only be changed there."
+msgstr "De API-sleutel wordt ingesteld door %s in wp-config.php, dus deze kan alleen daar worden gewijzigd."
+
+#: includes/class-abilities.php:310
+msgid "The API key is empty."
+msgstr "De API-sleutel is leeg."
+
+#: includes/class-abilities.php:373
+msgid "A form would refuse this message."
+msgstr "Een formulier zou dit bericht afwijzen."
+
+#: includes/class-abilities.php:375
+msgid "A form would deliver this message with the subject prefix, or refuse it if its module is set to refuse messages that might be spam."
+msgstr "Een formulier zou dit bericht met het onderwerpvoorvoegsel doorgeven, of het afwijzen als de module zo is ingesteld dat berichten die mogelijk spam zijn, worden geweigerd."
+
+#: includes/class-abilities.php:377
+msgid "A form would deliver this message."
+msgstr "Via een formulier zou dit bericht worden verzonden."
+
+#. translators: 1: the plugin name, SpamShield, 2: the older plugin's name, Spam Shield
+#: includes/class-abilities.php:456
+#: includes/class-plugin.php:523
+#, php-format
+msgid "The older %2$s plugin is still active, so %1$s is not checking anything. This stops every submission being checked twice."
+msgstr "De oudere %2$s-plug-in is nog steeds actief, dus %1$s controleert niets. Dit voorkomt dat elke inzending twee keer wordt gecontroleerd."
+
+#. translators: 1: a module id such as contact-form-7, 2: the plugin name, SpamShield
+#: includes/class-abilities.php:471
+#: includes/class-plugin.php:541
+#, php-format
+msgid "The %2$s %1$s module failed to start, so it is not checking anything."
+msgstr "De module %2$s %1$s kon niet worden gestart, dus er wordt niets gecontroleerd."
+
+#. translators: %s is a list of setting names
+#: includes/class-abilities.php:670
+#, php-format
+msgid "These settings could not be saved: %s. Any others were. Run get-settings to see the current values."
+msgstr "Deze instellingen konden niet worden opgeslagen: %s. De overige instellingen zijn wel opgeslagen. Voer get-settings uit om de huidige waarden te bekijken."
+
 #. translators: %s is the plugin name, SpamShield
 #: includes/class-activity-page.php:27
 #: includes/class-activity-page.php:39
@@ -138,12 +239,6 @@ msgstr "%s-activiteit"
 msgctxt "admin menu item; recent spam checks"
 msgid "Activity"
 msgstr "Activiteit"
-
-#: includes/class-activity-page.php:87
-#: includes/class-settings-page.php:128
-#: includes/class-settings-page.php:155
-msgid "You are not allowed to do that."
-msgstr "Dat mag je niet doen."
 
 #: includes/class-activity-page.php:106
 msgid "Entries per page"
@@ -408,31 +503,31 @@ msgid "Sorry, our spam filter stopped your message, so it was not sent."
 msgstr "Sorry, ons spamfilter heeft je bericht tegengehouden, waardoor het niet is verzonden."
 
 #. translators: 1: the older plugin's name, Spam Shield, 2: the plugin name, SpamShield
-#: includes/class-plugin.php:327
+#: includes/class-plugin.php:353
 #, php-format
 msgid "This is the older %1$s 2.x. %2$s is paused while it is active, so nothing is checked twice. Deactivate it to switch over: %2$s copies across the settings they share."
 msgstr "Dit is de oudere %1$s 2.x. %2$s wordt gepauzeerd terwijl deze actief is, zodat niets dubbel wordt gecontroleerd. Deactiveer deze om over te schakelen: %2$s kopieert de instellingen die ze delen."
 
 #. translators: 1: the older plugin's name, Spam Shield, 2: the plugin name, SpamShield
-#: includes/class-plugin.php:330
+#: includes/class-plugin.php:356
 #, php-format
 msgid "This is the older %1$s 2.x, and %2$s has taken over from it. Keep it until you are sure you won't switch back, then delete it."
 msgstr "Dit is de oudere versie %1$s 2.x, en %2$s heeft deze vervangen. Bewaar deze totdat u zeker weet dat u niet meer teruggaat naar de oude versie, en verwijder hem daarna."
 
 #. translators: %s is the plugin name, SpamShield
-#: includes/class-plugin.php:339
+#: includes/class-plugin.php:365
 #, php-format
 msgid "Replaced by %s."
 msgstr "Vervangen door %s."
 
 #. translators: %s is the older plugin's name, Spam Shield
-#: includes/class-plugin.php:357
+#: includes/class-plugin.php:383
 #, php-format
 msgid "Replaces %s 2.x"
 msgstr "Vervangt %s 2.x"
 
 #. translators: 1: a number of days, 2: the plugin name, SpamShield
-#: includes/class-plugin.php:448
+#: includes/class-plugin.php:474
 #, php-format
 msgid "To protect this site from spam and abuse, what you submit through its forms (your name, email address, message and IP address, and details of your browser) is checked by the %2$s service. A copy is kept on this site for %1$d day, so that a message blocked by mistake can be found and answered, and is then deleted."
 msgid_plural "To protect this site from spam and abuse, what you submit through its forms (your name, email address, message and IP address, and details of your browser) is checked by the %2$s service. A copy is kept on this site for %1$d days, so that a message blocked by mistake can be found and answered, and is then deleted."
@@ -440,52 +535,40 @@ msgstr[0] "Om deze site te beschermen tegen spam en misbruik, wordt wat u via de
 msgstr[1] "Om deze site te beschermen tegen spam en misbruik, wordt wat u via de formulieren verstuurt (uw naam, e-mailadres, bericht en IP-adres, en gegevens over uw browser) gecontroleerd door de %2$s-service. Er wordt een kopie op deze site bewaard gedurende %1$d dagen, zodat een per ongeluk geblokkeerd bericht kan worden teruggevonden en beantwoord, waarna het wordt verwijderd."
 
 #. translators: %s is the plugin name, SpamShield
-#: includes/class-plugin.php:495
+#: includes/class-plugin.php:521
 #, php-format
 msgid "%s is paused."
 msgstr "%s is gepauzeerd."
 
-#. translators: 1: the plugin name, SpamShield, 2: the older plugin's name, Spam Shield
-#: includes/class-plugin.php:497
-#, php-format
-msgid "The older %2$s plugin is still active, so %1$s is not checking anything. This stops every submission being checked twice."
-msgstr "De oudere %2$s-plug-in is nog steeds actief, dus %1$s controleert niets. Dit voorkomt dat elke inzending twee keer wordt gecontroleerd."
-
 #. translators: %s is the plugin name, SpamShield
-#: includes/class-plugin.php:503
+#: includes/class-plugin.php:529
 #, php-format
 msgid "%s cannot reach the API, so submissions are not being checked."
 msgstr "%s kan geen verbinding maken met de API, waardoor inzendingen niet worden gecontroleerd."
 
-#: includes/class-plugin.php:505
+#: includes/class-plugin.php:531
 msgctxt "messages sent through website forms still arrive"
 msgid "Submissions are still delivered."
 msgstr "Inzendingen worden nog steeds afgeleverd."
 
-#. translators: 1: a module id such as contact-form-7, 2: the plugin name, SpamShield
-#: includes/class-plugin.php:515
-#, php-format
-msgid "The %2$s %1$s module failed to start, so it is not checking anything."
-msgstr "De module %2$s %1$s kon niet worden gestart, dus er wordt niets gecontroleerd."
-
 #. translators: 1: a number of settings, 2: the plugin name, SpamShield, 3: the older plugin's name, Spam Shield
-#: includes/class-plugin.php:528
+#: includes/class-plugin.php:554
 #, php-format
 msgid "%2$s copied %1$d setting from the older %3$s plugin."
 msgid_plural "%2$s copied %1$d settings from the older %3$s plugin."
 msgstr[0] "%2$s heeft %1$d instelling(en) gekopieerd uit de oudere %3$s-plug-in."
 msgstr[1] "%2$s heeft %1$d instellingen gekopieerd uit de oudere %3$s-plug-in."
 
-#: includes/class-plugin.php:534
+#: includes/class-plugin.php:560
 msgid "Settings you had already saved here were left alone."
 msgstr "Instellingen die je hier al had opgeslagen, bleven ongewijzigd."
 
-#: includes/class-plugin.php:536
+#: includes/class-plugin.php:562
 msgid "Review them"
 msgstr "Bekijk ze"
 
 #. translators: %s is the plugin name, SpamShield
-#: includes/class-plugin.php:547
+#: includes/class-plugin.php:573
 #, php-format
 msgid "%s cannot see visitors' real IP addresses."
 msgstr "%s kan de echte IP-adressen van bezoekers niet zien."
@@ -534,7 +617,7 @@ msgid "Advanced"
 msgstr "Geavanceerd"
 
 #: includes/class-settings-page.php:225
-#: includes/class-settings-page.php:712
+#: includes/class-settings-page.php:719
 msgid "API key"
 msgstr "API-sleutel"
 
@@ -545,7 +628,7 @@ msgid "The key from your %s account. It starts with ss_."
 msgstr "De sleutel van uw %s-account. Deze begint met ss_."
 
 #: includes/class-settings-page.php:232
-#: includes/class-settings-page.php:702
+#: includes/class-settings-page.php:709
 msgctxt "setting; the address of the server that provides the API"
 msgid "API server"
 msgstr "API-server"
@@ -585,7 +668,7 @@ msgid "Only accept messages from these countries"
 msgstr "Accepteer alleen berichten uit deze landen"
 
 #: includes/class-settings-page.php:257
-#: includes/class-settings-page.php:499
+#: includes/class-settings-page.php:505
 msgid "Countries"
 msgstr "Landen"
 
@@ -659,15 +742,25 @@ msgstr "Elk record bevat de gegevens die de bezoeker heeft verzonden, inclusief 
 #. translators: %s is the plugin name, SpamShield
 #: includes/class-settings-page.php:306
 #, php-format
+msgid "Let AI agents set up %s"
+msgstr "Laat AI-agenten %s instellen"
+
+#: includes/class-settings-page.php:307
+msgid "An AI agent that connects to this site as an administrator can then read and change these settings, and test them. It can never see Activity, read the API key, or change the API server."
+msgstr "Een AI-agent die als beheerder verbinding maakt met deze site, kan deze instellingen vervolgens inzien, wijzigen en testen. Hij kan nooit de activiteit inzien, de API-sleutel lezen of de API-server wijzigen."
+
+#. translators: %s is the plugin name, SpamShield
+#: includes/class-settings-page.php:312
+#, php-format
 msgid "Delete all %s data when the plugin is deleted"
 msgstr "Verwijder alle %s-gegevens wanneer de plug-in wordt verwijderd"
 
-#: includes/class-settings-page.php:307
+#: includes/class-settings-page.php:313
 msgid "Deleting the plugin from the Plugins screen then also deletes its settings, caches and activity. Deactivating it never deletes anything."
 msgstr "Als je de plug-in verwijdert via het scherm ‘Plug-ins’, worden ook de instellingen, de cache en de activiteit ervan verwijderd. Als je de plug-in deactiveert, wordt er nooit iets verwijderd."
 
 #. translators: 1: number of countries, 2: their codes, such as BR, RU
-#: includes/class-settings-page.php:371
+#: includes/class-settings-page.php:377
 #, php-format
 msgid "blocking %1$d country (%2$s)"
 msgid_plural "blocking %1$d countries (%2$s)"
@@ -675,274 +768,279 @@ msgstr[0] "%1$d land (%2$s) blokkeren"
 msgstr[1] "%1$d landen blokkeren (%2$s)"
 
 #. translators: 1: number of countries, 2: their codes, such as GB, IE
-#: includes/class-settings-page.php:374
+#: includes/class-settings-page.php:380
 #, php-format
 msgid "only accepting %1$d country (%2$s)"
 msgid_plural "only accepting %1$d countries (%2$s)"
 msgstr[0] "alleen %1$d land (%2$s) geaccepteerd"
 msgstr[1] "alleen %1$d landen (%2$s) geaccepteerd"
 
-#: includes/class-settings-page.php:381
+#: includes/class-settings-page.php:387
 msgid "refusing messages written mostly in other alphabets"
 msgstr "berichten weigeren die grotendeels in andere alfabetten zijn geschreven"
 
-#: includes/class-settings-page.php:382
+#: includes/class-settings-page.php:388
 msgid "refusing messages written mostly in Cyrillic"
 msgstr "berichten weigeren die grotendeels in het Cyrillisch zijn geschreven"
 
-#: includes/class-settings-page.php:391
+#: includes/class-settings-page.php:397
 msgid "blocking data centres"
 msgstr "het blokkeren van datacentra"
 
-#: includes/class-settings-page.php:400
+#: includes/class-settings-page.php:406
 msgid "Site-wide rules in force here: none."
 msgstr "Algemene regels die hier gelden: geen."
 
 #. translators: %s is a list of rules, such as "blocking 4 countries (BR, BY, IR, RU); blocking data centres"
-#: includes/class-settings-page.php:403
+#: includes/class-settings-page.php:409
 #, php-format
 msgid "Site-wide rules in force here: %s."
 msgstr "Hier gelden de volgende regels voor de hele site: %s."
 
-#: includes/class-settings-page.php:496
+#: includes/class-settings-page.php:502
 msgid "Connection"
 msgstr "Verbinding"
 
-#: includes/class-settings-page.php:497
+#: includes/class-settings-page.php:503
 msgctxt "settings section heading; the WordPress Dashboard"
 msgid "Dashboard"
 msgstr "Dashboard"
 
-#: includes/class-settings-page.php:498
+#: includes/class-settings-page.php:504
 msgctxt "settings section heading; the log of recent checks"
 msgid "Activity"
 msgstr "Activiteit"
 
-#: includes/class-settings-page.php:499
+#: includes/class-settings-page.php:505
 msgid "The country is looked up from the visitor's address. When it can't be found, the rule doesn't apply."
 msgstr "Het land wordt opgevraagd op basis van het adres van de bezoeker. Als het niet kan worden gevonden, is de regel niet van toepassing."
 
-#: includes/class-settings-page.php:500
+#: includes/class-settings-page.php:506
 msgid "Alphabets"
 msgstr "Alfabetten"
 
-#: includes/class-settings-page.php:501
+#: includes/class-settings-page.php:507
 msgid "Data centres"
 msgstr "Datacenters"
 
-#: includes/class-settings-page.php:502
+#: includes/class-settings-page.php:508
 msgid "Uncertain messages"
 msgstr "Onduidelijke berichten"
 
-#: includes/class-settings-page.php:503
+#: includes/class-settings-page.php:509
 msgid "Proxies"
 msgstr "Proxyservers"
 
-#: includes/class-settings-page.php:503
+#: includes/class-settings-page.php:509
 msgid "Only needed when the site sits behind a proxy or load balancer other than Cloudflare. Without it, every visitor appears to come from the proxy."
 msgstr "Dit is alleen nodig als de website achter een andere proxy of load balancer dan Cloudflare staat. Zonder deze instelling lijkt het alsof elke bezoeker via de proxy komt."
 
-#: includes/class-settings-page.php:504
+#: includes/class-settings-page.php:510
+msgctxt "settings section heading"
+msgid "AI agents"
+msgstr "AI-agenten"
+
+#: includes/class-settings-page.php:511
 msgctxt "settings section heading"
 msgid "Uninstall"
 msgstr "Verwijderen"
 
-#: includes/class-settings-page.php:559
+#: includes/class-settings-page.php:566
 msgid "Not a valid ss_ key"
 msgstr "Geen geldige ss_-sleutel"
 
-#: includes/class-settings-page.php:564
+#: includes/class-settings-page.php:571
 msgid "A key is already saved. Leave this empty to keep it, or enter a new one to replace it."
 msgstr "Er is al een sleutel opgeslagen. Laat dit veld leeg om de bestaande sleutel te behouden, of voer een nieuwe in om deze te vervangen."
 
 #. translators: %s is the name of a wp-config.php constant
-#: includes/class-settings-page.php:582
+#: includes/class-settings-page.php:589
 #, php-format
 msgid "Set by %s in wp-config.php."
 msgstr "Ingesteld door %s in wp-config.php."
 
 #. translators: %s is the plugin name, SpamShield
-#: includes/class-settings-page.php:619
+#: includes/class-settings-page.php:626
 #, php-format
 msgid "These rules apply to every module. No module is in use yet: none of the plugins %s works with is installed."
 msgstr "Deze regels gelden voor elke module. Er is nog geen module in gebruik: geen van de plug-ins waarmee %s werkt, is geïnstalleerd."
 
 #. translators: 1: a list of module names, such as "Contact Form 7", 2: the plugin name, SpamShield
-#: includes/class-settings-page.php:622
+#: includes/class-settings-page.php:629
 #, php-format
 msgid "These rules apply to every module, and so to everything %2$s checks on this site. In use here: %1$s. Settings for one module only are on the Modules tab."
 msgstr "Deze regels gelden voor elke module, en dus voor alles wat %2$s op deze site controleert. Hier gebruikt: %1$s. Instellingen voor slechts één module staan op het tabblad Modules."
 
 #. translators: %s is the plugin name, SpamShield
-#: includes/class-settings-page.php:625
+#: includes/class-settings-page.php:632
 #, php-format
 msgid "Each module connects %s to one plugin. The settings here apply to that plugin only. The rules on the Protection tab apply to every module."
 msgstr "Elke module koppelt %s aan één plug-in. De instellingen hier gelden alleen voor die plug-in. De regels op het tabblad ‘Bescherming’ gelden voor elke module."
 
-#: includes/class-settings-page.php:642
+#: includes/class-settings-page.php:649
 msgid "the default"
 msgstr "de standaardinstelling"
 
 #. translators: %s is the name of a wp-config.php constant
-#: includes/class-settings-page.php:646
-#: includes/class-settings-page.php:667
+#: includes/class-settings-page.php:653
+#: includes/class-settings-page.php:674
 #, php-format
 msgid "%s in wp-config.php"
 msgstr "%s in wp-config.php"
 
-#: includes/class-settings-page.php:648
-#: includes/class-settings-page.php:667
+#: includes/class-settings-page.php:655
+#: includes/class-settings-page.php:674
 msgid "the setting below"
 msgstr "de onderstaande instelling"
 
-#: includes/class-settings-page.php:655
+#: includes/class-settings-page.php:662
 msgctxt "status of a server"
 msgid "Not reachable just now"
 msgstr "Momenteel niet bereikbaar"
 
 #. translators: %s is an API kind such as contact-message
-#: includes/class-settings-page.php:662
+#: includes/class-settings-page.php:669
 #, php-format
 msgid "%s (switched off)"
 msgstr "%s (uitgeschakeld)"
 
 #. translators: 1: an API server URL or a shortened API key, 2: where it came from, such as "the setting below"
-#: includes/class-settings-page.php:671
-#: includes/class-settings-page.php:694
+#: includes/class-settings-page.php:678
+#: includes/class-settings-page.php:701
 #, php-format
 msgid "%1$s (from %2$s)"
 msgstr "%1$s (van %2$s)"
 
 #. translators: %s is the name of a wp-config.php constant
-#: includes/class-settings-page.php:674
+#: includes/class-settings-page.php:681
 #, php-format
 msgid "%s in wp-config.php is not a valid ss_ key."
 msgstr "%s in wp-config.php is geen geldige ss_-sleutel."
 
-#: includes/class-settings-page.php:676
+#: includes/class-settings-page.php:683
 msgid "The stored key is not a valid ss_ key. Enter it again below."
 msgstr "De opgeslagen sleutel is geen geldige ss_-sleutel. Voer deze hieronder nogmaals in."
 
-#: includes/class-settings-page.php:678
+#: includes/class-settings-page.php:685
 msgid "Not set. Enter it below."
 msgstr "Niet ingesteld. Voer het hieronder in."
 
-#: includes/class-settings-page.php:681
-#: includes/class-settings-page.php:733
+#: includes/class-settings-page.php:688
+#: includes/class-settings-page.php:740
 msgid "Not known yet"
 msgstr "Nog niet bekend"
 
 #. translators: 1: a number of API calls, 2: a date and time
-#: includes/class-settings-page.php:685
+#: includes/class-settings-page.php:692
 #, php-format
 msgid "%1$s (checked %2$s)"
 msgstr "%1$s (gecontroleerd %2$s)"
 
 #. translators: %s is where the API server URL came from, such as "the setting below"
-#: includes/class-settings-page.php:697
+#: includes/class-settings-page.php:704
 #, php-format
 msgid "Not valid (from %s), so nothing is being checked"
 msgstr "Ongeldig (afkomstig van %s), dus er wordt niets gecontroleerd"
 
-#: includes/class-settings-page.php:707
+#: includes/class-settings-page.php:714
 msgid "Server software"
 msgstr "Serversoftware"
 
-#: includes/class-settings-page.php:717
+#: includes/class-settings-page.php:724
 msgctxt "status label; an API request, not a phone call"
 msgid "Last successful call"
 msgstr "Laatste geslaagde API-aanroep"
 
-#: includes/class-settings-page.php:722
+#: includes/class-settings-page.php:729
 msgctxt "status label; an API request that failed"
 msgid "Last failure"
 msgstr "Laatste fout"
 
-#: includes/class-settings-page.php:723
+#: includes/class-settings-page.php:730
 msgid "None"
 msgstr "Geen"
 
-#: includes/class-settings-page.php:727
+#: includes/class-settings-page.php:734
 msgid "API calls available at last check"
 msgstr "API-aanroepen die bij de laatste controle beschikbaar waren"
 
-#: includes/class-settings-page.php:732
+#: includes/class-settings-page.php:739
 msgctxt "status label; the kinds of spam check that the server can do"
 msgid "Checks the server offers"
 msgstr "Controles die de server aanbiedt"
 
-#: includes/class-settings-page.php:762
+#: includes/class-settings-page.php:769
 msgid "the connection itself (REMOTE_ADDR)"
 msgstr "de verbinding zelf (REMOTE_ADDR)"
 
-#: includes/class-settings-page.php:763
+#: includes/class-settings-page.php:770
 msgid "Cloudflare's CF-Connecting-IP header"
 msgstr "De CF-Connecting-IP-header van Cloudflare"
 
-#: includes/class-settings-page.php:764
+#: includes/class-settings-page.php:771
 msgid "the trusted proxy's header"
 msgstr "de header van de vertrouwde proxy"
 
-#: includes/class-settings-page.php:765
+#: includes/class-settings-page.php:772
 msgid "nowhere: no trustworthy address"
 msgstr "nergens: geen betrouwbaar adres"
 
 #. translators: %s is the plugin name, SpamShield
-#: includes/class-settings-page.php:772
+#: includes/class-settings-page.php:779
 #, php-format
 msgid "Your address, as %s sees it"
 msgstr "Uw adres, zoals %s dat ziet"
 
-#: includes/class-settings-page.php:773
+#: includes/class-settings-page.php:780
 msgid "Unknown"
 msgstr "Onbekend"
 
-#: includes/class-settings-page.php:777
+#: includes/class-settings-page.php:784
 msgctxt "status label; where the visitor's IP address was read from"
 msgid "Found from"
 msgstr "Gevonden op"
 
-#: includes/class-settings-page.php:782
+#: includes/class-settings-page.php:789
 msgid "Connection address (REMOTE_ADDR)"
 msgstr "Verbindingsadres (REMOTE_ADDR)"
 
-#: includes/class-settings-page.php:783
+#: includes/class-settings-page.php:790
 msgid "Missing or invalid"
 msgstr "Ontbrekend of ongeldig"
 
-#: includes/class-settings-page.php:787
+#: includes/class-settings-page.php:794
 msgid "Problem"
 msgstr "Probleem"
 
-#: includes/class-settings-page.php:788
+#: includes/class-settings-page.php:795
 msgid "None found"
 msgstr "Geen resultaten gevonden"
 
-#: includes/class-settings-page.php:827
+#: includes/class-settings-page.php:834
 msgctxt "status; the plugin is scanning submitted forms for spam"
 msgid "Checking submissions"
 msgstr "Inzendingen controleren"
 
 #. translators: %s is the older plugin's name, Spam Shield
-#: includes/class-settings-page.php:829
+#: includes/class-settings-page.php:836
 #, php-format
 msgid "Paused while the older %s plugin is active"
 msgstr "Gepauzeerd terwijl de oudere %s-plug-in actief is"
 
-#: includes/class-settings-page.php:830
+#: includes/class-settings-page.php:837
 msgctxt "status of a feature; disabled"
 msgid "Switched off"
 msgstr "Uitgeschakeld"
 
-#: includes/class-settings-page.php:831
+#: includes/class-settings-page.php:838
 msgid "Standing down: the API server does not offer this check"
 msgstr "Niet beschikbaar: de API-server biedt deze controle niet aan"
 
-#: includes/class-settings-page.php:832
+#: includes/class-settings-page.php:839
 msgid "Failed to start; see the notice above"
 msgstr "Kan niet worden gestart; zie de mededeling hierboven"
 
-#: includes/class-settings-page.php:855
+#: includes/class-settings-page.php:862
 msgid "Never"
 msgstr "Nooit"
 
@@ -981,12 +1079,12 @@ msgid "These are not IP addresses or ranges: %s"
 msgstr "Dit zijn geen IP-adressen of IP-bereiken: %s"
 
 #. translators: 1: lowest allowed number, 2: highest allowed number
-#: includes/class-settings.php:418
+#: includes/class-settings.php:422
 #, php-format
 msgid "Enter a whole number from %1$d to %2$d."
 msgstr "Voer een geheel getal in tussen %1$d en %2$d."
 
-#: includes/class-settings.php:439
+#: includes/class-settings.php:443
 msgid "That is not a valid email address."
 msgstr "Dat is geen geldig e-mailadres."
 
