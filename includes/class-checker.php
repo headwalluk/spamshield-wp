@@ -112,6 +112,33 @@ class Checker {
 	}
 
 	/**
+	 * Check a made-up submission from an administrator, with the site's country and script rules.
+	 *
+	 * Sent from TEST_MESSAGE_IP with no browser details, and kept out of the flood count, the activity
+	 * log and the spamshield_verdict filter. The data-centre rule can't apply to that address.
+	 *
+	 * @since 3.2.0
+	 * @param Submission $submission The submission.
+	 * @return Verdict The verdict.
+	 */
+	public function check_test_submission( Submission $submission ): Verdict {
+		$object_type = $submission->get_object_type();
+		$verdict     = null;
+
+		if ( ! Plugin::instance()->is_active() ) {
+			$verdict = new Verdict( VERDICT_NONE, VERDICT_REASON_INACTIVE );
+		} elseif ( false === $this->api_client->is_kind_enabled( $object_type ) ) {
+			$verdict = new Verdict( VERDICT_NONE, VERDICT_REASON_KIND_UNAVAILABLE );
+		} elseif ( ! $this->has_text( $submission ) ) {
+			$verdict = new Verdict( VERDICT_NONE, VERDICT_REASON_NO_TEXT );
+		} else {
+			$verdict = $this->build_verdict( $this->api_client->classify( $object_type, $submission->to_request_body( array( 'ip' => TEST_MESSAGE_IP ), get_policy_block( $object_type ) ) ) );
+		}
+
+		return $verdict;
+	}
+
+	/**
 	 * Check whether a contact message has any text to score. The API marks an empty one down as malformed.
 	 *
 	 * @since 3.1.0

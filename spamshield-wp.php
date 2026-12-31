@@ -50,6 +50,7 @@ require_once SPAMSHIELD_WP_PATH . 'includes/class-settings-page.php';
 require_once SPAMSHIELD_WP_PATH . 'includes/class-activity-page.php';
 require_once SPAMSHIELD_WP_PATH . 'includes/class-dashboard-widget.php';
 require_once SPAMSHIELD_WP_PATH . 'includes/class-legacy-import.php';
+require_once SPAMSHIELD_WP_PATH . 'includes/class-abilities.php';
 require_once SPAMSHIELD_WP_PATH . 'includes/class-plugin.php';
 
 // Updates from GitHub releases: admin, cron and WP-CLI only, where WordPress checks for updates.

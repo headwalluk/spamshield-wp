@@ -344,6 +344,10 @@ class Settings {
 				'min'     => ACTIVITY_RETENTION_MIN_DAYS,
 				'max'     => ACTIVITY_RETENTION_MAX_DAYS,
 			),
+			OPTION_ABILITIES_ENABLED        => array(
+				'type'    => Option_Schema::TYPE_BOOL,
+				'default' => DEFAULT_ABILITIES_ENABLED,
+			),
 			OPTION_DELETE_DATA_ON_UNINSTALL => array(
 				'type'    => Option_Schema::TYPE_BOOL,
 				'default' => DEFAULT_DELETE_DATA_ON_UNINSTALL,

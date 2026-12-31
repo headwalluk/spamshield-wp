@@ -52,6 +52,7 @@ const OPTION_LEGACY_IMPORT            = 'spamshield_legacy_import';
 const OPTION_ACTIVITY_RETENTION_DAYS  = 'spamshield_activity_retention_days';
 const OPTION_DASHBOARD_WIDGET         = 'spamshield_dashboard_widget';
 const OPTION_DB_VERSION               = 'spamshield_db_version';
+const OPTION_ABILITIES_ENABLED        = 'spamshield_abilities_enabled';
 
 /**
  * Transients.
@@ -429,6 +430,30 @@ const QUOTA_REFRESH_AFTER_SECS   = HOUR_IN_SECONDS;
 const QUOTA_REFRESH_TIMEOUT_SECS = 3;
 
 /**
+ * Abilities API: the category and ability names, which are public contracts, and the core settings
+ * an agent can read but not change. See docs/developers/abilities.md.
+ *
+ * @since 3.2.0
+ */
+const ABILITY_CATEGORY           = 'spamshield';
+const ABILITY_GET_STATUS         = 'spamshield/get-status';
+const ABILITY_GET_SETTINGS       = 'spamshield/get-settings';
+const ABILITY_UPDATE_SETTINGS    = 'spamshield/update-settings';
+const ABILITY_SET_API_KEY        = 'spamshield/set-api-key';
+const ABILITY_TEST_CONNECTION    = 'spamshield/test-connection';
+const ABILITY_TEST_MESSAGE       = 'spamshield/test-message';
+const ABILITY_READ_ONLY_SETTINGS = array( OPTION_API_BASE_URL, OPTION_ABILITIES_ENABLED, OPTION_DELETE_DATA_ON_UNINSTALL );
+
+/**
+ * Test messages: the longest one, and its sender's address. That is TEST-NET-2, reserved for
+ * documentation, so a spam verdict is never recorded against a real address.
+ *
+ * @since 3.2.0
+ */
+const TEST_MESSAGE_IP        = '198.51.100.23';
+const TEST_MESSAGE_MAX_CHARS = 5000;
+
+/**
  * Defaults.
  *
  * @since 0.1.0
@@ -443,6 +468,7 @@ const DEFAULT_SCRIPT_RULE              = SCRIPT_RULE_OFF;
 const DEFAULT_BLOCK_DATA_CENTRES       = false;
 const DEFAULT_ACTIVITY_RETENTION_DAYS  = 30;
 const DEFAULT_DASHBOARD_WIDGET         = true;
+const DEFAULT_ABILITIES_ENABLED        = true;
 
 /**
  * The legacy spam-shield plugin's options, read once by Legacy_Import and never written.

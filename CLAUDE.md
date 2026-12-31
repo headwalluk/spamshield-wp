@@ -77,6 +77,7 @@ and stays passive while that plugin is active.
 | `includes/class-contact-message-module.php` | Shared by the WPForms, Gravity Forms, Forminator, Elementor Pro, Beaver Builder and Spectra modules: settings, field mapping, refusal, subject prefix. Internal, not part of the contract |
 | `includes/class-settings.php` | Typed, validated reads of every setting, and their sanitisers. Holds no translated text, since settings are read before `init` |
 | `includes/class-settings-page.php` | The schema-driven settings page, which adds the labels |
+| `includes/class-abilities.php` | The `spamshield/*` abilities for AI agents, over REST and MCP: status, settings, API key and tests. Never the activity log, the full key or a writable API server (`docs/developers/abilities.md`) |
 | `includes/class-github-updater.php` | In-plugin updater, copied from Quick 2FA with only its `namespace` and `@package` lines changed. Fixes go into Quick 2FA first |
 | `modules/<id>/` | Core modules, one directory each |
 
@@ -85,6 +86,8 @@ and stays passive while that plugin is active.
 - `Visitor_Ip`: every verdict, and every spam event written against an IP, depends on it.
   Changes run `dev-notes/testing/visitor-ip-harness.php` (pure PHP, no WordPress)
 - `Checker::check()` and each module's verdict handling: a bug here blocks real messages
+- `Abilities`: lets an agent change settings. A new core setting is writable by agents unless it is in
+  `ABILITY_READ_ONLY_SETTINGS`, so decide that when adding one
 - **Fail open.** Nothing blocks except an API `spam` verdict, a site rule the site turned on
   (data centres, flood), or a site's own `spamshield_verdict` filter
 
@@ -96,9 +99,9 @@ quota is 100 calls a day, and no corpus or bulk run goes against `api.spamshield
 ## Public contracts
 
 Hooks (`spamshield_register_modules`, `spamshield_verdict`, `spamshield_api_base_url`, …),
-public functions, option keys, CF7 mail tags and the module base class are contracts from their
-first release. Module option keys are `spamshield_<module id, hyphens as underscores>_<name>`,
-built by `Module::get_option_key()`.
+public functions, option keys, CF7 mail tags, ability names with their input and output fields, and
+the module base class are contracts from their first release. Module option keys are
+`spamshield_<module id, hyphens as underscores>_<name>`, built by `Module::get_option_key()`.
 
 <!-- wp-translate:begin v=1.2.0 hash=4ab4c3c6e462af86ac31049c9c3618a69e3fd7166c92ef3f812a5bae1356788a -->
 ## Translating this plugin (wp-translate conventions)

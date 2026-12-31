@@ -300,6 +300,12 @@ class Settings_Page {
 					'label'   => __( 'Keep activity for (days)', 'spamshield-wp' ),
 					'help'    => __( 'Each entry holds what the visitor sent, including their message and IP address, so a message blocked by mistake can be found. Older entries are deleted once a day, and only the newest 10,000 are kept. Say how long in your privacy policy: WordPress suggests some wording in Settings, Privacy.', 'spamshield-wp' ),
 				),
+				OPTION_ABILITIES_ENABLED        => array(
+					'section' => 'agents',
+					/* translators: %s is the plugin name, SpamShield */
+					'label'   => sprintf( __( 'Let AI agents set up %s', 'spamshield-wp' ), PLUGIN_NAME ),
+					'help'    => __( 'An AI agent that connects to this site as an administrator can then read and change these settings, and test them. It can never see Activity, read the API key, or change the API server.', 'spamshield-wp' ),
+				),
 				OPTION_DELETE_DATA_ON_UNINSTALL => array(
 					'section' => 'uninstall',
 					/* translators: %s is the plugin name, SpamShield */
@@ -501,6 +507,7 @@ class Settings_Page {
 			'data-centres' => array( __( 'Data centres', 'spamshield-wp' ), '' ),
 			'uncertain'    => array( __( 'Uncertain messages', 'spamshield-wp' ), '' ),
 			'proxy'        => array( __( 'Proxies', 'spamshield-wp' ), __( 'Only needed when the site sits behind a proxy or load balancer other than Cloudflare. Without it, every visitor appears to come from the proxy.', 'spamshield-wp' ) ),
+			'agents'       => array( _x( 'AI agents', 'settings section heading', 'spamshield-wp' ), '' ),
 			'uninstall'    => array( _x( 'Uninstall', 'settings section heading', 'spamshield-wp' ), '' ),
 		);
 

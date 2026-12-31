@@ -115,6 +115,14 @@ class Plugin {
 	private ?Visitor_Ip $visitor_ip = null;
 
 	/**
+	 * The abilities offered to AI agents, built on first use.
+	 *
+	 * @since 3.2.0
+	 * @var ?Abilities
+	 */
+	private ?Abilities $abilities = null;
+
+	/**
 	 * Get single instance of the class.
 	 *
 	 * @since 0.1.0
@@ -227,6 +235,20 @@ class Plugin {
 	}
 
 	/**
+	 * Get the abilities offered to AI agents.
+	 *
+	 * @since 3.2.0
+	 * @return Abilities The abilities.
+	 */
+	public function get_abilities(): Abilities {
+		if ( null === $this->abilities ) {
+			$this->abilities = new Abilities( $this->get_settings() );
+		}
+
+		return $this->abilities;
+	}
+
+	/**
 	 * Get the module registry.
 	 *
 	 * @since 0.10.0
@@ -272,6 +294,10 @@ class Plugin {
 		add_action( 'admin_notices', array( $this, 'admin_notices' ) );
 		add_action( 'admin_init', array( $this, 'add_privacy_policy_content' ) );
 		add_action( ACTIVITY_PRUNE_HOOK, array( $this, 'prune_activity' ) );
+
+		// Setting up and testing by AI agents, through the Abilities API.
+		add_action( 'wp_abilities_api_categories_init', array( $this->get_abilities(), 'register_category' ) );
+		add_action( 'wp_abilities_api_init', array( $this->get_abilities(), 'register_abilities' ) );
 
 		// Fires only when the value changes, from the settings page, WP-CLI or code.
 		add_action( 'add_option_' . OPTION_API_BASE_URL, array( $this, 'on_api_base_url_change' ) );

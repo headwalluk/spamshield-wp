@@ -55,6 +55,8 @@ Check `function_exists()` first if SpamShield might not be installed.
 | Filter | What it changes | Arguments |
 |---|---|---|
 | `spamshield_dashboard_widget_enabled` | Whether the Dashboard widget is shown. Runs after the setting | `bool $is_enabled` |
+| `spamshield_abilities_enabled` | Whether SpamShield's [abilities](abilities.md) are registered, from 3.2.0. Runs after the setting, so it can switch them off or on whatever the setting says. Add it before WordPress first loads its abilities: a plugin, must-use plugin or theme's `functions.php` is early enough | `bool $is_enabled` (the setting) |
+| `spamshield_abilities_capability` | The capability a user needs to run SpamShield's [abilities](abilities.md), from 3.2.0. They can change settings, so don't give it to anyone who shouldn't | `string $capability` (`manage_options`) |
 | `spamshield_updater_enabled` | Whether SpamShield checks GitHub for updates. Return false to manage updates another way; an update already offered is withdrawn | `bool $is_enabled` |
 
 ## Keeping a field out of the check
