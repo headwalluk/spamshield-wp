@@ -4,6 +4,12 @@ All notable changes to SpamShield will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.3.0] - 2026-12-31
+
+### Added
+
+- **AI agents can summarise recent activity.** The new `spamshield/get-activity-summary` ability counts the messages blocked, uncertain, allowed and refused for flooding on each day, so an agent can tell you that spam rose three days ago. It returns only counts, never a message or who sent it, with links to the Activity screen for you to open and sign in to yourself. It is covered by the same setting, filters and capability as the other abilities
+
 ## [3.2.0] - 2026-12-31
 
 ### Added

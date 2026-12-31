@@ -6,7 +6,7 @@ msgstr ""
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-31T18:26:43+00:00\n"
+"PO-Revision-Date: 2026-12-31T18:42:15+00:00\n"
 "POT-Creation-Date: 2026-12-29T19:53:24+00:00\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 "Project-Id-Version: SpamShield 3.0.0\n"
@@ -179,7 +179,15 @@ msgstr "Przetestuj wiadomość kontaktową"
 msgid "Sends a made-up contact message to the API for a verdict, with this site's country and alphabet rules. Uses one call of the daily quota. Nothing is delivered, or kept in Activity. The message is sent from a reserved test address with no country, so it can't show the effect of the country or data-centre rule. It doesn't go through a form: to test a form plugin's module, submit the form itself. Use made-up details, never a real person's."
 msgstr "Wysyła do API fikcyjną wiadomość kontaktową w celu uzyskania werdyktu, z uwzględnieniem zasad dotyczących kraju i alfabetu obowiązujących na tej stronie. Wykorzystuje jedno wywołanie z dziennego limitu. Żadna wiadomość nie jest dostarczana ani nie jest zapisywana w sekcji „Aktywność”. Wiadomość jest wysyłana z zarezerwowanego adresu testowego bez przypisania kraju, więc nie pozwala sprawdzić działania reguł dotyczących kraju ani centrum danych. Nie jest wysyłana za pośrednictwem formularza: aby przetestować moduł wtyczki formularza, należy samodzielnie przesłać formularz. Należy używać fikcyjnych danych, nigdy danych prawdziwych osób."
 
-#: includes/class-abilities.php:195
+#: includes/class-abilities.php:178
+msgid "Summarise recent spam activity"
+msgstr "Podsumuj ostatnią aktywność spamu"
+
+#: includes/class-abilities.php:179
+msgid "Counts the messages blocked, delivered and refused for flooding on each of the last few days, to show how much spam arrives and when it rose. Returns only counts, never the messages or who sent them. To see those, give the user the links: they open the Activity screen, where the user signs in to WordPress themselves."
+msgstr "Zlicza liczbę wiadomości zablokowanych, dostarczonych i odrzuconych z powodu nadmiernej liczby wysyłek w każdym z ostatnich kilku dni, aby pokazać, ile spamu napływa i kiedy nastąpił wzrost jego ilości. Zwraca wyłącznie liczby, nigdy same wiadomości ani informacje o ich nadawcach. Aby je wyświetlić, należy udostępnić użytkownikowi linki: otwierają one ekran „Aktywność”, na którym użytkownik samodzielnie loguje się do serwisu WordPress."
+
+#: includes/class-abilities.php:219
 #: includes/class-activity-page.php:87
 #: includes/class-settings-page.php:128
 #: includes/class-settings-page.php:155
@@ -187,43 +195,47 @@ msgid "You are not allowed to do that."
 msgstr "Nie wolno ci tego robić."
 
 #. translators: %s is the name of a wp-config.php constant
-#: includes/class-abilities.php:307
+#: includes/class-abilities.php:331
 #, php-format
 msgid "The API key is set by %s in wp-config.php, so it can only be changed there."
 msgstr "Klucz API jest ustawiony przez %s w pliku wp-config.php, więc można go zmienić tylko w tym miejscu."
 
-#: includes/class-abilities.php:310
+#: includes/class-abilities.php:334
 msgid "The API key is empty."
 msgstr "Klucz API jest pusty."
 
-#: includes/class-abilities.php:373
+#: includes/class-abilities.php:397
 msgid "A form would refuse this message."
 msgstr "Formularz odrzuciłby tę wiadomość."
 
-#: includes/class-abilities.php:375
+#: includes/class-abilities.php:399
 msgid "A form would deliver this message with the subject prefix, or refuse it if its module is set to refuse messages that might be spam."
 msgstr "Formularz mógłby dostarczyć tę wiadomość z tym prefiksem w temacie lub ją odrzucić, jeśli jego moduł jest skonfigurowany tak, by odrzucał wiadomości, które mogą być spamem."
 
-#: includes/class-abilities.php:377
+#: includes/class-abilities.php:401
 msgid "A form would deliver this message."
 msgstr "Formularz dostarczyłby tę wiadomość."
 
+#: includes/class-abilities.php:438
+msgid "The activity counts could not be read from the database."
+msgstr "Nie udało się odczytać liczby aktywności z bazy danych."
+
 #. translators: 1: the plugin name, SpamShield, 2: the older plugin's name, Spam Shield
-#: includes/class-abilities.php:456
+#: includes/class-abilities.php:558
 #: includes/class-plugin.php:523
 #, php-format
 msgid "The older %2$s plugin is still active, so %1$s is not checking anything. This stops every submission being checked twice."
 msgstr "Starsza wtyczka %2$s jest nadal aktywna, więc %1$s niczego nie sprawdza. Dzięki temu każde zgłoszenie nie jest sprawdzane dwukrotnie."
 
 #. translators: 1: a module id such as contact-form-7, 2: the plugin name, SpamShield
-#: includes/class-abilities.php:471
+#: includes/class-abilities.php:573
 #: includes/class-plugin.php:541
 #, php-format
 msgid "The %2$s %1$s module failed to start, so it is not checking anything."
 msgstr "Moduł %2$s %1$s nie uruchomił się, więc nie przeprowadza żadnych kontroli."
 
 #. translators: %s is a list of setting names
-#: includes/class-abilities.php:670
+#: includes/class-abilities.php:772
 #, php-format
 msgid "These settings could not be saved: %s. Any others were. Run get-settings to see the current values."
 msgstr "Nie udało się zapisać następujących ustawień: %s. Pozostałe zostały zapisane. Uruchom polecenie get-settings, aby wyświetlić bieżące wartości."
@@ -748,8 +760,8 @@ msgid "Let AI agents set up %s"
 msgstr "Pozwól agentom AI skonfigurować %s"
 
 #: includes/class-settings-page.php:307
-msgid "An AI agent that connects to this site as an administrator can then read and change these settings, and test them. It can never see Activity, read the API key, or change the API server."
-msgstr "Agent AI, który łączy się z tą witryną jako administrator, może wówczas odczytywać i zmieniać te ustawienia oraz je testować. Nie ma on jednak dostępu do sekcji „Aktywność”, nie może odczytać klucza API ani zmienić serwera API."
+msgid "An AI agent that connects to this site as an administrator can then read and change these settings, and test them. It can count the messages blocked and allowed, but never read them. It can't read the API key or change the API server."
+msgstr "Agent AI, który łączy się z tą witryną jako administrator, może wówczas odczytywać i zmieniać te ustawienia oraz je testować. Może zliczać wiadomości zablokowane i dopuszczone, ale nigdy ich nie odczytuje. Nie może odczytać klucza API ani zmienić serwera API."
 
 #. translators: %s is the plugin name, SpamShield
 #: includes/class-settings-page.php:312
