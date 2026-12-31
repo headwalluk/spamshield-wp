@@ -276,6 +276,21 @@ class Activity_Log {
 	}
 
 	/**
+	 * Get the time of the oldest entry still kept. Days before it have no record.
+	 *
+	 * @since 3.3.0
+	 *
+	 * @return int|null The timestamp, or null when there are no entries.
+	 */
+	public function get_oldest_entry_time(): ?int {
+		global $wpdb;
+
+		$oldest_gmt = $wpdb->get_var( $wpdb->prepare( 'SELECT MIN(created_gmt) FROM %i', $this->get_table_name() ) );
+
+		return is_string( $oldest_gmt ) ? (int) strtotime( $oldest_gmt . ' UTC' ) : null;
+	}
+
+	/**
 	 * Get the distinct values a column holds, for a filter's choices.
 	 *
 	 * @param string $column module_id or object_type.

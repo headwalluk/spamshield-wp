@@ -1,8 +1,8 @@
 # AI agents
 
 An AI agent that works on your site can set SpamShield up for you: check that it's working, choose
-settings to suit the site, switch modules on and off, and test the result. It does this through the
-WordPress Abilities API, over the REST API or MCP.
+settings to suit the site, switch modules on and off, and test the result. It can also tell you how much
+spam has arrived lately. It does this through the WordPress Abilities API, over the REST API or MCP.
 
 ## Connecting an agent
 
@@ -24,6 +24,7 @@ default server offers SpamShield's abilities to a connected agent.
 | Use this API key | `set-api-key` |
 | Does the key work? How much of the quota is left? | `test-connection` |
 | What would happen to a message like this? | `test-message` |
+| How much spam was blocked today? Was there a spike this week? | `get-activity-summary` |
 
 Every name starts with `spamshield/`. The full reference is
 [Abilities API](developers/abilities.md).
@@ -31,11 +32,16 @@ Every name starts with `spamshield/`. The full reference is
 `test-message` uses one call of your daily quota. It checks the wording, not your form: to test a
 form, send a message through it.
 
+`get-activity-summary` returns only how many messages were blocked, uncertain, allowed or refused for
+flooding each day. With the counts come links to the Activity screen. The agent can pass these on, and
+you sign in to WordPress to see the messages.
+
 ## What an agent can't do
 
 These abilities never:
 
-- **Show Activity**, or anything your visitors have sent. Those messages can be private
+- **Show a message**, or anything else your visitors have sent, or who sent it. Those can be private.
+  An agent gets only daily counts
 - **Return the API key.** An agent sees only its first and last characters
 - **Change the API server.** Everything your visitors send goes there, so only a person can change it
 - **Change "Delete all SpamShield data when the plugin is deleted"**, or the switch below

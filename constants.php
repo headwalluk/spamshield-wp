@@ -442,6 +442,7 @@ const ABILITY_UPDATE_SETTINGS    = 'spamshield/update-settings';
 const ABILITY_SET_API_KEY        = 'spamshield/set-api-key';
 const ABILITY_TEST_CONNECTION    = 'spamshield/test-connection';
 const ABILITY_TEST_MESSAGE       = 'spamshield/test-message';
+const ABILITY_ACTIVITY_SUMMARY   = 'spamshield/get-activity-summary';
 const ABILITY_READ_ONLY_SETTINGS = array( OPTION_API_BASE_URL, OPTION_ABILITIES_ENABLED, OPTION_DELETE_DATA_ON_UNINSTALL );
 
 /**

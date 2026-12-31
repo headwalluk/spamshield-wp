@@ -14,8 +14,8 @@ defined( 'ABSPATH' ) || die();
 /**
  * Registers and runs the abilities that let an AI agent set the plugin up and test it, over REST or MCP.
  *
- * Nothing here reads the activity log or returns the API key. What is left out, and why:
- * docs/developers/abilities.md.
+ * Nothing here returns the API key, or anything from the activity log but daily counts. What is
+ * left out, and why: docs/developers/abilities.md.
  *
  * The notes on schema fields are not translated: they name the exact values an agent sends and gets
  * back, which a translation would change.
@@ -171,6 +171,30 @@ class Abilities {
 			$this->get_test_message_schema(),
 			'test_message',
 			$this->get_meta( false )
+		);
+
+		$this->register(
+			ABILITY_ACTIVITY_SUMMARY,
+			__( 'Summarise recent spam activity', 'spamshield-wp' ),
+			__( 'Counts the messages blocked, delivered and refused for flooding on each of the last few days, to show how much spam arrives and when it rose. Returns only counts, never the messages or who sent them. To see those, give the user the links: they open the Activity screen, where the user signs in to WordPress themselves.', 'spamshield-wp' ),
+			array(
+				'type'                 => 'object',
+				'properties'           => array(
+					'days' => array(
+						'type'        => 'integer',
+						'minimum'     => 1,
+						'maximum'     => ACTIVITY_RETENTION_MAX_DAYS,
+						'default'     => DASHBOARD_DAYS,
+						'description' => 'How many days to count, today included.',
+					),
+				),
+				'additionalProperties' => false,
+				// Core uses this when no input is sent, and refuses the call without it.
+				'default'              => array( 'days' => DASHBOARD_DAYS ),
+			),
+			$this->get_activity_summary_schema(),
+			'get_activity_summary',
+			$this->get_meta( true )
 		);
 	}
 
@@ -384,6 +408,84 @@ class Abilities {
 			'score'      => $verdict->get_score(),
 			'reasons'    => $verdict->get_reason_messages(),
 		);
+	}
+
+	/**
+	 * Run spamshield/get-activity-summary.
+	 *
+	 * @since 3.3.0
+	 *
+	 * @param mixed $input Validated input: days, a numeric string when it comes from a URL.
+	 * @return array<string,mixed>|\WP_Error Counts per day and in total, with links to Activity, or why they couldn't be read.
+	 */
+	public function get_activity_summary( mixed $input = null ): array|\WP_Error {
+		global $wpdb;
+
+		$activity_log = Plugin::instance()->get_activity_log();
+		$day_count    = is_array( $input ) && is_numeric( $input['days'] ?? null ) ? (int) $input['days'] : DASHBOARD_DAYS;
+		$day_count    = max( 1, min( ACTIVITY_RETENTION_MAX_DAYS, $day_count ) );
+
+		// On multisite, a site may be asked before its first admin visit creates the table.
+		$activity_log->maybe_install();
+
+		$daily_counts = $activity_log->get_daily_counts( $day_count );
+		$read_error   = $wpdb->last_error;
+
+		if ( '' !== $read_error ) {
+			// A failed read comes back as zeros, which would look like a site with no spam.
+			write_log( LOG_LEVEL_ERROR, sprintf( 'Activity summary not read: %s', $read_error ) );
+
+			$result = new \WP_Error( 'spamshield_ability_activity_unreadable', __( 'The activity counts could not be read from the database.', 'spamshield-wp' ), array( 'status' => 500 ) );
+		} else {
+			$oldest_entry_time = $activity_log->get_oldest_entry_time();
+			$totals            = array_fill_keys( array_keys( reset( $daily_counts ) ), 0 );
+			$day_rows          = array();
+
+			foreach ( $daily_counts as $day_key => $day_counts ) {
+				$day_rows[] = array_merge( array( 'date' => $day_key ), $day_counts );
+
+				foreach ( $day_counts as $view => $view_count ) {
+					$totals[ $view ] += $view_count;
+				}
+			}
+
+			$result = array(
+				'timezone'        => wp_timezone_string(),
+				'oldest_entry_at' => $this->format_time( $oldest_entry_time ),
+				'totals'          => $totals,
+				'days'            => $day_rows,
+				'links'           => $this->get_activity_links( $day_count ),
+			);
+		}
+
+		return $result;
+	}
+
+	/**
+	 * Get a link to each Activity view, over the shortest period the screen offers that covers the days.
+	 *
+	 * @param int $day_count How many days, today included.
+	 * @return array<string,string> URLs keyed by Activity_Log::VIEW_*.
+	 */
+	private function get_activity_links( int $day_count ): array {
+		$activity_links = array();
+
+		if ( 1 === $day_count ) {
+			$period_args = array( 'period' => 'today' );
+		} elseif ( $day_count <= 7 ) {
+			$period_args = array( 'period' => '7d' );
+		} elseif ( $day_count <= 30 ) {
+			$period_args = array( 'period' => '30d' );
+		} else {
+			// Any time.
+			$period_args = array();
+		}
+
+		foreach ( Activity_Log::VIEWS as $view ) {
+			$activity_links[ $view ] = get_activity_page_url( array_merge( array( 'view' => $view ), $period_args ) );
+		}
+
+		return $activity_links;
 	}
 
 	/**
@@ -949,6 +1051,63 @@ class Abilities {
 				'is_site_recognised' => array(
 					'type'        => 'boolean',
 					'description' => 'Whether the account lists this site. Checks work either way.',
+				),
+			),
+		);
+	}
+
+	/**
+	 * Get the output schema for get-activity-summary.
+	 *
+	 * @return array<string,mixed> The JSON Schema.
+	 */
+	private function get_activity_summary_schema(): array {
+		$count_properties = array(
+			Activity_Log::VIEW_BLOCKED   => array(
+				'type'        => 'integer',
+				'description' => 'Refused as spam, or by one of the site\'s own rules.',
+			),
+			Activity_Log::VIEW_UNCERTAIN => array(
+				'type'        => 'integer',
+				'description' => 'Delivered, but might be spam.',
+			),
+			Activity_Log::VIEW_ALLOWED   => array(
+				'type'        => 'integer',
+				'description' => 'Delivered. Includes any that could not be checked, such as while the API was unreachable.',
+			),
+			Activity_Log::VIEW_FLOOD     => array(
+				'type'        => 'integer',
+				'description' => 'Refused for sending too often. Not included in blocked.',
+			),
+		);
+
+		return array(
+			'type'       => 'object',
+			'properties' => array(
+				'timezone'        => array(
+					'type'        => 'string',
+					'description' => 'The site\'s time zone, which decides where each day starts and ends.',
+				),
+				'oldest_entry_at' => array(
+					'type'        => array( 'string', 'null' ),
+					'description' => 'The oldest entry still kept. A zero for a day before it means no record, not no spam. Null when nothing is kept.',
+				),
+				'totals'          => array(
+					'type'       => 'object',
+					'properties' => $count_properties,
+				),
+				'days'            => array(
+					'type'        => 'array',
+					'description' => 'One row per day, oldest first. The last is today, so far.',
+					'items'       => array(
+						'type'       => 'object',
+						'properties' => array_merge( array( 'date' => array( 'type' => 'string' ) ), $count_properties ),
+					),
+				),
+				'links'           => array(
+					'type'        => 'object',
+					'description' => 'Activity screen links for the user to open, by result. They need an administrator\'s sign-in, and may cover a longer period than was counted. all leaves out flood.',
+					'properties'  => array_fill_keys( Activity_Log::VIEWS, array( 'type' => 'string' ) ),
 				),
 			),
 		);

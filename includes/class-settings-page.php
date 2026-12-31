@@ -304,7 +304,7 @@ class Settings_Page {
 					'section' => 'agents',
 					/* translators: %s is the plugin name, SpamShield */
 					'label'   => sprintf( __( 'Let AI agents set up %s', 'spamshield-wp' ), PLUGIN_NAME ),
-					'help'    => __( 'An AI agent that connects to this site as an administrator can then read and change these settings, and test them. It can never see Activity, read the API key, or change the API server.', 'spamshield-wp' ),
+					'help'    => __( 'An AI agent that connects to this site as an administrator can then read and change these settings, and test them. It can count the messages blocked and allowed, but never read them. It can\'t read the API key or change the API server.', 'spamshield-wp' ),
 				),
 				OPTION_DELETE_DATA_ON_UNINSTALL => array(
 					'section' => 'uninstall',

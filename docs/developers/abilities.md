@@ -1,20 +1,21 @@
 # Abilities API
 
-SpamShield registers six abilities with the WordPress Abilities API, in the `spamshield` category,
+SpamShield registers seven abilities with the WordPress Abilities API, in the `spamshield` category,
 while **Let AI agents set up SpamShield** is on (the default). The
 [`spamshield_abilities_enabled`](hooks-and-filters.md#admin) filter runs after the setting and has the
 last word. Site owners: see [AI agents](../ai-agents.md).
 
 Ability names, input fields and output fields are public contracts from 3.2.0. A field is added, never
-renamed. Setting names follow the settings themselves, so a new setting or module adds to them.
+renamed. `get-activity-summary` was added in 3.3.0. Setting names follow the settings themselves, so a new setting or module adds to them.
 
 ## Calling them
 
-The three that change nothing are annotated `readonly`, so over REST they are called with `GET`. The
-others are called with `POST`, with the input under `input`:
+The four that change nothing are annotated `readonly`, so over REST they are called with `GET`, with any
+input in the query string. The others are called with `POST`, with the input under `input`:
 
 ```
 GET  /wp-json/wp-abilities/v1/abilities/spamshield/get-status/run
+GET  /wp-json/wp-abilities/v1/abilities/spamshield/get-activity-summary/run?input[days]=7
 POST /wp-json/wp-abilities/v1/abilities/spamshield/update-settings/run
      {"input": {"settings": {"country_rule_mode": "allow-list", "country_rule_codes": "GB, IE"}}}
 ```
@@ -101,9 +102,29 @@ It is sent from `198.51.100.23`, an address reserved for documentation, so a spa
 against a real one. That address has no country and isn't a data centre, so this can't show the effect of
 those two rules.
 
+## `spamshield/get-activity-summary`
+
+**Input:** `days`, optional: how many days to count, today included, from 1 to 365 (default 14).
+**Output:**
+
+| Field | Meaning |
+|---|---|
+| `timezone` | The site's time zone, which decides where each day starts and ends |
+| `oldest_entry_at` | The oldest entry still kept, or null. Entries are deleted after **Keep activity for (days)**, and only the newest 10,000 are kept, so a zero for a day before this means no record, not no spam |
+| `totals` | `blocked`, `uncertain`, `allowed` and `flood`, over all the days |
+| `days` | The same counts for each `date` (`YYYY-MM-DD`), oldest first, with today last |
+| `links` | The Activity screen's URL for `all`, `blocked`, `uncertain`, `allowed` and `flood` |
+
+- The counts are the ones in the Dashboard widget. `allowed` includes messages that were let through
+  without a check, such as while the API was unreachable. `blocked` leaves out `flood`
+- The links hold no token or key: whoever opens one signs in to WordPress, and needs `manage_options`.
+  The screen filters by today, 7 days, 30 days or any time, so a link uses the shortest of those that
+  covers the days counted, and may list more
+- If the counts can't be read, the answer is `spamshield_ability_activity_unreadable`, not zeros
+
 ## Why some things are left out
 
-- **Activity** holds what visitors sent, which can be private
+- **Activity entries** hold what visitors sent, which can be private, so only counts are returned
 - **The API server** receives every submission, along with the API key. An agent tricked into changing it
   would send both to somebody else
 - **The delete-data and AI agent settings** decide what happens to the site's data and who may change

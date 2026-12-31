@@ -66,7 +66,7 @@ will lose some genuine enquiries.
 | Proxy header | Empty | The header your proxy or load balancer puts the visitor's address in, usually `X-Forwarded-For`. Leave empty if there is no proxy. Cloudflare is recognised without it |
 | Proxy addresses | Empty | The addresses your proxies connect from, one per line, as single addresses or ranges. The header is believed only from these |
 | Keep activity for (days) | 30 (1 to 365) | How long Activity entries are kept. Only the newest 10,000 are kept, whatever their age |
-| Let AI agents set up SpamShield | On | Lets an AI agent connected as an administrator read, change and test these settings. It never sees Activity or the API key. See [AI agents](ai-agents.md) |
+| Let AI agents set up SpamShield | On | Lets an AI agent connected as an administrator read, change and test these settings, and count the messages blocked and allowed. It never sees the messages or the API key. See [AI agents](ai-agents.md) |
 | Delete all SpamShield data when the plugin is deleted | Off | Settings and Activity are kept when you delete the plugin, unless this is ticked |
 
 ## Flood limits
